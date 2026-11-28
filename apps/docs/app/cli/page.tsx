@@ -23,7 +23,7 @@ const installModes = [
   {
     title: "Component library",
     bestFor: "Apps that want the simplest setup and package updates.",
-    command: "pnpm add @swirski/ui",
+    command: "npm install @swirski/ui@beta",
   },
   {
     title: "Swirski CLI",
@@ -170,7 +170,7 @@ export default function CliPage() {
           </div>
 
           <Grid gap="md">
-            <CodeBlock code="pnpm add @swirski/ui" />
+            <CodeBlock code="npm install @swirski/ui@beta" />
             <CodeBlock code='import "@swirski/ui/styles.css";' />
             <CodeBlock
               code={`import { Button, Card, Title } from "@swirski/ui";`}

@@ -81,7 +81,7 @@ const workflowItems = [
   {
     title: "Package workflow",
     body: "Install @swirski/ui when you want a normal component library. You import components from the package and receive updates through npm.",
-    code: "pnpm add @swirski/ui",
+    code: "npm install @swirski/ui@beta",
   },
   {
     title: "Swirski CLI workflow",

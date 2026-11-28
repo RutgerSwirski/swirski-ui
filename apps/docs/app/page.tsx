@@ -125,7 +125,7 @@ export default function HomePage() {
                     defaults.
                   </Text>
 
-                  <CodeBlock className="mt-4" code="pnpm add @swirski/ui" />
+                  <CodeBlock className="mt-4" code="npm install @swirski/ui@beta" />
                 </CardContent>
               </Card>
 

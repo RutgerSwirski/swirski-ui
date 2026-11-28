@@ -1,0 +1,153 @@
+name: Publish Swirski UI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version in the merged release PR
+        required: true
+        type: string
+      release_pr:
+        description: Number of the merged release PR
+        required: true
+        type: string
+      release_sha:
+        description: Full main commit SHA from the merged release PR
+        required: true
+        type: string
+      publish:
+        description: Publish to npm after approval in the npm-publish environment
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swirski-ui-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_VERSION: ${{ inputs.version }}
+  RELEASE_SHA: ${{ inputs.release_sha }}
+
+jobs:
+  source:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      tag: ${{ steps.source.outputs.tag }}
+      filename: ${{ steps.source.outputs.filename }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the merged release PR and registry availability
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PR: ${{ inputs.release_pr }}
+        run: |
+          [[ "$RELEASE_PR" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$RELEASE_PR" > "$RUNNER_TEMP/release-pr.json"
+          node scripts/publish-ui.mjs source "$RUNNER_TEMP/release-pr.json"
+
+  verify:
+    needs: source
+    uses: ./.github/workflows/ci.yml
+    with:
+      release_sha: ${{ inputs.release_sha }}
+
+  archive:
+    needs: [source, verify]
+    runs-on: ubuntu-24.04
+    outputs:
+      integrity: ${{ steps.artifact.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:ui
+      - run: pnpm measure:ui --skip-build --metro --check
+      - name: Verify hosted shadcn registry examples
+        run: |
+          pnpm dlx shadcn@4.23.1 view https://ui.swirski.dev/r/button.json https://ui.swirski.dev/r/dialog.json > "$RUNNER_TEMP/hosted-registry.json"
+      - name: Validate and dry-run the exact release tarball
+        id: artifact
+        env:
+          RELEASE_DIRECTORY: ${{ runner.temp }}/ui-release
+          RELEASE_TARBALL: ${{ needs.source.outputs.filename }}
+          NPM_DIST_TAG: ${{ needs.source.outputs.tag }}
+        run: |
+          pnpm check:ui-package --skip-build --pack-to="$RELEASE_DIRECTORY"
+          node scripts/publish-ui.mjs artifact
+          npm publish "$RELEASE_DIRECTORY/$RELEASE_TARBALL" --dry-run --ignore-scripts             --access=public --registry=https://registry.npmjs.org/ --tag="$NPM_DIST_TAG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swirski-ui-release
+          path: ${{ runner.temp }}/ui-release/${{ needs.source.outputs.filename }}
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: inputs.publish
+    needs: [source, archive]
+    environment: npm-publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: swirski-ui-release
+          path: ${{ runner.temp }}/ui-release
+      - run: npm install --global --ignore-scripts npm@11.21.3
+      - name: Publish the validated tarball with npm trusted publishing
+        env:
+          RELEASE_DIRECTORY: ${{ runner.temp }}/ui-release
+          RELEASE_INTEGRITY: ${{ needs.archive.outputs.integrity }}
+        run: node scripts/publish-ui.mjs publish
+
+  tag:
+    needs: [archive, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify npm integrity and tag the released commit
+        env:
+          RELEASE_INTEGRITY: ${{ needs.archive.outputs.integrity }}
+        run: node scripts/publish-ui.mjs tag

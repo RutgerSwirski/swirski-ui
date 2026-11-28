@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { releaseDetails } from "./ui-release-policy.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -284,6 +285,11 @@ function missingRegistryDocs(registryItems, docs) {
     .join("\n");
 }
 
+function packageInstall(version) {
+  const { tag } = releaseDetails(version);
+  return tag === "latest" ? "npm install @swirski/ui" : `npm install @swirski/ui@${tag}`;
+}
+
 function createShortContext({ components, hooks, packageJson, registryByName }) {
   return `# Swirski UI
 
@@ -291,17 +297,18 @@ function createShortContext({ components, hooks, packageJson, registryByName }) 
 
 Generated from \`packages/ui/package.json\`, \`registry/swirski.registry.json\`, and docs metadata in \`apps/docs/content\`.
 
-Current package version: \`@swirski/ui@${packageJson.version}\`.
+Package version documented here: \`@swirski/ui@${packageJson.version}\`. Untagged installs use npm's stable channel.
 
 Primary install paths:
 
-- Package: \`pnpm add @swirski/ui\`
+- Package: \`${packageInstall(packageJson.version)}\`
 - Swirski CLI: \`pnpm add -D @swirski/cli\`
 - shadcn registry: \`pnpm dlx shadcn@latest add https://ui.swirski.dev/r/button.json\`
 
 ## Start Here
 
 - [Home](${publicRegistryUrl}): Product overview and primary workflow choices.
+- [Beta notes and migration](${publicRegistryUrl}/beta): Install the beta and see the tested compatibility and limitations.
 - [Get Started](${publicRegistryUrl}/get-started): Package, Swirski CLI, and shadcn registry setup.
 - [CLI and Registry](${publicRegistryUrl}/cli): Details for \`@swirski/cli\`, hosted registry URLs, and namespace setup.
 - [System](${publicRegistryUrl}/system): Theme tokens, \`SwirskiProvider\`, component anatomy, and \`asChild\` conventions.
@@ -343,7 +350,7 @@ function createFullContext({ components, hooks, packageJson, registry, registryB
 
 Generated from \`packages/ui/package.json\`, \`registry/swirski.registry.json\`, and docs metadata in \`apps/docs/content\`.
 
-Current package version: \`@swirski/ui@${packageJson.version}\`.
+Package version documented here: \`@swirski/ui@${packageJson.version}\`. Untagged installs use npm's stable channel.
 
 Docs site: ${publicRegistryUrl}
 
@@ -360,7 +367,7 @@ The visual language is loud but practical: strong borders, hard offset shadows, 
 ### Package
 
 \`\`\`bash
-pnpm add @swirski/ui
+${packageInstall(packageJson.version)}
 \`\`\`
 
 Import styles once in the app entry:

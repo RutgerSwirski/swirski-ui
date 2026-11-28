@@ -6,8 +6,13 @@ and React Native.
 ## Web
 
 ```bash
-pnpm add @swirski/ui
+npm install @swirski/ui@beta
+# Or pin the exact beta
+npm install @swirski/ui@2.0.0-beta.1
 ```
+
+This README describes 2.0 Beta 1. Untagged installation selects the stable npm
+release. [Release notes and migration](https://ui.swirski.dev/beta)
 
 ```tsx
 import "@swirski/ui/styles.css";

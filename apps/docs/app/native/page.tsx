@@ -39,7 +39,7 @@ const nativeSteps = [
   {
     title: "Install",
     body: "Install the same package you use for web projects.",
-    code: "pnpm add @swirski/ui",
+    code: "npm install @swirski/ui@beta",
   },
   {
     title: "Link bundled fonts",
@@ -172,7 +172,7 @@ export default function NativePage() {
               </Text>
               <CodeBlock
                 className="mt-6"
-                code={`pnpm add @swirski/ui
+                code={`npm install @swirski/ui@beta
 
 import "@swirski/ui/styles.css";
 import { Button, Card, Title } from "@swirski/ui";`}
@@ -193,7 +193,7 @@ import { Button, Card, Title } from "@swirski/ui";`}
               </Text>
               <CodeBlock
                 className="mt-6"
-                code={`pnpm add @swirski/ui
+                code={`npm install @swirski/ui@beta
 pnpm exec swirski-native setup
 
 import { Button, Card, Title } from "@swirski/ui/native";`}
