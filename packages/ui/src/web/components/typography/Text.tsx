@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { ElementType, HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -52,7 +53,7 @@ const variantStyles: Record<TextVariant, string> = {
   caption: "uppercase tracking-normal",
 };
 
-export const Text = forwardRef<HTMLElement, TextProps>(function Text(
+export const Text = /* @__PURE__ */ namedComponent("Text", () => forwardRef<HTMLElement, TextProps>(function Text(
   {
     as,
     asChild = false,
@@ -85,6 +86,4 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<TextProps, HTMLElement>;
-
-Text.displayName = "Text";
+}) as unknown as PolymorphicComponent<TextProps, HTMLElement>);

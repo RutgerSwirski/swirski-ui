@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-export const PortalRootContext = createContext<HTMLElement | null | undefined>(undefined);
+export const PortalRootContext = /* @__PURE__ */ createContext<HTMLElement | null | undefined>(undefined);
 
 /** Return the nearest provider’s portal host after mount, or document.body outside a provider. */
 export function usePortalRoot() {

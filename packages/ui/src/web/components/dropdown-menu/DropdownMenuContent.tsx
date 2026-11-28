@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type {
   HTMLAttributes,
   KeyboardEvent as ReactKeyboardEvent,
@@ -25,7 +26,7 @@ export type DropdownMenuContentProps = HTMLAttributes<HTMLDivElement> & {
   tone?: DropdownMenuTone;
 };
 
-export const DropdownMenuContent = forwardRef<
+export const DropdownMenuContent = /* @__PURE__ */ namedComponent("DropdownMenuContent", () => forwardRef<
   HTMLDivElement,
   DropdownMenuContentProps
 >(function DropdownMenuContent(
@@ -164,6 +165,4 @@ export const DropdownMenuContent = forwardRef<
     />,
     portalRoot,
   );
-});
-
-DropdownMenuContent.displayName = "DropdownMenuContent";
+}));

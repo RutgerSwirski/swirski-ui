@@ -1,0 +1,21 @@
+export const scenarios = {
+  react: { imports: "", content: '<main><h1>Package performance</h1><button>Save</button></main>' },
+  button: { imports: 'import { Button } from "@swirski/ui";', content: '<main><h1>Package performance</h1><Button>Save</Button></main>' },
+  basics: { imports: 'import { Button, Card, Input } from "@swirski/ui";', content: '<main><h1>Package performance</h1><Card><Input aria-label="Name" /><Button>Save</Button></Card></main>' },
+  interactions: {
+    imports: 'import { Dialog, DialogContent, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Select } from "@swirski/ui";',
+    content: '<main><Dialog><DialogTrigger>Edit</DialogTrigger><DialogContent><DialogTitle>Settings</DialogTitle><Select aria-label="Plan" options={[{ value: "studio", label: "Studio" }]} /></DialogContent></Dialog><DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Save</DropdownMenuItem></DropdownMenuContent></DropdownMenu></main>',
+  },
+  static: {
+    imports: 'import { Progress, Separator, Skeleton } from "@swirski/ui";',
+    content: '<main><h1>Static catalogue</h1><Progress value={50} aria-label="Progress" /><Separator /><Skeleton /></main>',
+  },
+  themed: {
+    imports: 'import { Button, SwirskiProvider, createSwirskiTheme } from "@swirski/ui";',
+    content: '<main><SwirskiProvider theme={createSwirskiTheme({ semantic: { primary: "#254d80" } })}><Button>Save</Button></SwirskiProvider></main>',
+  },
+  complete: {
+    imports: 'import * as ui from "@swirski/ui";',
+    content: '<main><ui.SwirskiProvider><ui.Button>Save</ui.Button><output>{Object.keys(ui).sort().join(", ")}</output></ui.SwirskiProvider></main>',
+  },
+};

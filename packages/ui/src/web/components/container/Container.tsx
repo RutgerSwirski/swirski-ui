@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -23,7 +24,7 @@ const sizeStyles: Record<ContainerSize, string> = {
   fluid: "max-w-full",
 };
 
-export const Container = forwardRef<HTMLDivElement, ContainerProps>(
+export const Container = /* @__PURE__ */ namedComponent("Container", () => forwardRef<HTMLDivElement, ContainerProps>(
   function Container(
     {
       asChild = false,
@@ -53,6 +54,4 @@ export const Container = forwardRef<HTMLDivElement, ContainerProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<ContainerProps, HTMLDivElement>;
-
-Container.displayName = "Container";
+) as unknown as PolymorphicComponent<ContainerProps, HTMLDivElement>);

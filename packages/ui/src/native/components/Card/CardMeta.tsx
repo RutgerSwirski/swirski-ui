@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -35,7 +36,7 @@ const toneStyles = (colors: NativeThemeColors): Record<NativeCardMetaTone, TextS
   inverted: { color: colors.white },
 });
 
-export const NativeCardMeta = forwardRef<
+export const NativeCardMeta = /* @__PURE__ */ namedComponent("NativeCardMeta", () => forwardRef<
   ComponentRef<typeof RNText>,
   NativeCardMetaProps
 >(function NativeCardMeta(
@@ -66,8 +67,6 @@ export const NativeCardMeta = forwardRef<
       {children}
     </RNText>
   );
-});
-
-NativeCardMeta.displayName = "NativeCardMeta";
+}));
 
 export default NativeCardMeta;

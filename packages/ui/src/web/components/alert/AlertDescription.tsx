@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
 import { cn, swirskiAttrs } from "../../system";
 
@@ -19,7 +20,7 @@ const sizeStyles: Record<AlertDescriptionSize, string> = {
   lg: "text-base leading-7",
 };
 
-export const AlertDescription = forwardRef<
+export const AlertDescription = /* @__PURE__ */ namedComponent("AlertDescription", () => forwardRef<
   HTMLParagraphElement,
   AlertDescriptionProps
 >(function AlertDescription(
@@ -34,6 +35,4 @@ export const AlertDescription = forwardRef<
       {...props}
     />
   );
-});
-
-AlertDescription.displayName = "AlertDescription";
+}));

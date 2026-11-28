@@ -1,5 +1,6 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
-import { cn, swirskiAttrs } from "../../system";
+import { cn, swirskiAttrs } from "../../system/presentation";
 
 export type SeparatorVariant = "solid" | "dashed";
 export type SeparatorSize = "sm" | "md" | "lg";
@@ -30,7 +31,7 @@ const toneStyles: Record<SeparatorTone, string> = {
   white: "bg-[var(--sw-color-surface)]",
 };
 
-export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
+export const Separator = /* @__PURE__ */ namedComponent("Separator", () => forwardRef<HTMLDivElement, SeparatorProps>(
   function Separator(
     {
       orientation = "horizontal",
@@ -68,6 +69,4 @@ export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
       />
     );
   },
-);
-
-Separator.displayName = "Separator";
+));

@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes } from "react";
 import { forwardRef, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -17,7 +18,7 @@ export type DialogContentProps = {
   tone?: DialogTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
+export const DialogContent = /* @__PURE__ */ namedComponent("DialogContent", () => forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent(
     {
       className,
@@ -79,6 +80,4 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
       portalRoot,
     );
   },
-);
-
-DialogContent.displayName = "DialogContent";
+));

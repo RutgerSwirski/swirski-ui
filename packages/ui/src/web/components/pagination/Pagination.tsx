@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { ButtonHTMLAttributes, HTMLAttributes, forwardRef } from "react";
 import {
   cn,
@@ -21,7 +22,7 @@ export type PaginationProps = {
   tone?: PaginationTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const Pagination = forwardRef<HTMLElement, PaginationProps>(
+export const Pagination = /* @__PURE__ */ namedComponent("Pagination", () => forwardRef<HTMLElement, PaginationProps>(
   function Pagination(
     {
       page,
@@ -79,9 +80,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       </nav>
     );
   },
-);
-
-Pagination.displayName = "Pagination";
+));
 
 export type PaginationButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   active?: boolean;
@@ -102,7 +101,7 @@ const activeToneStyles: Record<PaginationTone, string> = {
   black: "bg-[var(--sw-color-ink)] text-[var(--sw-color-surface)]",
 };
 
-export const PaginationButton = forwardRef<
+export const PaginationButton = /* @__PURE__ */ namedComponent("PaginationButton", () => forwardRef<
   HTMLButtonElement,
   PaginationButtonProps
 >(function PaginationButton(
@@ -134,6 +133,4 @@ export const PaginationButton = forwardRef<
       {...props}
     />
   );
-});
-
-PaginationButton.displayName = "PaginationButton";
+}));

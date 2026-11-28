@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { ElementType, HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -63,7 +64,7 @@ const contentStyles: Record<GridContent, string> = {
   between: "content-between",
 };
 
-export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
+export const Grid = /* @__PURE__ */ namedComponent("Grid", () => forwardRef<HTMLElement, GridProps>(function Grid(
   {
     as = "div",
     asChild = false,
@@ -100,6 +101,4 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<GridProps, HTMLElement>;
-
-Grid.displayName = "Grid";
+}) as unknown as PolymorphicComponent<GridProps, HTMLElement>);

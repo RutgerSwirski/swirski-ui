@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -30,7 +31,7 @@ const toneStyles: Record<HeroKickerTone, string> = {
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
 };
 
-export const HeroKicker = forwardRef<HTMLParagraphElement, HeroKickerProps>(
+export const HeroKicker = /* @__PURE__ */ namedComponent("HeroKicker", () => forwardRef<HTMLParagraphElement, HeroKickerProps>(
   function HeroKicker(
     {
       asChild = false,
@@ -62,6 +63,4 @@ export const HeroKicker = forwardRef<HTMLParagraphElement, HeroKickerProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<HeroKickerProps, HTMLParagraphElement>;
-
-HeroKicker.displayName = "HeroKicker";
+) as unknown as PolymorphicComponent<HeroKickerProps, HTMLParagraphElement>);

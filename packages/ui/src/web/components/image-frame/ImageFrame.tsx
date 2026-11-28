@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -22,7 +23,7 @@ const toneStyles: Record<ImageFrameTone, string> = {
   black: "bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)]",
 };
 
-export const ImageFrame = forwardRef<HTMLDivElement, ImageFrameProps>(
+export const ImageFrame = /* @__PURE__ */ namedComponent("ImageFrame", () => forwardRef<HTMLDivElement, ImageFrameProps>(
   function ImageFrame(
     {
       asChild = false,
@@ -64,6 +65,4 @@ export const ImageFrame = forwardRef<HTMLDivElement, ImageFrameProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<ImageFrameProps, HTMLDivElement>;
-
-ImageFrame.displayName = "ImageFrame";
+) as unknown as PolymorphicComponent<ImageFrameProps, HTMLDivElement>);

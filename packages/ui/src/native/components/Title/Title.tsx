@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeCardText } from "../Card/CardContext";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
@@ -53,7 +54,7 @@ function sizeForOrder(order: NativeTitleOrder): NativeTitleSize {
   return `h${order}` as NativeTitleSize;
 }
 
-export const NativeTitle = forwardRef<
+export const NativeTitle = /* @__PURE__ */ namedComponent("NativeTitle", () => forwardRef<
   ComponentRef<typeof RNText>,
   NativeTitleProps
 >(function NativeTitle(
@@ -93,8 +94,6 @@ export const NativeTitle = forwardRef<
       {children}
     </RNText>
   );
-});
-
-NativeTitle.displayName = "NativeTitle";
+}));
 
 export default NativeTitle;

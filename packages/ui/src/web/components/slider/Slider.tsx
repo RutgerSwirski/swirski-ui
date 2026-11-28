@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { InputHTMLAttributes, forwardRef } from "react";
 import { useFieldControl } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -27,7 +28,7 @@ const toneStyles: Record<SliderTone, string> = {
   red: "accent-[var(--sw-color-red)]",
 };
 
-export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
+export const Slider = /* @__PURE__ */ namedComponent("Slider", () => forwardRef<HTMLInputElement, SliderProps>(function Slider(
   { className, variant = "default", size: sizeProp, tone = "blue", ...props },
   ref,
 ) {
@@ -43,6 +44,4 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
       {...field}
     />
   );
-});
-
-Slider.displayName = "Slider";
+}));

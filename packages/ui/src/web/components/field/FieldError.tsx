@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef, useContext, useId } from "react";
 import { FieldContext, useFieldPart } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -24,7 +25,7 @@ const toneStyles: Record<FieldErrorTone, string> = {
   default: "text-[var(--sw-color-ink)]",
 };
 
-export const FieldError = forwardRef<HTMLParagraphElement, FieldErrorProps>(
+export const FieldError = /* @__PURE__ */ namedComponent("FieldError", () => forwardRef<HTMLParagraphElement, FieldErrorProps>(
   function FieldError(
     { className, children, id, variant = "default", size: sizeProp, tone = "danger", ...props },
     ref,
@@ -51,6 +52,4 @@ export const FieldError = forwardRef<HTMLParagraphElement, FieldErrorProps>(
       </p>
     );
   },
-);
-
-FieldError.displayName = "FieldError";
+));

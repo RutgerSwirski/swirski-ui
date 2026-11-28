@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import {
   ButtonHTMLAttributes,
   HTMLAttributes,
@@ -31,7 +32,7 @@ type TabsContextValue = {
   setValue: (value: string) => void;
 };
 
-const TabsContext = createContext<TabsContextValue | null>(null);
+const TabsContext = /* @__PURE__ */ createContext<TabsContextValue | null>(null);
 
 type TabsSelection =
   | { value: string; defaultValue?: string }
@@ -58,7 +59,7 @@ function useTabs() {
   return context;
 }
 
-export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+export const Tabs = /* @__PURE__ */ namedComponent("Tabs", () => forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   {
     value,
     defaultValue,
@@ -88,9 +89,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       />
     </TabsContext.Provider>
   );
-});
-
-Tabs.displayName = "Tabs";
+}));
 
 export type TabsListProps = {
   asChild?: boolean;
@@ -101,7 +100,7 @@ export type TabsListProps = {
   tone?: TabsTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
+export const TabsList = /* @__PURE__ */ namedComponent("TabsList", () => forwardRef<HTMLDivElement, TabsListProps>(
   function TabsList(
     {
       asChild = false,
@@ -172,9 +171,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<TabsListProps, HTMLDivElement>;
-
-TabsList.displayName = "TabsList";
+) as unknown as PolymorphicComponent<TabsListProps, HTMLDivElement>);
 
 export type TabsTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   asChild?: boolean;
@@ -196,7 +193,7 @@ const selectedToneStyles: Record<TabsTone, string> = {
   black: "bg-[var(--sw-color-ink)] text-[var(--sw-color-surface)]",
 };
 
-export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
+export const TabsTrigger = /* @__PURE__ */ namedComponent("TabsTrigger", () => forwardRef<HTMLButtonElement, TabsTriggerProps>(
   function TabsTrigger(
     {
       asChild = false,
@@ -261,9 +258,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<TabsTriggerProps, HTMLButtonElement>;
-
-TabsTrigger.displayName = "TabsTrigger";
+) as unknown as PolymorphicComponent<TabsTriggerProps, HTMLButtonElement>);
 
 export type TabsContentProps = HTMLAttributes<HTMLDivElement> & {
   asChild?: boolean;
@@ -275,7 +270,7 @@ export type TabsContentProps = HTMLAttributes<HTMLDivElement> & {
   tone?: TabsTone;
 };
 
-export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
+export const TabsContent = /* @__PURE__ */ namedComponent("TabsContent", () => forwardRef<HTMLDivElement, TabsContentProps>(
   function TabsContent(
     {
       asChild = false,
@@ -319,6 +314,4 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<TabsContentProps, HTMLDivElement>;
-
-TabsContent.displayName = "TabsContent";
+) as unknown as PolymorphicComponent<TabsContentProps, HTMLDivElement>);

@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -24,7 +25,7 @@ const gapStyles: Record<HeroActionsSize, string> = {
   lg: "gap-6",
 };
 
-export const HeroActions = forwardRef<HTMLDivElement, HeroActionsProps>(
+export const HeroActions = /* @__PURE__ */ namedComponent("HeroActions", () => forwardRef<HTMLDivElement, HeroActionsProps>(
   function HeroActions(
     {
       asChild = false,
@@ -54,6 +55,4 @@ export const HeroActions = forwardRef<HTMLDivElement, HeroActionsProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<HeroActionsProps, HTMLDivElement>;
-
-HeroActions.displayName = "HeroActions";
+) as unknown as PolymorphicComponent<HeroActionsProps, HTMLDivElement>);

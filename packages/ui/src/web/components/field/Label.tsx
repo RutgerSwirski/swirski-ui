@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { LabelHTMLAttributes, forwardRef, useContext, useId } from "react";
 import { FieldContext, useFieldPart } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -26,7 +27,7 @@ const toneStyles: Record<LabelTone, string> = {
   danger: "text-[color:var(--sw-color-red-text)]",
 };
 
-export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(
+export const Label = /* @__PURE__ */ namedComponent("Label", () => forwardRef<HTMLLabelElement, LabelProps>(function Label(
   { className, children, id, htmlFor, variant = "default", size: sizeProp, tone = "default", ...props },
   ref,
 ) {
@@ -53,6 +54,4 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(
       {field?.required && <span aria-hidden="true" className="ml-1 text-[color:var(--sw-color-red-text)]">*</span>}
     </label>
   );
-});
-
-Label.displayName = "Label";
+}));

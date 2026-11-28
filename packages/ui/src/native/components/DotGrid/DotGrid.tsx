@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useMemo } from "react";
 import type { ComponentRef } from "react";
@@ -34,7 +35,7 @@ export type NativeDotGridProps = Omit<ViewProps, "children" | "style"> & {
   style?: StyleProp<ViewStyle>;
 };
 
-export const NativeDotGrid = forwardRef<
+export const NativeDotGrid = /* @__PURE__ */ namedComponent("NativeDotGrid", () => forwardRef<
   ComponentRef<typeof View>,
   NativeDotGridProps
 >(function NativeDotGrid(
@@ -102,9 +103,7 @@ export const NativeDotGrid = forwardRef<
       )}
     </View>
   );
-});
-
-NativeDotGrid.displayName = "NativeDotGrid";
+}));
 
 const styles = StyleSheet.create({
   dot: {

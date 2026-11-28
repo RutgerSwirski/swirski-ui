@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -28,7 +29,7 @@ export type DropdownMenuTriggerProps =
     tone?: DropdownMenuTone;
   };
 
-export const DropdownMenuTrigger = forwardRef<
+export const DropdownMenuTrigger = /* @__PURE__ */ namedComponent("DropdownMenuTrigger", () => forwardRef<
   HTMLButtonElement,
   DropdownMenuTriggerProps
 >(function DropdownMenuTrigger(
@@ -117,6 +118,4 @@ export const DropdownMenuTrigger = forwardRef<
       tabIndex={asChild && isDisabled ? -1 : props.tabIndex}
     />
   );
-}) as unknown as PolymorphicComponent<DropdownMenuTriggerProps, HTMLButtonElement>;
-
-DropdownMenuTrigger.displayName = "DropdownMenuTrigger";
+}) as unknown as PolymorphicComponent<DropdownMenuTriggerProps, HTMLButtonElement>);

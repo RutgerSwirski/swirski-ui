@@ -34,7 +34,7 @@
     "scripts/setup-native.mjs"
   ],
   "scripts": {
-    "build": "tsup src/index.ts src/native/index.ts --format esm --dts --outDir dist --clean && node scripts/build-styles.mjs",
+    "build": "tsup && node scripts/finalize-build.mjs",
     "pack:check": "node ../../scripts/check-ui-package.mjs",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006 --host 0.0.0.0",

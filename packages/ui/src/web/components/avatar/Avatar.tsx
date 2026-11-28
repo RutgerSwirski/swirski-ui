@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import {
   HTMLAttributes,
   ImgHTMLAttributes,
@@ -32,7 +33,7 @@ const toneStyles: Record<AvatarTone, string> = {
   black: "bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)]",
 };
 
-export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
+export const Avatar = /* @__PURE__ */ namedComponent("Avatar", () => forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
   {
     asChild = false,
     className,
@@ -59,9 +60,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<AvatarProps, HTMLDivElement>;
-
-Avatar.displayName = "Avatar";
+}) as unknown as PolymorphicComponent<AvatarProps, HTMLDivElement>);
 
 export type AvatarImageProps = {
   /** @deprecated Omit this prop. The component uses the only supported value by default. */
@@ -72,7 +71,7 @@ export type AvatarImageProps = {
   tone?: AvatarTone;
 } & ImgHTMLAttributes<HTMLImageElement>;
 
-export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
+export const AvatarImage = /* @__PURE__ */ namedComponent("AvatarImage", () => forwardRef<HTMLImageElement, AvatarImageProps>(
   function AvatarImage(
     {
       className,
@@ -94,9 +93,7 @@ export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
       />
     );
   },
-);
-
-AvatarImage.displayName = "AvatarImage";
+));
 
 export type AvatarFallbackProps = {
   asChild?: boolean;
@@ -109,7 +106,7 @@ export type AvatarFallbackProps = {
   tone?: AvatarTone;
 } & HTMLAttributes<HTMLSpanElement>;
 
-export const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
+export const AvatarFallback = /* @__PURE__ */ namedComponent("AvatarFallback", () => forwardRef<HTMLSpanElement, AvatarFallbackProps>(
   function AvatarFallback(
     {
       asChild = false,
@@ -135,6 +132,4 @@ export const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<AvatarFallbackProps, HTMLSpanElement>;
-
-AvatarFallback.displayName = "AvatarFallback";
+) as unknown as PolymorphicComponent<AvatarFallbackProps, HTMLSpanElement>);

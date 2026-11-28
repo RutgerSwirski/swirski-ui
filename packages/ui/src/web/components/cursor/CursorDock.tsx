@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef, useState } from "react";
 import { cn, swirskiAttrs } from "../../system";
 import { CursorPicker } from "./CursorPicker";
@@ -17,7 +18,7 @@ export type CursorDockProps = {
   tone?: "default";
 } & HTMLAttributes<HTMLDivElement>;
 
-export const CursorDock = forwardRef<HTMLDivElement, CursorDockProps>(
+export const CursorDock = /* @__PURE__ */ namedComponent("CursorDock", () => forwardRef<HTMLDivElement, CursorDockProps>(
   function CursorDock(
     {
       className,
@@ -128,6 +129,4 @@ export const CursorDock = forwardRef<HTMLDivElement, CursorDockProps>(
       </div>
     );
   },
-);
-
-CursorDock.displayName = "CursorDock";
+));

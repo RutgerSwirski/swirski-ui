@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -36,7 +37,7 @@ const toneStyles = (colors: NativeThemeColors): Record<NativeCardTitleTone, Text
   inverted: { color: colors.white },
 });
 
-export const NativeCardTitle = forwardRef<
+export const NativeCardTitle = /* @__PURE__ */ namedComponent("NativeCardTitle", () => forwardRef<
   ComponentRef<typeof RNText>,
   NativeCardTitleProps
 >(function NativeCardTitle(
@@ -68,8 +69,6 @@ export const NativeCardTitle = forwardRef<
       {children}
     </RNText>
   );
-});
-
-NativeCardTitle.displayName = "NativeCardTitle";
+}));
 
 export default NativeCardTitle;

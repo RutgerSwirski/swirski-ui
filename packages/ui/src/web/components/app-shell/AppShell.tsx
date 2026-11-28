@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { ElementType, HTMLAttributes, ReactNode, createContext, forwardRef, useContext } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -40,7 +41,7 @@ const shellToneStyles: Record<AppShellTone, string> = {
 
 type AppShellStyle = Required<Pick<AppShellBaseProps, "size" | "tone" | "variant">>;
 
-const AppShellContext = createContext<AppShellStyle | null>(null);
+const AppShellContext = /* @__PURE__ */ createContext<AppShellStyle | null>(null);
 
 const defaultStyle: AppShellStyle = { size: "md", tone: "default", variant: "default" };
 
@@ -56,7 +57,7 @@ function useAppShellStyle({ size, tone, variant }: Partial<AppShellStyle>) {
 
 const regionToneStyles = { ...shellToneStyles, default: shellToneStyles.white };
 
-export const AppShell = forwardRef<HTMLElement, AppShellProps>(
+export const AppShell = /* @__PURE__ */ namedComponent("AppShell", () => forwardRef<HTMLElement, AppShellProps>(
   function AppShell(
     {
       asChild = false,
@@ -90,9 +91,7 @@ export const AppShell = forwardRef<HTMLElement, AppShellProps>(
       </AppShellContext.Provider>
     );
   },
-) as unknown as PolymorphicComponent<AppShellProps, HTMLElement>;
-
-AppShell.displayName = "AppShell";
+) as unknown as PolymorphicComponent<AppShellProps, HTMLElement>);
 
 export type AppShellSidebarProps = AppShellBaseProps & {
   /** Responsive sidebar width. */
@@ -117,7 +116,7 @@ const sidebarCollapseStyles: Record<AppShellSidebarCollapse, string> = {
   never: "flex",
 };
 
-export const AppShellSidebar = forwardRef<HTMLElement, AppShellSidebarProps>(
+export const AppShellSidebar = /* @__PURE__ */ namedComponent("AppShellSidebar", () => forwardRef<HTMLElement, AppShellSidebarProps>(
   function AppShellSidebar(
     {
       asChild = false,
@@ -160,13 +159,11 @@ export const AppShellSidebar = forwardRef<HTMLElement, AppShellSidebarProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<AppShellSidebarProps, HTMLElement>;
-
-AppShellSidebar.displayName = "AppShellSidebar";
+) as unknown as PolymorphicComponent<AppShellSidebarProps, HTMLElement>);
 
 export type AppShellBodyProps = AppShellBaseProps & HTMLAttributes<HTMLElement>;
 
-export const AppShellBody = forwardRef<HTMLElement, AppShellBodyProps>(
+export const AppShellBody = /* @__PURE__ */ namedComponent("AppShellBody", () => forwardRef<HTMLElement, AppShellBodyProps>(
   function AppShellBody(
     {
       asChild = false,
@@ -200,16 +197,14 @@ export const AppShellBody = forwardRef<HTMLElement, AppShellBodyProps>(
       </AppShellContext.Provider>
     );
   },
-) as unknown as PolymorphicComponent<AppShellBodyProps, HTMLElement>;
-
-AppShellBody.displayName = "AppShellBody";
+) as unknown as PolymorphicComponent<AppShellBodyProps, HTMLElement>);
 
 export type AppShellNavbarProps = AppShellBaseProps & {
   /** Keeps the navbar pinned to the top edge while scrolling. */
   sticky?: boolean;
 } & HTMLAttributes<HTMLElement>;
 
-export const AppShellNavbar = forwardRef<HTMLElement, AppShellNavbarProps>(
+export const AppShellNavbar = /* @__PURE__ */ namedComponent("AppShellNavbar", () => forwardRef<HTMLElement, AppShellNavbarProps>(
   function AppShellNavbar(
     {
       asChild = false,
@@ -244,13 +239,11 @@ export const AppShellNavbar = forwardRef<HTMLElement, AppShellNavbarProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<AppShellNavbarProps, HTMLElement>;
-
-AppShellNavbar.displayName = "AppShellNavbar";
+) as unknown as PolymorphicComponent<AppShellNavbarProps, HTMLElement>);
 
 export type AppShellMainProps = AppShellBaseProps & HTMLAttributes<HTMLElement>;
 
-export const AppShellMain = forwardRef<HTMLElement, AppShellMainProps>(
+export const AppShellMain = /* @__PURE__ */ namedComponent("AppShellMain", () => forwardRef<HTMLElement, AppShellMainProps>(
   function AppShellMain(
     {
       asChild = false,
@@ -282,9 +275,7 @@ export const AppShellMain = forwardRef<HTMLElement, AppShellMainProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<AppShellMainProps, HTMLElement>;
-
-AppShellMain.displayName = "AppShellMain";
+) as unknown as PolymorphicComponent<AppShellMainProps, HTMLElement>);
 
 export type AppShellContentProps = Omit<AppShellBaseProps, "size" | "tone" | "variant"> & {
   /** @deprecated Use width or style to set content dimensions. */
@@ -305,7 +296,7 @@ const contentWidthStyles: Record<AppShellContentWidth, string> = {
   full: "max-w-none",
 };
 
-export const AppShellContent = forwardRef<HTMLElement, AppShellContentProps>(
+export const AppShellContent = /* @__PURE__ */ namedComponent("AppShellContent", () => forwardRef<HTMLElement, AppShellContentProps>(
   function AppShellContent(
     {
       asChild = false,
@@ -337,6 +328,4 @@ export const AppShellContent = forwardRef<HTMLElement, AppShellContentProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<AppShellContentProps, HTMLElement>;
-
-AppShellContent.displayName = "AppShellContent";
+) as unknown as PolymorphicComponent<AppShellContentProps, HTMLElement>);

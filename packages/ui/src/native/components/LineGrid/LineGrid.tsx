@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useMemo } from "react";
 import type { ComponentRef } from "react";
@@ -42,7 +43,7 @@ export type NativeLineGridProps = Omit<ViewProps, "children" | "style"> & {
   style?: StyleProp<ViewStyle>;
 };
 
-export const NativeLineGrid = forwardRef<
+export const NativeLineGrid = /* @__PURE__ */ namedComponent("NativeLineGrid", () => forwardRef<
   ComponentRef<typeof View>,
   NativeLineGridProps
 >(function NativeLineGrid(
@@ -140,9 +141,7 @@ export const NativeLineGrid = forwardRef<
         })}
     </View>
   );
-});
-
-NativeLineGrid.displayName = "NativeLineGrid";
+}));
 
 const styles = StyleSheet.create({
   horizontalLine: {

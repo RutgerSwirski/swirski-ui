@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef, useContext, useId } from "react";
 import { FieldContext, useFieldPart } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -24,7 +25,7 @@ const toneStyles: Record<FieldHintTone, string> = {
   default: "text-[var(--sw-color-ink)]",
 };
 
-export const FieldHint = forwardRef<HTMLParagraphElement, FieldHintProps>(
+export const FieldHint = /* @__PURE__ */ namedComponent("FieldHint", () => forwardRef<HTMLParagraphElement, FieldHintProps>(
   function FieldHint(
     { className, id, variant = "default", size: sizeProp, tone = "muted", ...props },
     ref,
@@ -49,6 +50,4 @@ export const FieldHint = forwardRef<HTMLParagraphElement, FieldHintProps>(
       />
     );
   },
-);
-
-FieldHint.displayName = "FieldHint";
+));

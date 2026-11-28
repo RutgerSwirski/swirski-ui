@@ -1,0 +1,263 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { performance } from "node:perf_hooks";
+import { fileURLToPath } from "node:url";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
+import { scenarios } from "./fixtures/package-performance/scenarios.mjs";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const ui = join(root, "packages/ui");
+const fixture = mkdtempSync(join(tmpdir(), "swirski-performance-"));
+const requireUi = createRequire(join(ui, "package.json"));
+const requireDocs = createRequire(join(root, "apps/docs/package.json"));
+const run = (command, args, cwd = fixture) => execFileSync(command, args, {
+  cwd, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"],
+});
+const timed = (action) => {
+  const start = performance.now();
+  const value = action();
+  return { value, ms: Math.round(performance.now() - start) };
+};
+function files(path) {
+  if (!existsSync(path)) return [];
+  return readdirSync(path, { withFileTypes: true }).flatMap((entry) => {
+    const item = join(path, entry.name);
+    return entry.isDirectory() ? files(item) : entry.isFile() ? [item] : [];
+  });
+}
+function sizes(paths) {
+  return paths.reduce((total, path) => {
+    const data = readFileSync(path);
+    total.raw += data.length;
+    total.gzip += gzipSync(data, { level: 9 }).length;
+    total.brotli += brotliCompressSync(data, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+    return total;
+  }, { raw: 0, gzip: 0, brotli: 0 });
+}
+function moduleGraph(entry, seen = new Set()) {
+  if (seen.has(entry)) return seen;
+  seen.add(entry);
+  const source = readFileSync(entry, "utf8");
+  for (const match of source.matchAll(/(?:from\s*|import\s*)["'](\.[^"']+\.js)["']/g)) {
+    moduleGraph(resolve(dirname(entry), match[1]), seen);
+  }
+  return seen;
+}
+
+function cssStats(path) {
+  const postcss = requireUi("postcss");
+  const root = postcss.parse(readFileSync(path, "utf8"));
+  const rules = new Set();
+  let selectorRules = 0;
+  let duplicates = 0;
+  root.walkRules((rule) => {
+    const ancestors = [];
+    for (let parent = rule.parent; parent.type !== "root"; parent = parent.parent) {
+      ancestors.unshift([parent.name, parent.params]);
+    }
+    const declarations = rule.nodes.filter((node) => node.type === "decl");
+    if (!declarations.length) return;
+    selectorRules += 1;
+    const key = JSON.stringify([ancestors, rule.selector,
+      declarations.map(({ prop, value, important }) => [prop, value, Boolean(important)])]);
+    if (rules.has(key)) duplicates += 1;
+    rules.add(key);
+  });
+  return { selectorRules, duplicates };
+}
+
+const write = (path, data) => writeFileSync(join(fixture, path), data);
+const js = (paths) => paths.filter((path) => /\.m?js$/.test(path));
+const assetPath = /\.(woff2?|ttf|png|svg)$/;
+const dependencyVersion = (name) => requireUi(`${name}/package.json`).version;
+const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--package-lock=false", "--prefer-offline"], cwd);
+
+function measureMetro(tarball) {
+  const directory = join(fixture, "metro");
+  mkdirSync(directory);
+  const dependencies = {
+    "@swirski/ui": `file:../${tarball}`,
+    "@react-native/metro-config": "0.76.9",
+    metro: "0.81.5",
+    react: "18.3.1",
+    "react-native": "0.76.9",
+  };
+  write("metro/package.json", JSON.stringify({ private: true, dependencies }));
+  copyFileSync(join(root, "scripts/fixtures/package-performance/metro.cjs"), join(directory, "build.cjs"));
+  const app = (imports, element) => `import React from "react";
+import { AppRegistry } from "react-native";
+${imports}
+AppRegistry.registerComponent("PerformanceFixture", () => function App() {
+  return ${element};
+});`;
+  write("metro/react-native.js", app('import { Pressable, Text } from "react-native";',
+    'React.createElement(Pressable, { onPress: () => {} }, React.createElement(Text, null, "Save"))'));
+  write("metro/native-button.js", app('import { NativeButton } from "@swirski/ui/native";',
+    'React.createElement(NativeButton, { onPress: () => {} }, "Save")'));
+  install(directory);
+  const { ms } = timed(() => run(process.execPath, ["build.cjs"], directory));
+  return { dependencies, ms, baseline: sizes([join(directory, "framework-bundle.js")]),
+    nativeButton: sizes([join(directory, "native-button-bundle.js")]) };
+}
+
+try {
+  const alternative = process.argv.find((arg) => arg.startsWith("--package-dir="))?.slice("--package-dir=".length);
+  const build = alternative || process.argv.includes("--skip-build")
+    ? undefined : timed(() => run("pnpm", ["build:ui"], root)).ms;
+  const [pack] = JSON.parse(run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", fixture], alternative ?? ui));
+  const versions = Object.fromEntries(
+    ["react", "react-dom", "vite", "typescript", "@types/react", "@types/react-dom"]
+      .map((name) => [name, dependencyVersion(name)]),
+  );
+  if (process.argv.includes("--next")) {
+    versions.next = requireDocs("next/package.json").version;
+    versions["@types/node"] = requireDocs("@types/node/package.json").version;
+  }
+  write("package.json", JSON.stringify({ private: true, type: "module", dependencies: {
+    ...versions, "@swirski/ui": `file:./${pack.filename}`,
+  } }));
+  install(fixture);
+
+  const installed = join(fixture, "node_modules/@swirski/ui");
+  const dist = join(installed, "dist");
+  const packageFiles = files(installed);
+  const installedMeta = JSON.parse(readFileSync(join(installed, "package.json"), "utf8"));
+  const cases = { ...scenarios };
+  if (installedMeta.exports["./button"]) {
+    cases["button-subpath"] = {
+      ...cases.button,
+      imports: 'import { Button } from "@swirski/ui/button";',
+    };
+  }
+  const webGraph = [...moduleGraph(join(dist, "index.js"))];
+  const nativeGraph = [...moduleGraph(join(dist, "native/index.js"))];
+  const dependencies = Object.fromEntries(readdirSync(join(fixture, "node_modules/@floating-ui")).map((name) => {
+    const pkg = join(fixture, "node_modules/@floating-ui", name);
+    return [`@floating-ui/${name}`, sizes(js(files(pkg)).filter((path) => path.endsWith(".mjs")))];
+  }));
+  dependencies.clsx = sizes([join(fixture, "node_modules/clsx/dist/clsx.mjs")]);
+
+  const result = {
+    node: process.version, versions, buildMs: build, tarball: pack.size,
+    installed: packageFiles.reduce((sum, path) => sum + statSync(path).size, 0),
+    package: {
+      web: sizes(webGraph),
+      native: sizes(nativeGraph),
+      webEntry: sizes([join(dist, "index.js")]),
+      nativeEntry: sizes([join(dist, "native/index.js")]),
+      javascript: sizes(js(files(dist))),
+      declarations: sizes(files(dist).filter((name) => name.endsWith(".d.ts"))),
+      styles: sizes([join(dist, "styles.css")]),
+      styleRules: cssStats(join(dist, "styles.css")),
+      reset: sizes([join(dist, "reset.css")]),
+      fontCss: sizes([join(dist, "fonts.css")]),
+      webAssets: sizes(files(join(dist, "fonts")).filter((name) => assetPath.test(name))),
+      nativeAssets: sizes(files(join(dist, "native/fonts")).filter((name) => assetPath.test(name))),
+    },
+    dependencies, vite: {},
+  };
+
+  write("index.html", "<!doctype html><html lang=en><title>Performance fixture</title><div id=root></div><script type=module src=/main.tsx></script></html>");
+  write("vite.config.mjs", `export default {
+    oxc: { jsx: { runtime: "automatic" } },
+    plugins: [{ name: "module-sizes", generateBundle(_, output) {
+      const chunks = Object.values(output).filter(item => item.type === "chunk");
+      this.emitFile({type: "asset", fileName: "modules.json", source: JSON.stringify(
+        chunks.flatMap(chunk => Object.entries(chunk.modules).map(([id, module]) => [id, module.renderedLength, module.renderedExports, module.removedExports]))
+      )});
+    }}]
+  };`);
+  for (const [name, { imports, content }] of Object.entries(cases)) {
+    write("main.tsx", `import { createRoot } from "react-dom/client";
+${name === "react" ? "" : 'import "@swirski/ui/styles.css";'}
+${imports}
+createRoot(document.querySelector("#root")!).render(${content});`);
+    const ms = timed(() => run("npm", ["exec", "--", "vite", "build"])).ms;
+    const output = join(fixture, "dist");
+    const chunks = js(files(output));
+    const bundle = chunks.map((path) => readFileSync(path, "utf8")).join("");
+    const modules = JSON.parse(readFileSync(join(output, "modules.json"), "utf8"));
+    const swirski = modules.filter(([id]) => id.includes("/@swirski/ui/") || id.includes("/@floating-ui/") || id.includes("/clsx/"));
+    result.vite[name] = {
+      ms, javascript: sizes(chunks), css: sizes(files(output).filter((path) => path.endsWith(".css"))),
+      swirskiModules: swirski.map(([id, length, rendered, removed]) => ({
+        id: id.split("/node_modules/").at(-1), length, rendered, removedCount: removed?.length ?? 0,
+      })),
+      markers: { loader: bundle.includes("swirski-pixel-bounce"), cursor: bundle.includes("swirski-cursor-pressed"), native: bundle.includes("reduceMotionChanged"), theme: bundle.includes("--sw-color-accent") },
+    };
+  }
+  write("native.mjs", 'import { NativeButton } from "@swirski/ui/native"; export { NativeButton };');
+  write("native.config.mjs", `export default { build: { lib: { entry: "native.mjs", formats: ["es"], fileName: "native" }, rollupOptions: { external: ["react", "react/jsx-runtime", "react-native"] } } };`);
+  run("npm", ["exec", "--", "vite", "build", "--config", "native.config.mjs"]);
+  const nativeFiles = js(files(join(fixture, "dist")));
+  const nativeText = nativeFiles.map((path) => readFileSync(path, "utf8")).join("");
+  result.nativeBundle = { javascript: sizes(nativeFiles), webMarkers: /@floating-ui|react-dom|data-swirski-component/.test(nativeText) };
+
+  if (versions.next) {
+    mkdirSync(join(fixture, "app"));
+    write("next.config.mjs", "export default { experimental: { cpus: 2 } };");
+    write("app/layout.tsx", 'import type { ReactNode } from "react"; export default function Layout({children}: {children: ReactNode}) { return <html lang="en"><body>{children}</body></html>; }');
+    for (const [name, { imports, content }] of Object.entries(cases)) {
+      mkdirSync(join(fixture, "app", name));
+      const cssImport = name === "react" ? "" : 'import "@swirski/ui/styles.css";';
+      const routeImports = name === "themed" && process.argv.includes("--legacy-theme")
+        ? imports.replace(", createSwirskiTheme", "")
+        : imports;
+      const routeContent = name === "themed" && process.argv.includes("--legacy-theme")
+        ? content.replace('createSwirskiTheme({ semantic: { primary: "#254d80" } })', '{ semantic: { primary: "#254d80" } }')
+        : content;
+      if (name === "complete") {
+        write(`app/${name}/catalogue.tsx`, `"use client";\n${routeImports}\nexport default function Catalogue() { return ${routeContent}; }`);
+        write(`app/${name}/page.tsx`, `${cssImport}\nexport { default } from "./catalogue";`);
+      } else {
+        write(`app/${name}/page.tsx`, `${cssImport}\n${routeImports}\nexport default function Page() { return ${routeContent}; }`);
+      }
+    }
+    result.next = { ms: timed(() => run("npm", ["exec", "--", "next", "build"])).ms, routes: {} };
+    for (const name of Object.keys(cases)) {
+      const html = readFileSync(join(fixture, ".next/server/app", `${name}.html`), "utf8");
+      const chunks = [...new Set([...html.matchAll(/(?:src|href)="\/_next\/([^"]+\.(?:js|css))"/g)].map((match) => join(fixture, ".next", match[1])))];
+      result.next.routes[name] = {
+        javascript: sizes(js(chunks)),
+        css: sizes(chunks.filter((path) => path.endsWith(".css"))),
+        serverMarkup: html.includes("<main"),
+        progressMarkup: html.includes('data-swirski-component="progress"'),
+        themeMarkup: name === "themed" && html.includes("--sw-color-blue:#254d80"),
+      };
+    }
+    result.next.serverJavascript = sizes(js(files(join(fixture, ".next/server"))));
+  }
+  if (process.argv.includes("--metro")) result.metro = measureMetro(pack.filename);
+  if (process.argv.includes("--check")) {
+    const { button, basics, complete, interactions, react } = result.vite;
+    for (const small of [button, basics]) {
+      assert.equal(small.markers.loader, false, "Small bundles retain Loader");
+      assert.equal(small.markers.cursor, false, "Small bundles retain Cursor");
+      assert.ok(!small.swirskiModules.some(({ id }) => id.startsWith("@floating-ui/")), "Small bundles retain Floating UI");
+      assert.ok(small.javascript.gzip - react.javascript.gzip < 15_000, "Small bundles add more than 15 kB gzip");
+    }
+    assert.ok(interactions.swirskiModules.some(({ id }) => id.startsWith("@floating-ui/")));
+    assert.ok(complete.markers.loader && complete.markers.cursor);
+    assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
+    assert.equal(result.nativeBundle.webMarkers, false);
+    if (result.next) {
+      const routes = result.next.routes;
+      assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
+      assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
+      assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
+      for (const name of ["button", "basics", "themed"]) {
+        assert.ok(routes[name].javascript.gzip - routes.react.javascript.gzip < 20_000, `${name} route adds more than 20 kB gzip`);
+      }
+    }
+  }
+  console.log(JSON.stringify(result, null, 2));
+} catch (error) {
+  console.error(error.stdout?.toString() ?? "", error.stderr?.toString() ?? "", error.message);
+  process.exitCode = 1;
+} finally {
+  rmSync(fixture, { recursive: true, force: true });
+}

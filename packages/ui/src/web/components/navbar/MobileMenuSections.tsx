@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type {
   AnchorHTMLAttributes,
   ElementType,
@@ -23,7 +24,7 @@ export type MobileMenuHeaderProps = {
   tone?: NavbarTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const MobileMenuHeader = forwardRef<
+export const MobileMenuHeader = /* @__PURE__ */ namedComponent("MobileMenuHeader", () => forwardRef<
   HTMLDivElement,
   MobileMenuHeaderProps
 >(function MobileMenuHeader(
@@ -54,9 +55,7 @@ export const MobileMenuHeader = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<MobileMenuHeaderProps, HTMLDivElement>;
-
-MobileMenuHeader.displayName = "MobileMenuHeader";
+}) as unknown as PolymorphicComponent<MobileMenuHeaderProps, HTMLDivElement>);
 
 export type MobileMenuTitleProps = {
   asChild?: boolean;
@@ -68,7 +67,7 @@ export type MobileMenuTitleProps = {
   tone?: NavbarTone;
 } & HTMLAttributes<HTMLHeadingElement>;
 
-export const MobileMenuTitle = forwardRef<
+export const MobileMenuTitle = /* @__PURE__ */ namedComponent("MobileMenuTitle", () => forwardRef<
   HTMLHeadingElement,
   MobileMenuTitleProps
 >(function MobileMenuTitle(
@@ -96,9 +95,7 @@ export const MobileMenuTitle = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<MobileMenuTitleProps, HTMLHeadingElement>;
-
-MobileMenuTitle.displayName = "MobileMenuTitle";
+}) as unknown as PolymorphicComponent<MobileMenuTitleProps, HTMLHeadingElement>);
 
 export type MobileMenuNavProps = {
   asChild?: boolean;
@@ -110,7 +107,7 @@ export type MobileMenuNavProps = {
   tone?: NavbarTone;
 } & HTMLAttributes<HTMLElement>;
 
-export const MobileMenuNav = forwardRef<HTMLElement, MobileMenuNavProps>(
+export const MobileMenuNav = /* @__PURE__ */ namedComponent("MobileMenuNav", () => forwardRef<HTMLElement, MobileMenuNavProps>(
   function MobileMenuNav(
     {
       asChild = false,
@@ -137,9 +134,7 @@ export const MobileMenuNav = forwardRef<HTMLElement, MobileMenuNavProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<MobileMenuNavProps, HTMLElement>;
-
-MobileMenuNav.displayName = "MobileMenuNav";
+) as unknown as PolymorphicComponent<MobileMenuNavProps, HTMLElement>);
 
 export type MobileMenuLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   active?: boolean;
@@ -153,7 +148,7 @@ export type MobileMenuLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   tone?: NavbarTone;
 };
 
-export const MobileMenuLink = forwardRef<
+export const MobileMenuLink = /* @__PURE__ */ namedComponent("MobileMenuLink", () => forwardRef<
   HTMLAnchorElement,
   MobileMenuLinkProps
 >(function MobileMenuLink(
@@ -204,6 +199,4 @@ export const MobileMenuLink = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<MobileMenuLinkProps, HTMLAnchorElement>;
-
-MobileMenuLink.displayName = "MobileMenuLink";
+}) as unknown as PolymorphicComponent<MobileMenuLinkProps, HTMLAnchorElement>);

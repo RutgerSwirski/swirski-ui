@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { InputHTMLAttributes, ReactNode, forwardRef, useEffect, useId, useMemo, useRef } from "react";
 import { useFieldControl } from "../../system/field";
 import { cn, composeRefs, swirskiAttrs } from "../../system";
@@ -46,7 +47,7 @@ const checkToneStyles: Record<CheckboxTone, string> = {
   red: "text-[color:var(--sw-color-on-red)]",
 };
 
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
+export const Checkbox = /* @__PURE__ */ namedComponent("Checkbox", () => forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
     {
       label,
@@ -164,6 +165,4 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       </label>
     );
   },
-);
-
-Checkbox.displayName = "Checkbox";
+));

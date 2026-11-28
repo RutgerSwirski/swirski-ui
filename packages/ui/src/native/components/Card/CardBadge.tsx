@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -49,7 +50,7 @@ const positionStyles: Record<NativeCardBadgePosition, TextStyle> = {
   "bottom-right": { bottom: 12, right: 12 },
 };
 
-export const NativeCardBadge = forwardRef<
+export const NativeCardBadge = /* @__PURE__ */ namedComponent("NativeCardBadge", () => forwardRef<
   ComponentRef<typeof RNText>,
   NativeCardBadgeProps
 >(function NativeCardBadge(
@@ -102,8 +103,6 @@ export const NativeCardBadge = forwardRef<
       {children}
     </RNText>
   );
-});
-
-NativeCardBadge.displayName = "NativeCardBadge";
+}));
 
 export default NativeCardBadge;

@@ -19,7 +19,7 @@ type DialogContextValue = {
   setDescribedById: (id: string | undefined) => void;
 };
 
-export const DialogContext = createContext<DialogContextValue | null>(null);
+export const DialogContext = /* @__PURE__ */ createContext<DialogContextValue | null>(null);
 
 export type DialogProps = {
   children: ReactNode;

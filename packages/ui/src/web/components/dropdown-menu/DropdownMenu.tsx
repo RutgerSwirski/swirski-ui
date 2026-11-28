@@ -1,4 +1,5 @@
 "use client";
+import { namedComponent } from "../../../shared/contracts";
 import { useOverlayLayer } from "../../system/overlay";
 
 import { useControllableState } from "../../hooks/use-controllable-state/useControllableState";
@@ -35,7 +36,7 @@ export type DropdownMenuProps = {
   tone?: DropdownMenuTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DropdownMenu = forwardRef<HTMLDivElement, DropdownMenuProps>(
+export const DropdownMenu = /* @__PURE__ */ namedComponent("DropdownMenu", () => forwardRef<HTMLDivElement, DropdownMenuProps>(
   function DropdownMenu(
     {
       children,
@@ -96,9 +97,7 @@ export const DropdownMenu = forwardRef<HTMLDivElement, DropdownMenuProps>(
       </DropdownMenuContext.Provider>
     );
   },
-);
-
-DropdownMenu.displayName = "DropdownMenu";
+));
 
 export type DropdownMenuSeparatorProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -109,7 +108,7 @@ export type DropdownMenuSeparatorProps = {
   tone?: DropdownMenuTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DropdownMenuSeparator = forwardRef<
+export const DropdownMenuSeparator = /* @__PURE__ */ namedComponent("DropdownMenuSeparator", () => forwardRef<
   HTMLDivElement,
   DropdownMenuSeparatorProps
 >(function DropdownMenuSeparator(
@@ -128,6 +127,4 @@ export const DropdownMenuSeparator = forwardRef<
       {...props}
     />
   );
-});
-
-DropdownMenuSeparator.displayName = "DropdownMenuSeparator";
+}));

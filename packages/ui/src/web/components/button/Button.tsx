@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -105,7 +106,7 @@ const sizeStyles: Record<ButtonSize, string> = {
   lg: "min-h-[var(--sw-button-height-lg,calc(14*var(--sw-spacing-unit,0.25rem)))] px-[calc(7*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))] text-[length:calc(1rem*var(--sw-type-scale,1))] leading-[calc(1.5rem*var(--sw-type-scale,1))]",
 };
 
-export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
+export const Button = /* @__PURE__ */ namedComponent("Button", () => forwardRef<HTMLElement, ButtonProps>(function Button(
   {
     as,
     asChild = false,
@@ -207,9 +208,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     ? (disabled ? disabledLinkProps : undefined)
     : { disabled: disabled || undefined };
   return <Component {...componentProps} {...disabledProps}>{content(children)}</Component>;
-}) as unknown as PolymorphicComponent<ButtonProps, HTMLElement>;
-
-Button.displayName = "Button";
+}) as unknown as PolymorphicComponent<ButtonProps, HTMLElement>);
 
 function ButtonIcon({ icon }: { icon: "arrow-up-right" | "github" }) {
   if (icon === "github") {

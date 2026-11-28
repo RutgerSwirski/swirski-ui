@@ -180,6 +180,15 @@ function collectDefaults(sourceFile) {
       while (ts.isAsExpression(initializer) || ts.isSatisfiesExpression(initializer)) {
         initializer = initializer.expression;
       }
+      if (ts.isCallExpression(initializer) && initializer.expression.getText(sourceFile) === "namedComponent") {
+        const factory = initializer.arguments[1];
+        if (factory && ts.isArrowFunction(factory)) {
+          initializer = factory.body;
+          while (ts.isAsExpression(initializer) || ts.isSatisfiesExpression(initializer)) {
+            initializer = initializer.expression;
+          }
+        }
+      }
 
       if (
         ts.isArrowFunction(initializer) ||

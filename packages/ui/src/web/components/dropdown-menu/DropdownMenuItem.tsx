@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -21,7 +22,7 @@ export type DropdownMenuItemProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   active?: boolean;
 };
 
-export const DropdownMenuItem = forwardRef<
+export const DropdownMenuItem = /* @__PURE__ */ namedComponent("DropdownMenuItem", () => forwardRef<
   HTMLButtonElement,
   DropdownMenuItemProps
 >(function DropdownMenuItem(
@@ -80,6 +81,4 @@ export const DropdownMenuItem = forwardRef<
       aria-disabled={isDisabled || undefined}
     />
   );
-}) as unknown as PolymorphicComponent<DropdownMenuItemProps, HTMLButtonElement>;
-
-DropdownMenuItem.displayName = "DropdownMenuItem";
+}) as unknown as PolymorphicComponent<DropdownMenuItemProps, HTMLButtonElement>);

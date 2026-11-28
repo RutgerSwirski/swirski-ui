@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, type ReactNode } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { cn, swirskiAttrs } from "../../system";
@@ -14,7 +15,7 @@ export type HeroLeadProps = {
   weight?: TextWeight;
 } & TextProps;
 
-export const HeroLead = forwardRef<HTMLElement, HeroLeadProps>(
+export const HeroLead = /* @__PURE__ */ namedComponent("HeroLead", () => forwardRef<HTMLElement, HeroLeadProps>(
   function HeroLead(
     {
       children,
@@ -42,6 +43,4 @@ export const HeroLead = forwardRef<HTMLElement, HeroLeadProps>(
       </Text>
     );
   },
-) as unknown as PolymorphicComponent<HeroLeadProps, HTMLElement>;
-
-HeroLead.displayName = "HeroLead";
+) as unknown as PolymorphicComponent<HeroLeadProps, HTMLElement>);

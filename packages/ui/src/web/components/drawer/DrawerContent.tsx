@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes } from "react";
 import { forwardRef, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -23,7 +24,7 @@ export type DrawerContentProps = HTMLAttributes<HTMLDivElement> & {
   tone?: DrawerTone;
 };
 
-export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
+export const DrawerContent = /* @__PURE__ */ namedComponent("DrawerContent", () => forwardRef<HTMLDivElement, DrawerContentProps>(
   function DrawerContent(
     {
       side = "right",
@@ -89,6 +90,4 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
       portalRoot,
     );
   },
-);
-
-DrawerContent.displayName = "DrawerContent";
+));

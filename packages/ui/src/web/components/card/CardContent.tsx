@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef, useContext } from "react";
 import { CardSizeContext } from "./CardSizeContext";
 import type { PolymorphicComponent } from "../../system";
@@ -21,7 +22,7 @@ const sizeStyles: Record<CardContentSize, string> = {
   lg: "p-[var(--sw-card-padding,calc(6*var(--sw-spacing-unit,0.25rem)))]",
 };
 
-export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(
+export const CardContent = /* @__PURE__ */ namedComponent("CardContent", () => forwardRef<HTMLDivElement, CardContentProps>(
   function CardContent(
     {
       asChild = false,
@@ -52,6 +53,4 @@ export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<CardContentProps, HTMLDivElement>;
-
-CardContent.displayName = "CardContent";
+) as unknown as PolymorphicComponent<CardContentProps, HTMLDivElement>);

@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import {
   AnchorHTMLAttributes,
   ElementType,
@@ -22,7 +23,7 @@ export type BreadcrumbProps = {
   tone?: BreadcrumbTone;
 } & HTMLAttributes<HTMLElement>;
 
-export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
+export const Breadcrumb = /* @__PURE__ */ namedComponent("Breadcrumb", () => forwardRef<HTMLElement, BreadcrumbProps>(
   function Breadcrumb(
     {
       asChild = false,
@@ -46,9 +47,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<BreadcrumbProps, HTMLElement>;
-
-Breadcrumb.displayName = "Breadcrumb";
+) as unknown as PolymorphicComponent<BreadcrumbProps, HTMLElement>);
 
 export type BreadcrumbListProps = {
   asChild?: boolean;
@@ -60,7 +59,7 @@ export type BreadcrumbListProps = {
   tone?: BreadcrumbTone;
 } & HTMLAttributes<HTMLOListElement>;
 
-export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
+export const BreadcrumbList = /* @__PURE__ */ namedComponent("BreadcrumbList", () => forwardRef<HTMLOListElement, BreadcrumbListProps>(
   function BreadcrumbList(
     {
       asChild = false,
@@ -86,9 +85,7 @@ export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<BreadcrumbListProps, HTMLOListElement>;
-
-BreadcrumbList.displayName = "BreadcrumbList";
+) as unknown as PolymorphicComponent<BreadcrumbListProps, HTMLOListElement>);
 
 export type BreadcrumbItemProps = {
   asChild?: boolean;
@@ -100,7 +97,7 @@ export type BreadcrumbItemProps = {
   tone?: BreadcrumbTone;
 } & HTMLAttributes<HTMLLIElement>;
 
-export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
+export const BreadcrumbItem = /* @__PURE__ */ namedComponent("BreadcrumbItem", () => forwardRef<HTMLLIElement, BreadcrumbItemProps>(
   function BreadcrumbItem(
     {
       asChild = false,
@@ -123,9 +120,7 @@ export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<BreadcrumbItemProps, HTMLLIElement>;
-
-BreadcrumbItem.displayName = "BreadcrumbItem";
+) as unknown as PolymorphicComponent<BreadcrumbItemProps, HTMLLIElement>);
 
 export type BreadcrumbLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   as?: ElementType;
@@ -138,7 +133,7 @@ export type BreadcrumbLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   tone?: "default" | "muted";
 };
 
-export const BreadcrumbLink = forwardRef<
+export const BreadcrumbLink = /* @__PURE__ */ namedComponent("BreadcrumbLink", () => forwardRef<
   HTMLAnchorElement,
   BreadcrumbLinkProps
 >(function BreadcrumbLink(
@@ -168,9 +163,7 @@ export const BreadcrumbLink = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<BreadcrumbLinkProps, HTMLAnchorElement>;
-
-BreadcrumbLink.displayName = "BreadcrumbLink";
+}) as unknown as PolymorphicComponent<BreadcrumbLinkProps, HTMLAnchorElement>);
 
 export type BreadcrumbPageProps = {
   asChild?: boolean;
@@ -181,7 +174,7 @@ export type BreadcrumbPageProps = {
   tone?: "muted" | "default";
 } & HTMLAttributes<HTMLSpanElement>;
 
-export const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(
+export const BreadcrumbPage = /* @__PURE__ */ namedComponent("BreadcrumbPage", () => forwardRef<HTMLSpanElement, BreadcrumbPageProps>(
   function BreadcrumbPage(
     {
       asChild = false,
@@ -205,9 +198,7 @@ export const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<BreadcrumbPageProps, HTMLSpanElement>;
-
-BreadcrumbPage.displayName = "BreadcrumbPage";
+) as unknown as PolymorphicComponent<BreadcrumbPageProps, HTMLSpanElement>);
 
 export type BreadcrumbSeparatorProps = {
   asChild?: boolean;
@@ -219,7 +210,7 @@ export type BreadcrumbSeparatorProps = {
   tone?: "muted" | "default";
 } & HTMLAttributes<HTMLSpanElement>;
 
-export const BreadcrumbSeparator = forwardRef<
+export const BreadcrumbSeparator = /* @__PURE__ */ namedComponent("BreadcrumbSeparator", () => forwardRef<
   HTMLSpanElement,
   BreadcrumbSeparatorProps
 >(function BreadcrumbSeparator(
@@ -247,6 +238,4 @@ export const BreadcrumbSeparator = forwardRef<
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<BreadcrumbSeparatorProps, HTMLSpanElement>;
-
-BreadcrumbSeparator.displayName = "BreadcrumbSeparator";
+}) as unknown as PolymorphicComponent<BreadcrumbSeparatorProps, HTMLSpanElement>);

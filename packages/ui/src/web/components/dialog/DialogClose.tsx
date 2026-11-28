@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -23,7 +24,7 @@ export type DialogCloseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: DialogTone;
 };
 
-export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
+export const DialogClose = /* @__PURE__ */ namedComponent("DialogClose", () => forwardRef<HTMLButtonElement, DialogCloseProps>(
   function DialogClose(
     {
       asChild = false,
@@ -78,6 +79,4 @@ export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<DialogCloseProps, HTMLButtonElement>;
-
-DialogClose.displayName = "DialogClose";
+) as unknown as PolymorphicComponent<DialogCloseProps, HTMLButtonElement>);

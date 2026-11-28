@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -27,7 +28,7 @@ const toneStyles: Record<SectionLabelTone, string> = {
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
 };
 
-export const SectionLabel = forwardRef<HTMLHeadingElement, SectionLabelProps>(
+export const SectionLabel = /* @__PURE__ */ namedComponent("SectionLabel", () => forwardRef<HTMLHeadingElement, SectionLabelProps>(
   function SectionLabel(
     {
       asChild = false,
@@ -59,6 +60,4 @@ export const SectionLabel = forwardRef<HTMLHeadingElement, SectionLabelProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<SectionLabelProps, HTMLHeadingElement>;
-
-SectionLabel.displayName = "SectionLabel";
+) as unknown as PolymorphicComponent<SectionLabelProps, HTMLHeadingElement>);

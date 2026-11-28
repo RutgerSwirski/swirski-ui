@@ -1,4 +1,5 @@
 "use client";
+import { namedComponent } from "../../../shared/contracts";
 import { useFieldControl } from "../../system/field";
 import { useOverlayLayer } from "../../system/overlay";
 
@@ -68,7 +69,7 @@ export type SelectProps = {
   tone?: SelectTone;
 } & Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange">;
 
-export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
+export const Select = /* @__PURE__ */ namedComponent("Select", () => forwardRef<HTMLDivElement, SelectProps>(function Select(
   {
     options,
     value,
@@ -440,6 +441,4 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         )}
     </div>
   );
-});
-
-Select.displayName = "Select";
+}));

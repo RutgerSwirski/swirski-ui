@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef, useCallback, useId, useState } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { FieldContext, type FieldContextValue } from "../../system/field";
@@ -29,7 +30,7 @@ const sizeStyles: Record<FieldSize, string> = {
   lg: "gap-3",
 };
 
-export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
+export const Field = /* @__PURE__ */ namedComponent("Field", () => forwardRef<HTMLDivElement, FieldProps>(function Field(
   {
     asChild = false,
     controlId,
@@ -84,6 +85,4 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       />
     </FieldContext.Provider>
   );
-}) as unknown as PolymorphicComponent<FieldProps, HTMLDivElement>;
-
-Field.displayName = "Field";
+}) as unknown as PolymorphicComponent<FieldProps, HTMLDivElement>);

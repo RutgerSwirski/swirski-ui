@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, TextareaHTMLAttributes } from "react";
 import { useFieldControl } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -25,7 +26,7 @@ const toneStyles: Record<TextareaTone, string> = {
   danger: "border-[color:var(--sw-color-red)]",
 };
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
+export const Textarea = /* @__PURE__ */ namedComponent("Textarea", () => forwardRef<HTMLTextAreaElement, TextareaProps>(
   (
     { className, variant = "default", size: sizeProp, tone: toneProp, ...props },
     ref,
@@ -53,6 +54,4 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       />
     );
   },
-);
-
-Textarea.displayName = "Textarea";
+));

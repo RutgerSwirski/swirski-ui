@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef, useContext } from "react";
 import { CardSizeContext } from "./CardSizeContext";
 import type { PolymorphicComponent } from "../../system";
@@ -29,7 +30,7 @@ const toneStyles: Record<CardTitleTone, string> = {
   inverted: "text-white",
 };
 
-export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
+export const CardTitle = /* @__PURE__ */ namedComponent("CardTitle", () => forwardRef<HTMLHeadingElement, CardTitleProps>(
   function CardTitle(
     {
       asChild = false,
@@ -63,6 +64,4 @@ export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<CardTitleProps, HTMLHeadingElement>;
-
-CardTitle.displayName = "CardTitle";
+) as unknown as PolymorphicComponent<CardTitleProps, HTMLHeadingElement>);

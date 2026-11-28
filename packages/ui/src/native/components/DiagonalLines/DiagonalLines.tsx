@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useMemo } from "react";
 import type { ComponentRef } from "react";
@@ -36,7 +37,7 @@ export type NativeDiagonalLinesProps = Omit<ViewProps, "children" | "style"> & {
   style?: StyleProp<ViewStyle>;
 };
 
-export const NativeDiagonalLines = forwardRef<
+export const NativeDiagonalLines = /* @__PURE__ */ namedComponent("NativeDiagonalLines", () => forwardRef<
   ComponentRef<typeof View>,
   NativeDiagonalLinesProps
 >(function NativeDiagonalLines(
@@ -112,9 +113,7 @@ export const NativeDiagonalLines = forwardRef<
       ) : null}
     </View>
   );
-});
-
-NativeDiagonalLines.displayName = "NativeDiagonalLines";
+}));
 
 const styles = StyleSheet.create({
   line: {

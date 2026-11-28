@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -46,7 +47,7 @@ const sizeStyles: Record<BadgeSize, string> = {
   lg: "px-4 py-2 text-base",
 };
 
-export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
+export const Badge = /* @__PURE__ */ namedComponent("Badge", () => forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   {
     asChild = false,
     children,
@@ -80,6 +81,4 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<BadgeProps, HTMLSpanElement>;
-
-Badge.displayName = "Badge";
+}) as unknown as PolymorphicComponent<BadgeProps, HTMLSpanElement>);

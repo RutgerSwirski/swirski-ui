@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -53,7 +54,7 @@ const sizeStyles: Record<AlertSize, string> = {
   lg: "p-[calc(6*var(--sw-spacing-unit,0.25rem))]",
 };
 
-export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
+export const Alert = /* @__PURE__ */ namedComponent("Alert", () => forwardRef<HTMLDivElement, AlertProps>(function Alert(
   {
     asChild = false,
     variant = "solid",
@@ -86,6 +87,4 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<AlertProps, HTMLDivElement>;
-
-Alert.displayName = "Alert";
+}) as unknown as PolymorphicComponent<AlertProps, HTMLDivElement>);

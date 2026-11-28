@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes } from "react";
 import { forwardRef, useEffect } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -17,7 +18,7 @@ export type DrawerHeaderProps = {
   tone?: DrawerTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(
+export const DrawerHeader = /* @__PURE__ */ namedComponent("DrawerHeader", () => forwardRef<HTMLDivElement, DrawerHeaderProps>(
   function DrawerHeader(
     {
       asChild = false,
@@ -44,9 +45,7 @@ export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<DrawerHeaderProps, HTMLDivElement>;
-
-DrawerHeader.displayName = "DrawerHeader";
+) as unknown as PolymorphicComponent<DrawerHeaderProps, HTMLDivElement>);
 
 export type DrawerTitleProps = {
   asChild?: boolean;
@@ -57,7 +56,7 @@ export type DrawerTitleProps = {
   tone?: DrawerTone;
 } & HTMLAttributes<HTMLHeadingElement>;
 
-export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(
+export const DrawerTitle = /* @__PURE__ */ namedComponent("DrawerTitle", () => forwardRef<HTMLHeadingElement, DrawerTitleProps>(
   function DrawerTitle(
     {
       asChild = false,
@@ -96,9 +95,7 @@ export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<DrawerTitleProps, HTMLHeadingElement>;
-
-DrawerTitle.displayName = "DrawerTitle";
+) as unknown as PolymorphicComponent<DrawerTitleProps, HTMLHeadingElement>);
 
 export type DrawerDescriptionProps = {
   asChild?: boolean;
@@ -110,7 +107,7 @@ export type DrawerDescriptionProps = {
   tone?: DrawerTone;
 } & HTMLAttributes<HTMLParagraphElement>;
 
-export const DrawerDescription = forwardRef<
+export const DrawerDescription = /* @__PURE__ */ namedComponent("DrawerDescription", () => forwardRef<
   HTMLParagraphElement,
   DrawerDescriptionProps
 >(function DrawerDescription(
@@ -146,6 +143,4 @@ export const DrawerDescription = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<DrawerDescriptionProps, HTMLParagraphElement>;
-
-DrawerDescription.displayName = "DrawerDescription";
+}) as unknown as PolymorphicComponent<DrawerDescriptionProps, HTMLParagraphElement>);

@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -14,7 +15,7 @@ export type NativeCardContentProps = Omit<ViewProps, "style"> & {
   style?: StyleProp<ViewStyle>;
 };
 
-export const NativeCardContent = forwardRef<
+export const NativeCardContent = /* @__PURE__ */ namedComponent("NativeCardContent", () => forwardRef<
   ComponentRef<typeof View>,
   NativeCardContentProps
 >(function NativeCardContent(
@@ -32,8 +33,6 @@ export const NativeCardContent = forwardRef<
       {children}
     </View>
   );
-});
-
-NativeCardContent.displayName = "NativeCardContent";
+}));
 
 export default NativeCardContent;

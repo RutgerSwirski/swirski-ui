@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
 import { cn, swirskiAttrs } from "../../system";
 import { useSwirskiCursor } from "./CursorProvider";
@@ -17,7 +18,7 @@ export type CursorPickerProps = {
   tone?: "default";
 } & HTMLAttributes<HTMLDivElement>;
 
-export const CursorPicker = forwardRef<HTMLDivElement, CursorPickerProps>(
+export const CursorPicker = /* @__PURE__ */ namedComponent("CursorPicker", () => forwardRef<HTMLDivElement, CursorPickerProps>(
   function CursorPicker(
     {
       buttonTabIndex,
@@ -109,6 +110,4 @@ export const CursorPicker = forwardRef<HTMLDivElement, CursorPickerProps>(
       </div>
     );
   },
-);
-
-CursorPicker.displayName = "CursorPicker";
+));

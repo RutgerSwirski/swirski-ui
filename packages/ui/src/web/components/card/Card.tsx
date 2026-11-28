@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import { CardSizeContext } from "./CardSizeContext";
 import type { PolymorphicComponent } from "../../system";
@@ -53,7 +54,7 @@ const interactiveStyles =
 const interactiveShadowStyles =
   "hover:shadow-[var(--sw-card-shadow,calc(12px*var(--sw-shadow-scale,1))_calc(12px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))] active:shadow-[var(--sw-card-shadow,calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))]";
 
-export const Card = forwardRef<HTMLElement, CardProps>(function Card(
+export const Card = /* @__PURE__ */ namedComponent("Card", () => forwardRef<HTMLElement, CardProps>(function Card(
   {
     asChild = false,
     children,
@@ -93,6 +94,4 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
       </Component>
     </CardSizeContext.Provider>
   );
-}) as unknown as PolymorphicComponent<CardProps, HTMLElement>;
-
-Card.displayName = "Card";
+}) as unknown as PolymorphicComponent<CardProps, HTMLElement>);

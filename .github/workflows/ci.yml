@@ -82,6 +82,9 @@ jobs:
       - name: Check UI package tarball
         run: pnpm check:ui-package
 
+      - name: Check packed production bundles
+        run: pnpm measure:ui --skip-build --next --check
+
       - name: Check standalone CLI tarball
         run: pnpm test:cli
 
