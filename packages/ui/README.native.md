@@ -61,6 +61,10 @@ node_modules/@swirski/ui/dist/native/fonts/Inter_700Bold.ttf
 node_modules/@swirski/ui/dist/native/fonts/Inter_900Black.ttf
 ```
 
+The SIL Open Font License 1.1 texts and copyright notices are in
+`node_modules/@swirski/ui/dist/native/licenses/`. Include the relevant notices
+in your app's third-party notices when distributing the bundled fonts.
+
 If you prefer manual setup, add the font path yourself:
 
 ```js

@@ -76,6 +76,33 @@ const assetPath = /\.(woff2?|ttf|png|svg)$/;
 const dependencyVersion = (name) => requireUi(`${name}/package.json`).version;
 const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--package-lock=false", "--prefer-offline"], cwd);
 
+// Gzip bytes above each framework control. Keep enough headroom for bundler
+// variation while catching a whole component or dependency leaking into a leaf.
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, complete: 48_000 };
+const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, complete: 50_000 };
+const cssBudgets = {
+  styles: { gzip: 11_500, brotli: 9_500 },
+  reset: { gzip: 1_500, brotli: 1_250 },
+  fontCss: { gzip: 800, brotli: 725 },
+};
+
+function checkBudget(label, actual, limit) {
+  assert.ok(actual <= limit, `${label} measured ${actual} bytes, exceeding its ${limit}-byte budget`);
+}
+
+function checkJavaScriptBudgets(framework, results, budgets) {
+  for (const [name, limit] of Object.entries(budgets)) {
+    checkBudget(`${framework} ${name} incremental gzip`, results[name].javascript.gzip - results.react.javascript.gzip, limit);
+  }
+}
+
+function checkCssBudget(label, css, budgets) {
+  assert.ok(css.raw > 0, `${label} is missing`);
+  for (const [encoding, limit] of Object.entries(budgets)) {
+    checkBudget(`${label} ${encoding}`, css[encoding], limit);
+  }
+}
+
 function measureMetro(tarball) {
   const directory = join(fixture, "metro");
   mkdirSync(directory);
@@ -233,24 +260,36 @@ createRoot(document.querySelector("#root")!).render(${content});`);
   }
   if (process.argv.includes("--metro")) result.metro = measureMetro(pack.filename);
   if (process.argv.includes("--check")) {
-    const { button, basics, complete, interactions, react } = result.vite;
+    const { button, basics, complete, interactions } = result.vite;
     for (const small of [button, basics]) {
       assert.equal(small.markers.loader, false, "Small bundles retain Loader");
       assert.equal(small.markers.cursor, false, "Small bundles retain Cursor");
       assert.ok(!small.swirskiModules.some(({ id }) => id.startsWith("@floating-ui/")), "Small bundles retain Floating UI");
-      assert.ok(small.javascript.gzip - react.javascript.gzip < 15_000, "Small bundles add more than 15 kB gzip");
     }
     assert.ok(interactions.swirskiModules.some(({ id }) => id.startsWith("@floating-ui/")));
     assert.ok(complete.markers.loader && complete.markers.cursor);
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);
+    checkJavaScriptBudgets("Vite", result.vite, viteBudgets);
+    for (const [name, budget] of Object.entries(cssBudgets)) {
+      checkCssBudget(`Packed ${name}`, result.package[name], budget);
+    }
+    for (const name of Object.keys(viteBudgets)) {
+      checkCssBudget(`Vite ${name} CSS`, result.vite[name].css, cssBudgets.styles);
+    }
+    checkBudget("npm tarball", result.tarball, 1_380_000);
+    checkBudget("NativeButton ESM gzip", result.nativeBundle.javascript.gzip, 4_000);
+    if (result.metro) {
+      checkBudget("Metro NativeButton incremental gzip", result.metro.nativeButton.gzip - result.metro.baseline.gzip, 10_000);
+    }
     if (result.next) {
       const routes = result.next.routes;
       assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
       assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
       assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
-      for (const name of ["button", "basics", "themed"]) {
-        assert.ok(routes[name].javascript.gzip - routes.react.javascript.gzip < 20_000, `${name} route adds more than 20 kB gzip`);
+      checkJavaScriptBudgets("Next.js", routes, nextBudgets);
+      for (const name of Object.keys(nextBudgets)) {
+        checkCssBudget(`Next.js ${name} CSS`, routes[name].css, cssBudgets.styles);
       }
     }
   }

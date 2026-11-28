@@ -59,8 +59,9 @@ framework-only route.
 
 ## Package, dependencies and build times
 
-The npm tarball went from **1,310,839 to 1,311,225 bytes**. The installed
-package went from **2,723,621 to 2,728,208 bytes**, excluding dependencies.
+The npm tarball went from **1,310,839 to 1,315,819 bytes**, including the
+distribution notices added in the final review. The installed package went
+from **2,723,621 to 2,756,425 bytes**, excluding dependencies.
 
 | Published files | Baseline raw / gzip / Brotli kB | Optimised raw / gzip / Brotli kB |
 | --- | --- | --- |
@@ -73,7 +74,7 @@ package went from **2,723,621 to 2,728,208 bytes**, excluding dependencies.
 | Component CSS | 187.30 / 10.49 / 8.60 | 187.30 / 10.49 / 8.60 |
 | Optional reset CSS | 3.51 / 1.30 / 1.08 | 3.51 / 1.30 / 1.08 |
 | Optional font CSS | 4.24 / 0.68 / 0.58 | 4.24 / 0.68 / 0.58 |
-| Web WOFF2 assets | 419.19 / 419.46 / 418.62 | 419.19 / 419.46 / 418.62 |
+| Web WOFF and WOFF2 assets | 419.19 / 419.46 / 418.62 | 419.19 / 419.46 / 418.62 |
 | Native TTF assets | 1628.27 / 799.27 / 624.07 | 1628.27 / 799.27 / 624.07 |
 
 | Runtime dependency | Distributed ESM raw / gzip / Brotli kB |
@@ -113,6 +114,74 @@ included in the iOS Metro fixture, the `Pressable` control emitted
 Metro bundles the native entry as a module.
 The isolated ESM result measures the reduction available to a tree-shaking
 bundler, while the Metro fixture verifies platform resolution and isolation.
+
+## Regression budgets
+
+CI checks the difference from each framework control in the same build.
+Small fixtures have tighter limits to catch stray component or dependency
+code. The larger routes allow for bundle and compression variation.
+
+| Fixture | Vite measured / limit, gzip kB | Next.js measured / limit, gzip kB |
+| --- | ---: | ---: |
+| Button | 2.75 / 3.75 | 8.26 / 10.50 |
+| Button, Card, Input | 3.75 / 5.00 | 8.26 / 10.50 |
+| Dialog, Select, DropdownMenu | 16.60 / 19.50 | 44.61 / 49.50 |
+| Progress, Separator, Skeleton | 1.02 / 1.50 | 0.00 / 0.00 |
+| Provider and custom theme | 4.50 / 5.75 | 8.26 / 10.50 |
+| Complete namespace | 43.05 / 48.00 | 45.63 / 50.00 |
+
+The static Next.js route must also match the control's raw client JavaScript
+size. The native ESM limit is 4.00 kB gzip against 3.28 kB measured. With
+`--metro`, the NativeButton limit is 10.00 kB gzip above the framework
+control against 7.83 kB measured.
+
+| Package asset | Measured | Limit |
+| --- | ---: | ---: |
+| Component CSS, gzip / Brotli | 10.49 / 8.60 kB | 11.50 / 9.50 kB |
+| Optional reset CSS, gzip / Brotli | 1.30 / 1.08 kB | 1.50 / 1.25 kB |
+| Optional font CSS, gzip / Brotli | 0.68 / 0.58 kB | 0.80 / 0.73 kB |
+| npm tarball | 1,315,819 bytes | 1,380,000 bytes |
+
+The component CSS limits apply to both the packed stylesheet and the CSS
+emitted by each web fixture. The tarball limit leaves about 64 kB for
+normal package growth and catches larger payload changes.
+
+## Packed distribution verification
+
+`pnpm check:ui-package` creates an npm tarball and checks its extracted
+contents. CI runs it with `--skip-build` after the package build. Strict
+publint and Are the Types Wrong? pass against the tarball. ATTW uses its
+ESM-only profile for the root and native entry points, covering Node ESM
+and bundler type resolution. The five CSS and WOFF2 subpaths are validated
+as packed assets. The TypeScript profile excludes legacy Node10 and
+CommonJS resolution. [publint CLI](https://publint.dev/docs/cli) · [Are the Types Wrong? CLI](https://www.npmjs.com/package/@arethetypeswrong/cli)
+
+The packed contract matches `f2acecc` for all seven public import paths
+and the native setup CLI. The check compares 153 web and 32 native runtime
+exports and their defined React display names, plus 467 web and 139 native
+declaration exports and their type/value kinds. It walks all 14 reachable
+JavaScript and declaration modules in the archive, including the four new
+internal web entry files and their generated shared chunks. The React 18
+and 19 consumer fixtures exercise strict declarations and actual SSR,
+hydration and App Router imports.
+
+The font audit checked the upstream licences and the embedded copyright
+and licence records in all 19 web fonts and six native TTFs. The tarball contains
+the original SIL Open Font License 1.1 notices from the locked Fontsource
+and Expo packages for all three families. The build copies the original
+notice files verbatim. [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/)
+
+| Family | Web source and notice | Native source and notice |
+| --- | --- | --- |
+| Inter | Fontsource Variable 5.3.0, 2016 Inter Project Authors | Expo 0.4.2, 2020 Inter Project Authors; the TTFs embed the 2016 notice |
+| Anton | Fontsource 5.3.0, 2020 Anton Project Authors | Expo 0.4.2, 2020 Anton Project Authors |
+| Bangers | Fontsource 5.3.0, 2010 Bangers Project Authors | Expo 0.4.1, 2010 Bangers Project Authors |
+
+The web notices are under `dist/fonts/<family>/OFL.txt`. The native notices
+are under `dist/native/licenses/`, alongside the supplementary Inter
+copyright text from the TTFs. Keeping the native notices outside the font
+asset directory preserves the native linker's input. Swirski's own MIT
+notice is included at `dist/LICENSE`.
 
 ## Tree shaking and entry points
 

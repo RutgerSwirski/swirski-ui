@@ -20,6 +20,9 @@ const distDir = join(packageDir, "dist");
 const fontsPath = join(distDir, "fonts.css");
 const stylesPath = join(distDir, "styles.css");
 const nativeFontsDir = join(distDir, "native", "fonts");
+const nativeLicensesDir = join(distDir, "native", "licenses");
+
+copyFileSync(join(packageDir, "../../LICENSE"), join(distDir, "LICENSE"));
 
 // Keep client-only exports behind their own boundary. The facade itself can run on the server.
 for (const entry of ["web-client", "web-primitives"]) {
@@ -70,6 +73,7 @@ for (const fontPackage of fontPackages) {
   const outputDir = join(distDir, "fonts", fontPackage.outputDir);
 
   mkdirSync(outputDir, { recursive: true });
+  copyFileSync(join(fontPackageDir, "LICENSE"), join(outputDir, "OFL.txt"));
 
   const escapedPackageName = fontPackage.name.replace(
     /[.*+?^${}()|[\]\\]/g,
@@ -123,6 +127,17 @@ const nativeFontFiles = [
 ];
 
 mkdirSync(nativeFontsDir, { recursive: true });
+mkdirSync(nativeLicensesDir, { recursive: true });
+copyFileSync(
+  join(packageDir, "scripts/notices/inter-native-copyright.txt"),
+  join(nativeLicensesDir, "inter-COPYRIGHT.txt"),
+);
+
+for (const packageName of new Set(nativeFontFiles.map((font) => font.packageName))) {
+  const packageDir = dirname(require.resolve(`${packageName}/package.json`));
+  const family = packageName.split("/").at(-1);
+  copyFileSync(join(packageDir, "LICENSE_FONT"), join(nativeLicensesDir, `${family}-OFL.txt`));
+}
 
 for (const fontFile of nativeFontFiles) {
   const packageJsonPath = require.resolve(`${fontFile.packageName}/package.json`);
