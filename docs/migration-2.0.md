@@ -12,7 +12,7 @@ This guide collects migration work for the changes leading up to 2.0.
 
 - Continue using Classic by default. Semantic theme tokens can be introduced gradually. Existing flat tokens and `cssVariables` configurations are supported. [Theme guide](theming.md)
 - Use `size` for dimensions, `variant` for visual treatment and `tone` for colours. Omit deprecated metadata-only props in new code. Move custom styling to the supported dimension prop, app styles, `className` or `style`. [Component contracts](component-api-contracts.md)
-- Use one controlled or uncontrolled mode per instance. Controlled Accordion uses `open` paired with `onOpenChange`; use `defaultOpen` for initial-open native disclosure. Use native names for browser-managed exclusive groups.
+- Use one controlled or uncontrolled mode per instance. Pair `open` with `onOpenChange` for controlled Accordion. Use `defaultOpen` for initially open native disclosure. Use native names for browser-managed exclusive groups.
 - Read disabled or busy state from the Swirski control. When composing with `asChild`, forward DOM props and refs. Handle rejected clipboard copies and keep storage codecs consistent across consumers of a key. [Hook contracts](hooks-and-state-audit.md#hook-contracts-and-fixes)
 
 ## Package and runtime
