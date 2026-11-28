@@ -87,7 +87,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
         ref={ref}
         className={cn(
           "font-[family-name:var(--sw-font-heading)] uppercase leading-none",
-          size === "sm" ? "text-2xl" : size === "lg" ? "text-5xl" : "text-4xl",
+          size === "sm" ? "text-[length:calc(1.5rem*var(--sw-type-scale,1))]" : size === "lg" ? "text-[length:calc(3rem*var(--sw-type-scale,1))]" : "text-[length:calc(2.25rem*var(--sw-type-scale,1))]",
           className,
         )}
         id={id}

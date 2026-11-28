@@ -97,8 +97,8 @@ export const AccordionItem = forwardRef<HTMLDetailsElement, AccordionItemProps>(
         <details
           ref={ref}
           className={cn(
-            "group border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] open:bg-[var(--sw-color-paper)]",
-            variant === "compact" ? "shadow-[3px_3px_0_var(--sw-color-shadow)]" : "shadow-[5px_5px_0_var(--sw-color-shadow)]",
+            "group border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] open:bg-[var(--sw-color-paper)]",
+            variant === "compact" ? "shadow-[calc(3px*var(--sw-shadow-scale,1))_calc(3px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]" : "shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
             className,
           )}
           open={open ?? initialOpen.current}
@@ -135,9 +135,9 @@ export type AccordionTriggerProps = {
 } & HTMLAttributes<HTMLElement>;
 
 const triggerSizeStyles: Record<AccordionSize, string> = {
-  sm: "px-4 py-3 text-sm",
-  md: "px-5 py-4",
-  lg: "px-6 py-5 text-lg",
+  sm: "px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-sm",
+  md: "px-[calc(5*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))]",
+  lg: "px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(5*var(--sw-spacing-unit,0.25rem))] text-lg",
 };
 
 export const AccordionTrigger = forwardRef<HTMLElement, AccordionTriggerProps>(
@@ -169,7 +169,7 @@ export const AccordionTrigger = forwardRef<HTMLElement, AccordionTriggerProps>(
         {...props}
       >
         <span>{children}</span>
-        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center border-2 border-[color:var(--sw-color-ink)] bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)] leading-none sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] group-open:rotate-45">
+        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center border-2 border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)] leading-none sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] group-open:rotate-45">
           +
         </span>
       </summary>
@@ -188,9 +188,9 @@ export type AccordionContentProps = {
 } & HTMLAttributes<HTMLDivElement>;
 
 const contentSizeStyles: Record<AccordionSize, string> = {
-  sm: "px-4 py-3 text-xs leading-5",
-  md: "px-5 py-4 text-sm leading-6",
-  lg: "px-6 py-5 text-base leading-7",
+  sm: "px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-xs leading-5",
+  md: "px-[calc(5*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))] text-sm leading-6",
+  lg: "px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(5*var(--sw-spacing-unit,0.25rem))] text-base leading-7",
 };
 
 export const AccordionContent = forwardRef<
@@ -208,7 +208,7 @@ export const AccordionContent = forwardRef<
     <div
       ref={ref}
       className={cn(
-        "border-t-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] font-bold text-[color:var(--sw-color-muted)]",
+        "border-t-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] font-bold text-[color:var(--sw-color-muted)]",
         contentSizeStyles[size],
         className,
       )}

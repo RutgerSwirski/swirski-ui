@@ -20,10 +20,10 @@ const sizeStyles: Record<ProgressSize, string> = {
 };
 
 const toneStyles: Record<ProgressTone, string> = {
-  blue: "bg-[#0057FF]",
-  yellow: "bg-[#FFD400]",
-  red: "bg-[#FF3131]",
-  black: "bg-[#0B0B0C]",
+  blue: "bg-[var(--sw-color-blue)]",
+  yellow: "bg-[var(--sw-color-yellow)]",
+  red: "bg-[var(--sw-color-red)]",
+  black: "bg-[var(--sw-color-ink)]",
 };
 
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
@@ -46,7 +46,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
       <div
         ref={ref}
         className={cn(
-          "overflow-hidden border-4 border-black bg-white",
+          "overflow-hidden border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] bg-[var(--sw-color-surface)]",
           sizeStyles[size],
           className,
         )}

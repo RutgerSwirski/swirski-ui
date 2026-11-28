@@ -11,19 +11,17 @@ export const swirskiProviderComponentDoc: ComponentDoc = {
   slug: "swirski-provider",
   title: "SwirskiProvider",
   description:
-    "Theme provider for Swirski tokens, color schemes and per-app brand overrides.",
+    "Theme provider for primitive, semantic and component tokens, with light and dark presets and nested overrides.",
   category: "Theming",
   importCode: `import { SwirskiProvider, createSwirskiTheme } from "@swirski/ui";`,
   usageCode: `const theme = createSwirskiTheme({
-  colorBlue: "#0047FF",
-  colorOnBlue: "#FFFFFF",
-  colorYellow: "#FFE45C",
-  colorOnYellow: "#0B0B0C",
-  shadowMd: "8px 8px 0 var(--sw-color-shadow)",
+  semantic: { primary: "#234779", onPrimary: "#ffffff" },
+  primitive: { borderWidth: "2px", radius: { md: "8px" } },
+  components: { button: { weight: "700" } },
 });
 
 <SwirskiProvider theme={theme}>
-  <App />
+  <Button>Save changes</Button>
 </SwirskiProvider>`,
   preview: (
     <SwirskiProvider
@@ -60,7 +58,7 @@ export const swirskiProviderComponentDoc: ComponentDoc = {
     {
       name: "createSwirskiTheme",
       type: "(theme: SwirskiTheme) => SwirskiTheme",
-      description: "Small helper for typed theme objects.",
+      description: "Creates a typed partial theme definition for primitive, semantic, and component overrides.",
     },
     {
       name: "useSwirskiTheme",

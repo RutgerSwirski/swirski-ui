@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useEffect, useMemo, useState } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,9 +8,9 @@ import type {
 } from "react-native";
 import { Animated, Pressable } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
+import type { NativeThemeColors } from "../../system/theme";
 import { usePressMotion } from "../../system/press-motion";
-import { NativeCardProvider, type NativeCardResolvedTextTone } from "./CardContext";
+import { NativeCardProvider, useNativeCardText, type NativeCardResolvedTextTone } from "./CardContext";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const pressSpring = { damping: 16, mass: 0.8, stiffness: 420 };
@@ -35,13 +36,13 @@ const shadowOffsets: Record<NativeCardSize, number> = {
   lg: 12,
 };
 
-const toneStyles: Record<NativeCardTone, ViewStyle> = {
-  default: { backgroundColor: swirskiColors.paper },
-  white: { backgroundColor: swirskiColors.surface },
-  yellow: { backgroundColor: swirskiColors.yellow },
-  blue: { backgroundColor: swirskiColors.blue },
-  black: { backgroundColor: swirskiColors.ink },
-};
+const toneStyles = (colors: NativeThemeColors): Record<NativeCardTone, ViewStyle> => ({
+  default: { backgroundColor: colors.paper },
+  white: { backgroundColor: colors.surface },
+  yellow: { backgroundColor: colors.yellow },
+  blue: { backgroundColor: colors.blue },
+  black: { backgroundColor: colors.ink },
+});
 
 const variantStyles: Record<NativeCardVariant, ViewStyle> = {
   elevated: {},
@@ -49,10 +50,10 @@ const variantStyles: Record<NativeCardVariant, ViewStyle> = {
   outline: { backgroundColor: "transparent" },
 };
 
-function shadowStyle(offset: number): ViewStyle {
+function shadowStyle(offset: number, colors: NativeThemeColors): ViewStyle {
   return {
     elevation: offset,
-    shadowColor: swirskiColors.shadow,
+    shadowColor: colors.shadow,
     shadowOffset: { width: offset, height: offset },
     shadowOpacity: 1,
     shadowRadius: 0,
@@ -85,12 +86,22 @@ export const NativeCard = forwardRef<
   },
   ref,
 ) {
+  const theme = useNativeSwirskiTheme();
+  const { colors, radii, borderWidth, shadowScale, stiffnessScale } = theme;
   const [isPressed, setIsPressed] = useState(false);
   const resolvedWithShadow = withShadow ?? variant === "elevated";
   const canShowPressFeedback = interactive && !disabled;
-  const { progress: pressProgress, animate, reduced } = usePressMotion(canShowPressFeedback, pressSpring, reduceMotion);
-  const shadowOffset = shadowOffsets[size];
-  const textTone = textToneForCard(tone);
+  const { progress: pressProgress, animate, reduced } = usePressMotion(canShowPressFeedback, { ...pressSpring, stiffness: pressSpring.stiffness * stiffnessScale }, reduceMotion || theme.reduceMotion);
+  const shadowOffset = shadowOffsets[size] * shadowScale;
+  const parentText = useNativeCardText();
+  const filled = variant !== "outline";
+  const textTone = filled ? textToneForCard(tone) : parentText.textTone;
+  const accented = filled
+    ? tone === "blue" || tone === "yellow" || tone === "black"
+    : parentText.accented;
+  const textColor = filled
+    ? tone === "blue" ? colors.onBlue : tone === "yellow" ? colors.onYellow : tone === "black" ? colors.surface : colors.ink
+    : parentText.textColor ?? colors.ink;
   const animatedFeedbackStyle = useMemo(
     () => ({
       transform: [
@@ -135,7 +146,7 @@ export const NativeCard = forwardRef<
   );
 
   return (
-    <NativeCardProvider value={{ textTone }}>
+    <NativeCardProvider value={{ textTone, accented, textColor }}>
       <AnimatedPressable
         accessibilityRole={accessibilityRole ?? (onPress ? "button" : undefined)}
         disabled={disabled}
@@ -145,19 +156,20 @@ export const NativeCard = forwardRef<
         ref={ref}
         style={[
           {
-            borderColor: swirskiColors.ink,
-            borderWidth: 4,
+            borderColor: colors.ink,
+            borderRadius: radii.lg,
+            borderWidth,
             minWidth: 0,
             opacity: disabled ? 0.6 : 1,
             position: "relative",
           },
-          toneStyles[tone],
+          toneStyles(colors)[tone],
           variantStyles[variant],
-          resolvedWithShadow ? shadowStyle(shadowOffset) : undefined,
+          resolvedWithShadow ? shadowStyle(shadowOffset, colors) : undefined,
           canShowPressFeedback && !reduced && animatedFeedbackStyle,
           canShowPressFeedback && reduced && isPressed && { opacity: 0.88 },
           isPressed && canShowPressFeedback && resolvedWithShadow
-            ? shadowStyle(Math.min(4, shadowOffset))
+            ? shadowStyle(Math.min(4, shadowOffset), colors)
             : undefined,
           typeof style === "function" ? style(pressableState) : style,
         ]}

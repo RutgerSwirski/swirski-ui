@@ -22,9 +22,9 @@ const sizeStyles: Record<SliderSize, string> = {
 };
 
 const toneStyles: Record<SliderTone, string> = {
-  blue: "accent-[#0057FF]",
-  yellow: "accent-[#FFD400]",
-  red: "accent-[#FF3131]",
+  blue: "accent-[var(--sw-color-blue)]",
+  yellow: "accent-[var(--sw-color-yellow)]",
+  red: "accent-[var(--sw-color-red)]",
 };
 
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(

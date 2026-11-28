@@ -35,7 +35,7 @@ const toneStyles: Record<ToastTone, string> = {
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
   yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)]",
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
-  white: "bg-white text-black",
+  white: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
 };
 
 export type ToastProviderProps = {
@@ -91,9 +91,9 @@ export type ToastProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 const sizeStyles: Record<ToastSize, string> = {
-  sm: "p-3",
-  md: "p-4",
-  lg: "p-5",
+  sm: "p-[calc(3*var(--sw-spacing-unit,0.25rem))]",
+  md: "p-[calc(4*var(--sw-spacing-unit,0.25rem))]",
+  lg: "p-[calc(5*var(--sw-spacing-unit,0.25rem))]",
 };
 
 export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
@@ -104,9 +104,9 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
     <div
       ref={ref}
       className={cn(
-        "border-4 border-black shadow-[6px_6px_0_#0B0B0C]",
+        "rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] shadow-[calc(6px*var(--sw-shadow-scale,1))_calc(6px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         sizeStyles[size],
-        variant === "solid" ? toneStyles[tone] : "bg-white text-black",
+        variant === "solid" ? toneStyles[tone] : "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
         className,
       )}
       role="status"

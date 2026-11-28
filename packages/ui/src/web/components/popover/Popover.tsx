@@ -160,11 +160,11 @@ export const PopoverTrigger = forwardRef<
     <Component
       ref={ref}
       className={cn(
-        "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] font-black uppercase outline-none sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-2 active:translate-y-2 disabled:hover:shadow-[4px_4px_0_var(--sw-color-shadow)]",
+        "rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] font-black uppercase outline-none sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-2 active:translate-y-2 disabled:hover:shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         focusVisibleStyles,
         disabledInteractiveStyles,
         triggerSizeStyles[size],
-        variant === "compact" ? "shadow-none disabled:hover:shadow-none" : "shadow-[4px_4px_0_var(--sw-color-shadow)]",
+        variant === "compact" ? "shadow-none disabled:hover:shadow-none" : "shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         className,
       )}
       onClick={(event) => {
@@ -236,11 +236,11 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       <div
         ref={composeRefs(contentRef, ref)}
         className={cn(
-          "fixed z-[1000] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
+          "fixed z-[1000] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
           size === "sm" ? "w-56" : size === "lg" ? "w-96" : "w-72",
           variant === "compact"
-            ? "p-3 shadow-[4px_4px_0_var(--sw-color-shadow)]"
-            : "p-4 shadow-[8px_8px_0_var(--sw-color-shadow)]",
+            ? "p-3 shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]"
+            : "p-4 shadow-[calc(8px*var(--sw-shadow-scale,1))_calc(8px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           className,
         )}
         id={contentId}

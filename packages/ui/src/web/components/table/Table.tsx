@@ -35,7 +35,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
   return (
     <div
       className={cn(
-        "w-full min-w-0 max-w-full overflow-x-auto border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] shadow-[5px_5px_0_var(--sw-color-shadow)] sm:shadow-[8px_8px_0_var(--sw-color-shadow)]",
+        "w-full min-w-0 max-w-full overflow-x-auto border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)] sm:shadow-[calc(8px*var(--sw-shadow-scale,1))_calc(8px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         wrapperClassName,
       )}
       {...swirskiAttrs("table-wrapper", { size, tone, variant })}
@@ -71,7 +71,7 @@ export const TableHead = forwardRef<HTMLTableSectionElement, TableHeadProps>(
     return (
       <thead
         ref={ref}
-        className={cn("bg-[#0B0B0C] text-white", className)}
+        className={cn("bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)]", className)}
         {...swirskiAttrs("table-head", { size, tone, variant })}
         {...props}
       />
@@ -116,7 +116,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
     return (
       <tr
         ref={ref}
-        className={cn("border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] last:border-b-0", className)}
+        className={cn("border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] last:border-b-0", className)}
         {...swirskiAttrs("table-row", { size, tone, variant })}
         {...props}
       />

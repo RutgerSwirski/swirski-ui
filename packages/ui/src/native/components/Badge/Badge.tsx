@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,8 +8,7 @@ import type {
 } from "react-native";
 import { Text as RNText } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
-import { nativeFontFamilies } from "../../system/fonts";
+
 
 export type NativeBadgeTone = "blue" | "yellow" | "red" | "white" | "black";
 export type NativeBadgeVariant = "solid" | "outline" | "soft";
@@ -29,38 +29,12 @@ const sizeStyles: Record<NativeBadgeSize, TextStyle> = {
   lg: { fontSize: 16, lineHeight: 16, paddingHorizontal: 16, paddingVertical: 8 },
 };
 
-const solidToneStyles: Record<NativeBadgeTone, TextStyle> = {
-  blue: { backgroundColor: swirskiColors.blue, color: swirskiColors.white },
-  yellow: { backgroundColor: swirskiColors.yellow, color: swirskiColors.ink },
-  red: { backgroundColor: swirskiColors.red, color: swirskiColors.white },
-  white: { backgroundColor: swirskiColors.surface, color: swirskiColors.ink },
-  black: { backgroundColor: swirskiColors.ink, color: swirskiColors.surface },
-};
-
-const outlineToneStyles: Record<NativeBadgeTone, TextStyle> = {
-  blue: { backgroundColor: swirskiColors.surface, color: swirskiColors.blue },
-  yellow: { backgroundColor: swirskiColors.surface, color: swirskiColors.ink },
-  red: { backgroundColor: swirskiColors.surface, color: swirskiColors.red },
-  white: { backgroundColor: "transparent", borderColor: swirskiColors.surface, color: swirskiColors.surface },
-  black: { backgroundColor: swirskiColors.surface, color: swirskiColors.ink },
-};
-
-const softToneStyles: Record<NativeBadgeTone, TextStyle> = {
-  blue: { backgroundColor: "rgba(0, 87, 255, 0.15)", color: swirskiColors.blue },
-  yellow: { backgroundColor: "rgba(255, 212, 0, 0.35)", color: swirskiColors.ink },
-  red: { backgroundColor: "rgba(255, 49, 49, 0.15)", color: swirskiColors.red },
-  white: { backgroundColor: "rgba(255, 255, 255, 0.25)", color: swirskiColors.surface },
-  black: { backgroundColor: "rgba(11, 11, 12, 0.1)", color: swirskiColors.ink },
-};
-
-const variantToneStyles: Record<
-  NativeBadgeVariant,
-  Record<NativeBadgeTone, TextStyle>
-> = {
-  solid: solidToneStyles,
-  outline: outlineToneStyles,
-  soft: softToneStyles,
-};
+// Built-in themes use hex. Arbitrary native colours still keep the readable text treatment.
+function tint(color: string, alpha: number) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return "transparent";
+  const rgb = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
+  return `rgba(${rgb.join(", ")}, ${alpha})`;
+}
 
 export const NativeBadge = forwardRef<
   ComponentRef<typeof RNText>,
@@ -77,24 +51,59 @@ export const NativeBadge = forwardRef<
   },
   ref,
 ) {
+  const { colors, fonts, radii, borderWidth, shadowScale } = useNativeSwirskiTheme();
+  const solidToneStyles: Record<NativeBadgeTone, TextStyle> = {
+    blue: { backgroundColor: colors.blue, color: colors.onBlue },
+    yellow: { backgroundColor: colors.yellow, color: colors.onYellow },
+    red: { backgroundColor: colors.red, color: colors.onRed },
+    white: { backgroundColor: colors.surface, color: colors.ink },
+    black: { backgroundColor: colors.ink, color: colors.surface },
+  };
+
+  const outlineToneStyles: Record<NativeBadgeTone, TextStyle> = {
+    blue: { backgroundColor: colors.surface, color: colors.blueText },
+    yellow: { backgroundColor: colors.surface, color: colors.ink },
+    red: { backgroundColor: colors.surface, color: colors.redText },
+    white: { backgroundColor: colors.surface, color: colors.ink },
+    black: { backgroundColor: colors.surface, color: colors.ink },
+  };
+
+  const softToneStyles: Record<NativeBadgeTone, TextStyle> = {
+    blue: { backgroundColor: tint(colors.blue, 0.15), color: colors.blueText },
+    yellow: { backgroundColor: tint(colors.yellow, 0.35), color: colors.ink },
+    red: { backgroundColor: tint(colors.red, 0.15), color: colors.redText },
+    white: { backgroundColor: tint(colors.surface, 0.25), color: colors.ink },
+    black: { backgroundColor: tint(colors.ink, 0.1), color: colors.ink },
+  };
+
+  const variantToneStyles: Record<
+    NativeBadgeVariant,
+    Record<NativeBadgeTone, TextStyle>
+  > = {
+    solid: solidToneStyles,
+    outline: outlineToneStyles,
+    soft: softToneStyles,
+  };
+
   return (
     <RNText
       ref={ref}
       style={[
         {
           alignSelf: "flex-start",
-          borderColor: swirskiColors.ink,
-          borderWidth: 2,
-          fontFamily: nativeFontFamilies.bodyBlack,
+          borderColor: colors.ink,
+          borderWidth: borderWidth / 2,
+          borderRadius: radii.sm,
+          fontFamily: fonts.bodyBlack,
           fontWeight: "900",
           letterSpacing: 0.4,
           textTransform: "uppercase",
         },
         withShadow
           ? {
-              elevation: 3,
-              shadowColor: swirskiColors.shadow,
-              shadowOffset: { width: 3, height: 3 },
+              elevation: 3 * shadowScale,
+              shadowColor: colors.shadow,
+              shadowOffset: { width: 3 * shadowScale, height: 3 * shadowScale },
               shadowOpacity: 1,
               shadowRadius: 0,
             }

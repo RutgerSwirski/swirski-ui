@@ -1,3 +1,5 @@
+import { useNativeCardText } from "../Card/CardContext";
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,8 +9,7 @@ import type {
 } from "react-native";
 import { Text as RNText } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
-import { nativeBodyFontForWeight } from "../../system/fonts";
+import type { NativeThemeColors } from "../../system/theme";
 
 export type NativeTextSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type NativeTextTone = "default" | "muted" | "subtle" | "inverted";
@@ -24,8 +25,6 @@ export type NativeTextProps = Omit<RNTextProps, "style"> & {
   style?: StyleProp<TextStyle>;
 };
 
-const mutedInk = "rgba(11, 11, 12, 0.68)";
-const subtleInk = "rgba(11, 11, 12, 0.54)";
 
 const sizeStyles: Record<NativeTextSize, TextStyle> = {
   xs: { fontSize: 12, lineHeight: 20 },
@@ -36,12 +35,12 @@ const sizeStyles: Record<NativeTextSize, TextStyle> = {
   "2xl": { fontSize: 24, lineHeight: 40 },
 };
 
-const toneStyles: Record<NativeTextTone, TextStyle> = {
-  default: { color: swirskiColors.ink },
-  muted: { color: mutedInk },
-  subtle: { color: subtleInk },
-  inverted: { color: swirskiColors.white },
-};
+const toneStyles = (colors: NativeThemeColors): Record<NativeTextTone, TextStyle> => ({
+  default: { color: colors.ink },
+  muted: { color: colors.muted },
+  subtle: { color: colors.subtle },
+  inverted: { color: colors.white },
+});
 
 const weightStyles: Record<NativeTextWeight, TextStyle> = {
   regular: { fontWeight: "400" },
@@ -69,15 +68,18 @@ export const NativeText = forwardRef<ComponentRef<typeof RNText>, NativeTextProp
     },
     ref,
   ) {
+    const { colors, fonts, typeScale } = useNativeSwirskiTheme();
+    const { textColor, accented } = useNativeCardText();
     return (
       <RNText
         ref={ref}
         style={[
           sizeStyles[size],
-          toneStyles[tone],
+          { fontSize: Number(sizeStyles[size].fontSize) * typeScale, lineHeight: Number(sizeStyles[size].lineHeight) * typeScale },
+          (tone === "default" || (accented && (tone === "muted" || tone === "subtle"))) && textColor ? { color: textColor } : toneStyles(colors)[tone],
           {
             ...weightStyles[weight],
-            fontFamily: nativeBodyFontForWeight(weight),
+            fontFamily: fonts[weight === "black" ? "bodyBlack" : weight === "bold" ? "bodyBold" : weight === "medium" ? "bodyMedium" : "body"],
           },
           variantStyles[variant],
           style,

@@ -1449,7 +1449,7 @@ Props:
 
 ### SwirskiProvider
 
-Theme provider for Swirski tokens, color schemes and per-app brand overrides.
+Theme provider for primitive, semantic and component tokens, with light and dark presets and nested overrides.
 
 Category: Theming
 Docs: https://ui.swirski.dev/components/swirski-provider
@@ -1465,22 +1465,20 @@ import { SwirskiProvider, createSwirskiTheme } from "@swirski/ui";
 Usage:
 ```tsx
 const theme = createSwirskiTheme({
-  colorBlue: "#0047FF",
-  colorOnBlue: "#FFFFFF",
-  colorYellow: "#FFE45C",
-  colorOnYellow: "#0B0B0C",
-  shadowMd: "8px 8px 0 var(--sw-color-shadow)",
+  semantic: { primary: "#234779", onPrimary: "#ffffff" },
+  primitive: { borderWidth: "2px", radius: { md: "8px" } },
+  components: { button: { weight: "700" } },
 });
 
 <SwirskiProvider theme={theme}>
-  <App />
+  <Button>Save changes</Button>
 </SwirskiProvider>
 ```
 
 Props:
 - `colorScheme`: `"light" | "dark"` default "light" - Selects the default light or dark token set.
 - `theme`: `SwirskiTheme` - Overrides tokens or adds custom CSS variables. Pair colorBlue, colorYellow and colorRed with their colorOn* foregrounds for filled controls. Use colorBlueText, colorYellowText and colorRedText for accents on neutral surfaces.
-- `createSwirskiTheme`: `(theme: SwirskiTheme) => SwirskiTheme` - Small helper for typed theme objects.
+- `createSwirskiTheme`: `(theme: SwirskiTheme) => SwirskiTheme` - Creates a typed partial theme definition for primitive, semantic, and component overrides.
 - `useSwirskiTheme`: `() => SwirskiThemeTokens` - Reads the resolved theme inside React components.
 
 ### ThemeToggle

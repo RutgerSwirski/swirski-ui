@@ -1,9 +1,9 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useMemo } from "react";
 import type { ComponentRef } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 import { StyleSheet, View } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
 import {
   createPatternRange,
   isAccentIndex,
@@ -42,7 +42,7 @@ export const NativeDotGrid = forwardRef<
     accentColor,
     accentDotSize = 3,
     accentEvery,
-    color = swirskiColors.ink,
+    color: colorProp,
     dotSize = 1.2,
     onLayout,
     opacity = 0.2,
@@ -56,6 +56,8 @@ export const NativeDotGrid = forwardRef<
   },
   ref,
 ) {
+  const { colors } = useNativeSwirskiTheme();
+  const color = colorProp ?? colors.ink;
   const { handleLayout, layout } = usePatternLayout(onLayout);
   const columns = useMemo(
     () => createPatternRange(layout.width, spacing),

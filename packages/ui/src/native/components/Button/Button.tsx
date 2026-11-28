@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useEffect, useMemo, useState } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -10,8 +11,7 @@ import type {
 import { Animated, Pressable, Text } from "react-native";
 
 import { resolveButtonStyleConfig, type SharedButtonProps } from "../../../shared/contracts";
-import { swirskiColors, swirskiRadii, swirskiSpacing, swirskiTypography } from "../../../shared/tokens";
-import { nativeFontFamilies } from "../../system/fonts";
+import { swirskiTypography } from "../../../shared/tokens";
 import { usePressMotion } from "../../system/press-motion";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -32,7 +32,10 @@ function getButtonStyles({
   tone = "blue",
   variant = "solid",
   withShadow = true,
-}: Pick<NativeButtonProps, "disabled" | "size" | "tone" | "variant" | "withShadow">) {
+}: Pick<NativeButtonProps, "disabled" | "size" | "tone" | "variant" | "withShadow">,
+  theme: ReturnType<typeof useNativeSwirskiTheme>,
+) {
+  const { colors, radii, spacing, fonts, borderWidth, shadowScale, typeScale } = theme;
   const { variant: normalizedVariant, tone: normalizedTone } = resolveButtonStyleConfig({
     variant,
     tone,
@@ -41,15 +44,15 @@ function getButtonStyles({
   const sizeConfig = swirskiTypography.button[size];
   const baseStyle: ViewStyle = {
     alignItems: "center",
-    borderColor: swirskiColors.ink,
-    borderRadius: swirskiRadii.md,
-    borderWidth: 4,
+    borderColor: colors.ink,
+    borderRadius: radii.md,
+    borderWidth,
     flexDirection: "row",
-    gap: swirskiSpacing.xs,
+    gap: spacing.xs,
     justifyContent: "center",
     minHeight: size === "sm" ? 40 : size === "lg" ? 56 : 48,
     opacity: disabled ? 0.6 : 1,
-    paddingHorizontal: size === "sm" ? swirskiSpacing.sm : size === "lg" ? swirskiSpacing.lg : swirskiSpacing.md,
+    paddingHorizontal: size === "sm" ? spacing.sm : size === "lg" ? spacing.lg : spacing.md,
     paddingVertical: size === "sm" ? 8 : size === "lg" ? 12 : 10,
   };
 
@@ -57,19 +60,19 @@ function getButtonStyles({
     solid: {
       backgroundColor:
         normalizedTone === "blue"
-          ? swirskiColors.blue
+          ? colors.blue
           : normalizedTone === "yellow"
-            ? swirskiColors.yellow
+            ? colors.yellow
             : normalizedTone === "red"
-              ? swirskiColors.red
+              ? colors.red
               : normalizedTone === "white"
-                ? swirskiColors.white
-                : swirskiColors.black,
-      borderColor: swirskiColors.ink,
+                ? colors.surface
+                : colors.ink,
+      borderColor: colors.ink,
     },
     outline: {
-      backgroundColor: swirskiColors.surface,
-      borderColor: swirskiColors.ink,
+      backgroundColor: colors.surface,
+      borderColor: colors.ink,
     },
     ghost: {
       backgroundColor: "transparent",
@@ -77,37 +80,13 @@ function getButtonStyles({
     },
   };
 
-  const toneStyles: Record<string, TextStyle> = {
-    solid: {
-      color:
-        normalizedTone === "white" || normalizedTone === "yellow"
-          ? swirskiColors.black
-          : swirskiColors.white,
-    },
-    outline: {
-      color:
-        normalizedTone === "blue"
-          ? swirskiColors.blue
-          : normalizedTone === "yellow"
-            ? swirskiColors.yellow
-            : normalizedTone === "red"
-              ? swirskiColors.red
-              : normalizedTone === "white"
-                ? swirskiColors.white
-                : swirskiColors.black,
-    },
-    ghost: {
-      color:
-        normalizedTone === "blue"
-          ? swirskiColors.blue
-          : normalizedTone === "yellow"
-            ? swirskiColors.yellow
-            : normalizedTone === "red"
-              ? swirskiColors.red
-              : normalizedTone === "white"
-                ? swirskiColors.white
-                : swirskiColors.black,
-    },
+  const solidForeground = {
+    blue: colors.onBlue, yellow: colors.onYellow, red: colors.onRed,
+    white: colors.ink, black: colors.surface,
+  };
+  const accentForeground = {
+    blue: colors.blueText, yellow: colors.yellowText, red: colors.redText,
+    white: colors.ink, black: colors.ink,
   };
 
   return {
@@ -116,18 +95,20 @@ function getButtonStyles({
       ...variantStyles[normalizedVariant],
       ...(withShadow && normalizedVariant !== "ghost"
         ? {
-            shadowColor: swirskiColors.shadow,
-            shadowOffset: { width: 6, height: 6 },
+            shadowColor: colors.shadow,
+            shadowOffset: { width: 6 * shadowScale, height: 6 * shadowScale },
             shadowOpacity: 1,
             shadowRadius: 0,
-            elevation: 6,
+            elevation: 6 * shadowScale,
           }
         : {}),
     },
     textStyle: {
       ...sizeConfig,
-      fontFamily: nativeFontFamilies.bodyBlack,
-      color: toneStyles[normalizedVariant].color,
+      fontFamily: fonts.bodyBlack,
+      fontSize: sizeConfig.fontSize * typeScale,
+      lineHeight: sizeConfig.lineHeight * typeScale,
+      color: (normalizedVariant === "solid" ? solidForeground : accentForeground)[normalizedTone],
     },
   };
 }
@@ -153,16 +134,17 @@ export const NativeButton = forwardRef<ComponentRef<typeof Pressable>, NativeBut
     },
     ref,
   ) {
+    const theme = useNativeSwirskiTheme();
     const disabled = disabledProp || loading;
     const [isPressed, setIsPressed] = useState(false);
-    const { progress: pressProgress, animate, reduced } = usePressMotion(!disabled, pressSpring, reduceMotion);
+    const { progress: pressProgress, animate, reduced } = usePressMotion(!disabled, { ...pressSpring, stiffness: pressSpring.stiffness * theme.stiffnessScale }, reduceMotion || theme.reduceMotion);
     const { containerStyle, textStyle } = getButtonStyles({
       disabled,
       size,
       tone,
       variant,
       withShadow,
-    });
+    }, theme);
     const { variant: normalizedVariant } = resolveButtonStyleConfig({
       variant,
       tone,

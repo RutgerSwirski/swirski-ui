@@ -28,8 +28,8 @@ const toneStyles: Record<AvatarTone, string> = {
   yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)]",
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
-  white: "bg-white text-black",
-  black: "bg-[#0B0B0C] text-white",
+  white: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
+  black: "bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)]",
 };
 
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
@@ -49,7 +49,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
     <Component
       ref={ref}
       className={cn(
-        "relative grid shrink-0 place-items-center overflow-hidden border-4 border-black font-black uppercase shadow-[4px_4px_0_#0B0B0C]",
+        "relative grid shrink-0 place-items-center overflow-hidden border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] font-black uppercase shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         sizeStyles[size],
         toneStyles[tone],
         variant === "rounded" && "rounded-full",

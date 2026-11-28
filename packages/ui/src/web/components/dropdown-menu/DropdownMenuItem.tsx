@@ -47,7 +47,7 @@ export const DropdownMenuItem = forwardRef<
   const Component = asChild ? Slot : "button";
 
   const baseStyles =
-    "block w-full text-left font-black uppercase sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] hover:bg-[var(--sw-color-yellow)] hover:text-[color:var(--sw-color-on-yellow)] focus-visible:bg-[var(--sw-color-yellow)] focus-visible:text-[color:var(--sw-color-on-yellow)] focus-visible:outline-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid disabled:cursor-not-allowed disabled:text-black/35 disabled:hover:bg-transparent aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
+    "block w-full text-left font-black uppercase sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] hover:bg-[var(--sw-color-yellow)] hover:text-[color:var(--sw-color-on-yellow)] focus-visible:bg-[var(--sw-color-yellow)] focus-visible:text-[color:var(--sw-color-on-yellow)] focus-visible:outline-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid disabled:cursor-not-allowed disabled:text-[color:var(--sw-color-on-disabled,rgba(0,0,0,0.35))] disabled:hover:bg-transparent aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
   return (
     <Component

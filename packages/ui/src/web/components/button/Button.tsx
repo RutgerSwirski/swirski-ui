@@ -64,10 +64,10 @@ type ButtonNativeProps = ButtonBaseProps &
 export type ButtonProps = ButtonLinkProps | ButtonNativeProps;
 
 const baseStyles =
-  "inline-flex max-w-full items-center justify-center gap-2 border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] font-black uppercase outline-none sw-motion-shift transition-all duration-[var(--sw-motion-standard,200ms)] hover:cursor-pointer disabled:hover:cursor-not-allowed";
+  "inline-flex max-w-full items-center justify-center gap-2 rounded-[var(--sw-button-radius,var(--sw-radius-md,0px))] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] font-[number:var(--sw-button-weight,900)] uppercase outline-none sw-motion-shift transition-all duration-[var(--sw-motion-standard,200ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] hover:cursor-pointer disabled:hover:cursor-not-allowed";
 
 const shadowFeedbackStyles =
-  "shadow-[var(--sw-shadow-md)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-2 active:translate-y-2 active:scale-[0.99] disabled:hover:shadow-[var(--sw-shadow-md)] disabled:active:shadow-[var(--sw-shadow-md)]";
+  "shadow-[var(--sw-button-shadow,var(--sw-shadow-md))] hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-2 active:translate-y-2 active:scale-[0.99] disabled:hover:shadow-[var(--sw-button-shadow,var(--sw-shadow-md))] disabled:active:shadow-[var(--sw-button-shadow,var(--sw-shadow-md))]";
 
 const flatFeedbackStyles =
   "hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0 active:scale-[0.98] disabled:hover:brightness-100";
@@ -100,9 +100,9 @@ const ghostToneStyles: Record<ButtonTone, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-4 py-2 text-xs",
-  md: "min-h-12 px-6 py-3 text-sm",
-  lg: "min-h-14 px-7 py-4 text-base",
+  sm: "min-h-[var(--sw-button-height-sm,calc(10*var(--sw-spacing-unit,0.25rem)))] px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(2*var(--sw-spacing-unit,0.25rem))] text-[length:calc(.75rem*var(--sw-type-scale,1))] leading-[calc(1rem*var(--sw-type-scale,1))]",
+  md: "min-h-[var(--sw-button-height-md,calc(12*var(--sw-spacing-unit,0.25rem)))] px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-[length:calc(.875rem*var(--sw-type-scale,1))] leading-[calc(1.25rem*var(--sw-type-scale,1))]",
+  lg: "min-h-[var(--sw-button-height-lg,calc(14*var(--sw-spacing-unit,0.25rem)))] px-[calc(7*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))] text-[length:calc(1rem*var(--sw-type-scale,1))] leading-[calc(1.5rem*var(--sw-type-scale,1))]",
 };
 
 export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(

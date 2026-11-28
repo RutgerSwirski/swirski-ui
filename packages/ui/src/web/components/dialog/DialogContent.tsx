@@ -48,7 +48,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
     }
 
     return createPortal(
-      <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-[var(--sw-color-overlay,rgba(0,0,0,0.45))] p-[calc(4*var(--sw-spacing-unit,0.25rem))]">
         <div
           aria-hidden="true"
           data-swirski-backdrop=""
@@ -57,9 +57,9 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
         <div
           ref={composeRefs(contentRef, ref)}
           className={cn(
-            "relative z-10 w-full border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
+            "relative z-10 w-full rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
             dialogContentSizeStyles[size],
-            variant === "compact" ? "shadow-[8px_8px_0_var(--sw-color-shadow)]" : "shadow-[12px_12px_0_var(--sw-color-shadow)]",
+            variant === "compact" ? "shadow-[calc(8px*var(--sw-shadow-scale,1))_calc(8px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]" : "shadow-[calc(12px*var(--sw-shadow-scale,1))_calc(12px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
             className,
           )}
           role="dialog"

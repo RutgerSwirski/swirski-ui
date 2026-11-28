@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,9 +8,8 @@ import type {
 } from "react-native";
 import { Text as RNText } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
-import { nativeFontFamilies } from "../../system/fonts";
-import { useNativeCardTextTone } from "./CardContext";
+import type { NativeThemeColors } from "../../system/theme";
+import { useNativeCardText } from "./CardContext";
 
 export type NativeCardMetaSize = "sm" | "md";
 export type NativeCardMetaTone = "default" | "muted" | "inverted";
@@ -23,18 +23,17 @@ export type NativeCardMetaProps = Omit<RNTextProps, "style"> & {
   style?: StyleProp<TextStyle>;
 };
 
-const mutedInk = "rgba(11, 11, 12, 0.68)";
 
 const sizeStyles: Record<NativeCardMetaSize, TextStyle> = {
   sm: { fontSize: 12, lineHeight: 16 },
   md: { fontSize: 14, lineHeight: 20 },
 };
 
-const toneStyles: Record<NativeCardMetaTone, TextStyle> = {
-  default: { color: swirskiColors.ink },
-  muted: { color: mutedInk },
-  inverted: { color: swirskiColors.white },
-};
+const toneStyles = (colors: NativeThemeColors): Record<NativeCardMetaTone, TextStyle> => ({
+  default: { color: colors.ink },
+  muted: { color: colors.muted },
+  inverted: { color: colors.white },
+});
 
 export const NativeCardMeta = forwardRef<
   ComponentRef<typeof RNText>,
@@ -43,7 +42,8 @@ export const NativeCardMeta = forwardRef<
   { children, size = "sm", tone, style, ...props },
   ref,
 ) {
-  const cardTextTone = useNativeCardTextTone();
+  const { colors, fonts, typeScale } = useNativeSwirskiTheme();
+  const { textTone: cardTextTone, textColor, accented } = useNativeCardText();
   const resolvedTone = tone ?? cardTextTone;
 
   return (
@@ -51,13 +51,14 @@ export const NativeCardMeta = forwardRef<
       ref={ref}
       style={[
         {
-          fontFamily: nativeFontFamilies.bodyBlack,
+          fontFamily: fonts.bodyBlack,
           fontWeight: "900",
           marginTop: 24,
           textTransform: "uppercase",
         },
         sizeStyles[size],
-        toneStyles[resolvedTone],
+        { fontSize: Number(sizeStyles[size].fontSize) * typeScale, lineHeight: Number(sizeStyles[size].lineHeight) * typeScale },
+        (tone === undefined || tone === "default" || (tone === "muted" && accented)) && textColor ? { color: textColor } : toneStyles(colors)[resolvedTone],
         style,
       ]}
       {...props}

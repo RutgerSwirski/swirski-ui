@@ -53,7 +53,7 @@ export const MobileMenuContent = forwardRef<
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-50 bg-black/45">
+    <div className="fixed inset-0 z-50 bg-[var(--sw-color-overlay,rgba(0,0,0,0.45))]">
       <div
         aria-hidden="true"
         data-swirski-backdrop=""
@@ -65,7 +65,7 @@ export const MobileMenuContent = forwardRef<
         ref={composeRefs(contentRef, ref)}
         tabIndex={-1}
         className={cn(
-          "absolute top-0 flex h-full w-full max-w-sm flex-col border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] p-5 text-[var(--sw-color-ink)] shadow-[var(--sw-shadow-lg)]",
+          "absolute top-0 flex h-full w-full max-w-sm flex-col border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] p-5 text-[var(--sw-color-ink)] shadow-[var(--sw-shadow-lg)]",
           side === "right" ? "right-0" : "left-0",
           variant === "compact" && "max-w-xs p-4",
           className,

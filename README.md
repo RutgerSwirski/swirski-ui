@@ -261,6 +261,11 @@ Swirski UI currently includes:
 - `Loader`
 - `Skeleton`
 
+### Themes
+
+See the [theme guide](docs/theming.md) for token layers, presets, inheritance,
+CSS overrides, and React Native theming.
+
 ### Forms
 
 - `Field`

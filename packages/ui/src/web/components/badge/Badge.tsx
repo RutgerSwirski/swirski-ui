@@ -28,7 +28,7 @@ const outlineToneStyles: Record<BadgeTone, string> = {
   yellow: "bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
   red: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-red-text)]",
   white:
-    "bg-transparent text-[color:var(--sw-color-ink)] border-[color:var(--sw-color-ink)]",
+    "bg-transparent text-[color:var(--sw-color-ink)] border-[color:var(--sw-color-border,var(--sw-color-ink))]",
   black: "bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
 };
 
@@ -66,7 +66,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     <Component
       ref={ref}
       className={cn(
-        "inline-flex w-fit items-center border-2 border-[color:var(--sw-color-ink)] font-black uppercase leading-none tracking-wide",
+        "inline-flex w-fit items-center border-2 border-[color:var(--sw-color-border,var(--sw-color-ink))] font-black uppercase leading-none tracking-wide",
         variant === "solid" && toneStyles[tone],
         variant === "outline" && outlineToneStyles[tone],
         variant === "soft" && softToneStyles[tone],

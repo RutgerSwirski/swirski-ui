@@ -50,46 +50,29 @@ const scanSizeStyles: Record<LoaderSize, string> = {
   "2xl": "h-16 w-64",
 };
 
-const spinnerSizeStyles: Record<LoaderSize, string> = {
-  sm: "size-5 border-[3px]",
-  md: "size-8 border-4",
-  lg: "size-12 border-[5px]",
-  xl: "size-16 border-[6px]",
-  "2xl": "size-20 border-[7px]",
-};
-
 const toneVars: Record<LoaderTone, string> = {
-  blue: "[--sw-loader-main:#0057FF] [--sw-loader-accent:#FFD400] [--sw-loader-shadow:#00D7DF]",
+  blue: "[--sw-loader-main:var(--sw-color-blue)] [--sw-loader-accent:var(--sw-color-yellow)] [--sw-loader-shadow:var(--sw-color-accent,#00D7DF)]",
   yellow:
-    "[--sw-loader-main:#FFD400] [--sw-loader-accent:#FFFFFF] [--sw-loader-shadow:#0057FF]",
-  red: "[--sw-loader-main:#FF3131] [--sw-loader-accent:#FFD400] [--sw-loader-shadow:#0057FF]",
-  pink: "[--sw-loader-main:#FF4FD8] [--sw-loader-accent:#FFD400] [--sw-loader-shadow:#0057FF]",
+    "[--sw-loader-main:var(--sw-color-yellow)] [--sw-loader-accent:var(--sw-color-surface)] [--sw-loader-shadow:var(--sw-color-blue)]",
+  red: "[--sw-loader-main:var(--sw-color-red)] [--sw-loader-accent:var(--sw-color-yellow)] [--sw-loader-shadow:var(--sw-color-blue)]",
+  pink: "[--sw-loader-main:#FF4FD8] [--sw-loader-accent:var(--sw-color-yellow)] [--sw-loader-shadow:var(--sw-color-blue)]",
   green:
-    "[--sw-loader-main:#00D084] [--sw-loader-accent:#FFFFFF] [--sw-loader-shadow:#FF4FD8]",
+    "[--sw-loader-main:var(--sw-color-success,#00D084)] [--sw-loader-accent:var(--sw-color-surface)] [--sw-loader-shadow:#FF4FD8]",
   black:
-    "[--sw-loader-main:#0B0B0C] [--sw-loader-accent:#FFD400] [--sw-loader-shadow:#00D7DF]",
-};
-
-const spinnerToneStyles: Record<LoaderTone, string> = {
-  blue: "border-[#0B0B0C] border-t-[#0057FF] border-r-[#FFD400]",
-  yellow: "border-[#0B0B0C] border-t-[#FFD400] border-r-[#0057FF]",
-  red: "border-[#0B0B0C] border-t-[#FF3131] border-r-[#FFD400]",
-  pink: "border-[#0B0B0C] border-t-[#FF4FD8] border-r-[#FFD400]",
-  green: "border-[#0B0B0C] border-t-[#00D084] border-r-[#FF4FD8]",
-  black: "border-[#0B0B0C] border-t-[#0B0B0C] border-r-[#FFD400]",
+    "[--sw-loader-main:#0B0B0C] [--sw-loader-accent:var(--sw-color-yellow)] [--sw-loader-shadow:var(--sw-color-accent,#00D7DF)]",
 };
 
 function PixelDot({ delay = "0ms", accent = false }) {
   return (
     <span
       className={cn(
-        "relative block size-[var(--sw-loader-pixel)] sw-motion-loop animate-[swirski-pixel-bounce_720ms_steps(2,end)_infinite]",
+        "relative block size-[var(--sw-loader-pixel)] sw-motion-loop animate-[swirski-pixel-bounce_var(--sw-loader-bounce-duration,720ms)_steps(2,end)_infinite]",
         "[animation-delay:var(--sw-loader-delay)]",
         accent ? "bg-[var(--sw-loader-accent)]" : "bg-[var(--sw-loader-main)]",
       )}
       style={{ "--sw-loader-delay": delay } as React.CSSProperties}
     >
-      <span className="absolute inset-0 border-2 border-black" />
+      <span className="absolute inset-0 border-2 border-[color:var(--sw-color-border,#000)]" />
       <span className="absolute left-[25%] top-[25%] size-[25%] bg-white/80" />
       <span className="absolute left-[35%] top-[35%] -z-10 size-full bg-[var(--sw-loader-shadow)]" />
     </span>
@@ -115,7 +98,7 @@ function PixelBar({ delay = "0ms", height = "100%", accent = false }) {
   return (
     <span
       className={cn(
-        "relative block w-[var(--sw-loader-bar-w)] sw-motion-loop animate-[swirski-pixel-bars_820ms_steps(3,end)_infinite]",
+        "relative block w-[var(--sw-loader-bar-w)] sw-motion-loop animate-[swirski-pixel-bars_var(--sw-loader-bars-duration,820ms)_steps(3,end)_infinite]",
         accent ? "bg-[var(--sw-loader-accent)]" : "bg-[var(--sw-loader-main)]",
       )}
       style={
@@ -126,7 +109,7 @@ function PixelBar({ delay = "0ms", height = "100%", accent = false }) {
         } as React.CSSProperties
       }
     >
-      <span className="absolute inset-0 border-2 border-black" />
+      <span className="absolute inset-0 border-2 border-[color:var(--sw-color-border,#000)]" />
       <span className="absolute left-[30%] top-[12%] h-[18%] w-[35%] bg-white/80" />
       <span className="absolute left-[35%] top-[10%] -z-10 size-full bg-[var(--sw-loader-shadow)]" />
     </span>
@@ -164,14 +147,14 @@ function PixelBlocksLoader({ size }: { size: LoaderSize }) {
           <span
             key={index}
             className={cn(
-              "relative block size-[var(--sw-loader-pixel)] sw-motion-loop animate-[swirski-pixel-flicker_900ms_steps(2,end)_infinite]",
+              "relative block size-[var(--sw-loader-pixel)] sw-motion-loop animate-[swirski-pixel-flicker_var(--sw-loader-flicker-duration,900ms)_steps(2,end)_infinite]",
               isAccent
                 ? "bg-[var(--sw-loader-accent)]"
                 : "bg-[var(--sw-loader-main)]",
             )}
             style={{ animationDelay: `${index * 70}ms` }}
           >
-            <span className="absolute inset-0 border-2 border-black" />
+            <span className="absolute inset-0 border-2 border-[color:var(--sw-color-border,#000)]" />
             <span className="absolute left-[35%] top-[35%] -z-10 size-full bg-[var(--sw-loader-shadow)]" />
           </span>
         );
@@ -184,13 +167,13 @@ function PixelScanLoader({ size }: { size: LoaderSize }) {
   return (
     <span
       className={cn(
-        "relative block overflow-hidden border-4 border-black bg-white shadow-[4px_4px_0_#0B0B0C]",
+        "relative block overflow-hidden border-4 border-[color:var(--sw-color-border,#000)] bg-[var(--sw-color-surface)] shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         scanSizeStyles[size],
       )}
     >
       <span className="absolute inset-1 bg-[repeating-linear-gradient(90deg,var(--sw-loader-main)_0_8px,var(--sw-loader-accent)_8px_16px,transparent_16px_20px)] opacity-30" />
 
-      <span className="absolute left-1 top-1 h-[calc(100%-0.5rem)] w-3 sw-motion-loop animate-[swirski-pixel-scan_900ms_steps(6,end)_infinite] border-2 border-black bg-[var(--sw-loader-main)] shadow-[3px_0_0_var(--sw-loader-shadow)]" />
+      <span className="absolute left-1 top-1 h-[calc(100%-0.5rem)] w-3 sw-motion-loop animate-[swirski-pixel-scan_var(--sw-loader-scan-duration,900ms)_steps(6,end)_infinite] border-2 border-[color:var(--sw-color-border,#000)] bg-[var(--sw-loader-main)] shadow-[3px_0_0_var(--sw-loader-shadow)]" />
 
       <span className="absolute bottom-1 left-1 right-1 h-1 bg-black" />
     </span>
