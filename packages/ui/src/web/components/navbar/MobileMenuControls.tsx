@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -23,7 +24,7 @@ export type MobileMenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: NavbarTone;
 };
 
-export const MobileMenuTrigger = forwardRef<
+export const MobileMenuTrigger = /* @__PURE__ */ namedComponent("MobileMenuTrigger", () => forwardRef<
   HTMLButtonElement,
   MobileMenuTriggerProps
 >(function MobileMenuTrigger(
@@ -83,9 +84,7 @@ export const MobileMenuTrigger = forwardRef<
       )}
     </Component>
   );
-}) as unknown as PolymorphicComponent<MobileMenuTriggerProps, HTMLButtonElement>;
-
-MobileMenuTrigger.displayName = "MobileMenuTrigger";
+}) as unknown as PolymorphicComponent<MobileMenuTriggerProps, HTMLButtonElement>);
 
 export type MobileMenuCloseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   asChild?: boolean;
@@ -96,7 +95,7 @@ export type MobileMenuCloseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: NavbarTone;
 };
 
-export const MobileMenuClose = forwardRef<
+export const MobileMenuClose = /* @__PURE__ */ namedComponent("MobileMenuClose", () => forwardRef<
   HTMLButtonElement,
   MobileMenuCloseProps
 >(function MobileMenuClose(
@@ -144,6 +143,4 @@ export const MobileMenuClose = forwardRef<
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<MobileMenuCloseProps, HTMLButtonElement>;
-
-MobileMenuClose.displayName = "MobileMenuClose";
+}) as unknown as PolymorphicComponent<MobileMenuCloseProps, HTMLButtonElement>);

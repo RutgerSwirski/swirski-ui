@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, type CSSProperties, type HTMLAttributes } from "react";
 import { cn, swirskiAttrs } from "../../system";
 
@@ -25,7 +26,7 @@ function toCssLength(value: number | string) {
   return typeof value === "number" ? `${value}px` : value;
 }
 
-export const DotGrid = forwardRef<HTMLDivElement, DotGridProps>(
+export const DotGrid = /* @__PURE__ */ namedComponent("DotGrid", () => forwardRef<HTMLDivElement, DotGridProps>(
   function DotGrid(
     {
       className,
@@ -85,6 +86,4 @@ export const DotGrid = forwardRef<HTMLDivElement, DotGridProps>(
       />
     );
   },
-);
-
-DotGrid.displayName = "DotGrid";
+));

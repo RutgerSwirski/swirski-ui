@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeCardText } from "../Card/CardContext";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
@@ -55,7 +56,7 @@ const variantStyles: Record<NativeTextVariant, TextStyle> = {
   caption: { letterSpacing: 0.3, textTransform: "uppercase" },
 };
 
-export const NativeText = forwardRef<ComponentRef<typeof RNText>, NativeTextProps>(
+export const NativeText = /* @__PURE__ */ namedComponent("NativeText", () => forwardRef<ComponentRef<typeof RNText>, NativeTextProps>(
   function NativeText(
     {
       children,
@@ -90,8 +91,6 @@ export const NativeText = forwardRef<ComponentRef<typeof RNText>, NativeTextProp
       </RNText>
     );
   },
-);
-
-NativeText.displayName = "NativeText";
+));
 
 export default NativeText;

@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes } from "react";
 import { forwardRef, useEffect } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -17,7 +18,7 @@ export type DialogHeaderProps = {
   tone?: DialogTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
+export const DialogHeader = /* @__PURE__ */ namedComponent("DialogHeader", () => forwardRef<HTMLDivElement, DialogHeaderProps>(
   function DialogHeader(
     {
       asChild = false,
@@ -44,9 +45,7 @@ export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<DialogHeaderProps, HTMLDivElement>;
-
-DialogHeader.displayName = "DialogHeader";
+) as unknown as PolymorphicComponent<DialogHeaderProps, HTMLDivElement>);
 
 export type DialogTitleProps = {
   asChild?: boolean;
@@ -57,7 +56,7 @@ export type DialogTitleProps = {
   tone?: DialogTone;
 } & HTMLAttributes<HTMLHeadingElement>;
 
-export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
+export const DialogTitle = /* @__PURE__ */ namedComponent("DialogTitle", () => forwardRef<HTMLHeadingElement, DialogTitleProps>(
   function DialogTitle(
     {
       asChild = false,
@@ -96,9 +95,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<DialogTitleProps, HTMLHeadingElement>;
-
-DialogTitle.displayName = "DialogTitle";
+) as unknown as PolymorphicComponent<DialogTitleProps, HTMLHeadingElement>);
 
 export type DialogDescriptionProps = {
   asChild?: boolean;
@@ -110,7 +107,7 @@ export type DialogDescriptionProps = {
   tone?: DialogTone;
 } & HTMLAttributes<HTMLParagraphElement>;
 
-export const DialogDescription = forwardRef<
+export const DialogDescription = /* @__PURE__ */ namedComponent("DialogDescription", () => forwardRef<
   HTMLParagraphElement,
   DialogDescriptionProps
 >(function DialogDescription(
@@ -146,9 +143,7 @@ export const DialogDescription = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<DialogDescriptionProps, HTMLParagraphElement>;
-
-DialogDescription.displayName = "DialogDescription";
+}) as unknown as PolymorphicComponent<DialogDescriptionProps, HTMLParagraphElement>);
 
 export type DialogFooterProps = {
   asChild?: boolean;
@@ -160,7 +155,7 @@ export type DialogFooterProps = {
   tone?: DialogTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
+export const DialogFooter = /* @__PURE__ */ namedComponent("DialogFooter", () => forwardRef<HTMLDivElement, DialogFooterProps>(
   function DialogFooter(
     {
       asChild = false,
@@ -187,6 +182,4 @@ export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<DialogFooterProps, HTMLDivElement>;
-
-DialogFooter.displayName = "DialogFooter";
+) as unknown as PolymorphicComponent<DialogFooterProps, HTMLDivElement>);

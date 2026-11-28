@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import {
   ButtonHTMLAttributes,
   HTMLAttributes,
@@ -29,7 +30,7 @@ type ToastContextValue = {
   removeToast: (id: string) => void;
 };
 
-const ToastContext = createContext<ToastContextValue | null>(null);
+const ToastContext = /* @__PURE__ */ createContext<ToastContextValue | null>(null);
 
 const toneStyles: Record<ToastTone, string> = {
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
@@ -96,7 +97,7 @@ const sizeStyles: Record<ToastSize, string> = {
   lg: "p-[calc(5*var(--sw-spacing-unit,0.25rem))]",
 };
 
-export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
+export const Toast = /* @__PURE__ */ namedComponent("Toast", () => forwardRef<HTMLDivElement, ToastProps>(function Toast(
   { variant = "solid", size = "md", tone = "yellow", className, ...props },
   ref,
 ) {
@@ -114,9 +115,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       {...props}
     />
   );
-});
-
-Toast.displayName = "Toast";
+}));
 
 export type ToastTitleProps = HTMLAttributes<HTMLHeadingElement> & {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -127,7 +126,7 @@ export type ToastTitleProps = HTMLAttributes<HTMLHeadingElement> & {
   tone?: ToastTone;
 };
 
-export const ToastTitle = forwardRef<HTMLHeadingElement, ToastTitleProps>(
+export const ToastTitle = /* @__PURE__ */ namedComponent("ToastTitle", () => forwardRef<HTMLHeadingElement, ToastTitleProps>(
   function ToastTitle(
     { className, variant = "solid", size = "md", tone = "yellow", ...props },
     ref,
@@ -141,9 +140,7 @@ export const ToastTitle = forwardRef<HTMLHeadingElement, ToastTitleProps>(
       />
     );
   },
-);
-
-ToastTitle.displayName = "ToastTitle";
+));
 
 export type ToastDescriptionProps = HTMLAttributes<HTMLParagraphElement> & {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -154,7 +151,7 @@ export type ToastDescriptionProps = HTMLAttributes<HTMLParagraphElement> & {
   tone?: ToastTone;
 };
 
-export const ToastDescription = forwardRef<
+export const ToastDescription = /* @__PURE__ */ namedComponent("ToastDescription", () => forwardRef<
   HTMLParagraphElement,
   ToastDescriptionProps
 >(function ToastDescription(
@@ -169,9 +166,7 @@ export const ToastDescription = forwardRef<
       {...props}
     />
   );
-});
-
-ToastDescription.displayName = "ToastDescription";
+}));
 
 export type ToastCloseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -182,7 +177,7 @@ export type ToastCloseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: ToastTone;
 };
 
-export const ToastClose = forwardRef<HTMLButtonElement, ToastCloseProps>(
+export const ToastClose = /* @__PURE__ */ namedComponent("ToastClose", () => forwardRef<HTMLButtonElement, ToastCloseProps>(
   function ToastClose(
     { className, variant = "solid", size = "md", tone = "yellow", ...props },
     ref,
@@ -197,9 +192,7 @@ export const ToastClose = forwardRef<HTMLButtonElement, ToastCloseProps>(
       />
     );
   },
-);
-
-ToastClose.displayName = "ToastClose";
+));
 
 export type ToastViewportProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -210,7 +203,7 @@ export type ToastViewportProps = {
   tone?: ToastTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
+export const ToastViewport = /* @__PURE__ */ namedComponent("ToastViewport", () => forwardRef<HTMLDivElement, ToastViewportProps>(
   function ToastViewport(
     { className, variant = "solid", size = "md", tone = "yellow", ...props },
     ref,
@@ -248,6 +241,4 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
       portalRoot,
     );
   },
-);
-
-ToastViewport.displayName = "ToastViewport";
+));

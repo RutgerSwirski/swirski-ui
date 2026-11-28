@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -32,7 +33,7 @@ export type NavbarVariant = "default" | "compact";
 export type NavbarSize = "sm" | "md" | "lg";
 export type NavbarTone = "default";
 
-const NavbarStyles = createContext<{
+const NavbarStyles = /* @__PURE__ */ createContext<{
   variant: NavbarVariant;
   size: NavbarSize;
   tone: NavbarTone;
@@ -73,7 +74,7 @@ export type NavbarProps = {
   tone?: NavbarTone;
 } & HTMLAttributes<HTMLElement>;
 
-export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
+export const Navbar = /* @__PURE__ */ namedComponent("Navbar", () => forwardRef<HTMLElement, NavbarProps>(function Navbar(
   {
     asChild = false,
     className,
@@ -100,9 +101,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       />
     </NavbarStyles.Provider>
   );
-}) as unknown as PolymorphicComponent<NavbarProps, HTMLElement>;
-
-Navbar.displayName = "Navbar";
+}) as unknown as PolymorphicComponent<NavbarProps, HTMLElement>);
 
 export type NavbarBrandProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   as?: ElementType;
@@ -114,7 +113,7 @@ export type NavbarBrandProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   tone?: NavbarTone;
 };
 
-export const NavbarBrand = forwardRef<HTMLAnchorElement, NavbarBrandProps>(
+export const NavbarBrand = /* @__PURE__ */ namedComponent("NavbarBrand", () => forwardRef<HTMLAnchorElement, NavbarBrandProps>(
   function NavbarBrand(
     {
       as: Component = "a",
@@ -146,9 +145,7 @@ export const NavbarBrand = forwardRef<HTMLAnchorElement, NavbarBrandProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<NavbarBrandProps, HTMLAnchorElement>;
-
-NavbarBrand.displayName = "NavbarBrand";
+) as unknown as PolymorphicComponent<NavbarBrandProps, HTMLAnchorElement>);
 
 export type NavbarNavProps = {
   asChild?: boolean;
@@ -160,7 +157,7 @@ export type NavbarNavProps = {
   tone?: NavbarTone;
 } & HTMLAttributes<HTMLElement>;
 
-export const NavbarNav = forwardRef<HTMLElement, NavbarNavProps>(
+export const NavbarNav = /* @__PURE__ */ namedComponent("NavbarNav", () => forwardRef<HTMLElement, NavbarNavProps>(
   function NavbarNav(
     {
       asChild = false,
@@ -187,9 +184,7 @@ export const NavbarNav = forwardRef<HTMLElement, NavbarNavProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<NavbarNavProps, HTMLElement>;
-
-NavbarNav.displayName = "NavbarNav";
+) as unknown as PolymorphicComponent<NavbarNavProps, HTMLElement>);
 
 export type NavbarLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   active?: boolean;
@@ -201,7 +196,7 @@ export type NavbarLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   tone?: NavbarTone;
 };
 
-export const NavbarLink = forwardRef<HTMLAnchorElement, NavbarLinkProps>(
+export const NavbarLink = /* @__PURE__ */ namedComponent("NavbarLink", () => forwardRef<HTMLAnchorElement, NavbarLinkProps>(
   function NavbarLink(
     {
       active = false,
@@ -232,9 +227,7 @@ export const NavbarLink = forwardRef<HTMLAnchorElement, NavbarLinkProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<NavbarLinkProps, HTMLAnchorElement>;
-
-NavbarLink.displayName = "NavbarLink";
+) as unknown as PolymorphicComponent<NavbarLinkProps, HTMLAnchorElement>);
 
 export type NavbarDropdownProps = DropdownMenuProps & {
   variant?: NavbarVariant;
@@ -242,7 +235,7 @@ export type NavbarDropdownProps = DropdownMenuProps & {
   tone?: NavbarTone;
 };
 
-export const NavbarDropdown = forwardRef<HTMLDivElement, NavbarDropdownProps>(
+export const NavbarDropdown = /* @__PURE__ */ namedComponent("NavbarDropdown", () => forwardRef<HTMLDivElement, NavbarDropdownProps>(
   function NavbarDropdown(
     { className, variant: variantProp, size: sizeProp, tone: toneProp, ...props },
     ref,
@@ -263,9 +256,7 @@ export const NavbarDropdown = forwardRef<HTMLDivElement, NavbarDropdownProps>(
       />
     );
   },
-);
-
-NavbarDropdown.displayName = "NavbarDropdown";
+));
 
 export type NavbarDropdownTriggerProps =
   ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -277,7 +268,7 @@ export type NavbarDropdownTriggerProps =
     tone?: NavbarTone;
   };
 
-export const NavbarDropdownTrigger = forwardRef<
+export const NavbarDropdownTrigger = /* @__PURE__ */ namedComponent("NavbarDropdownTrigger", () => forwardRef<
   HTMLButtonElement,
   NavbarDropdownTriggerProps
 >(function NavbarDropdownTrigger(
@@ -378,9 +369,7 @@ export const NavbarDropdownTrigger = forwardRef<
       )}
     </Component>
   );
-}) as unknown as PolymorphicComponent<NavbarDropdownTriggerProps, HTMLButtonElement>;
-
-NavbarDropdownTrigger.displayName = "NavbarDropdownTrigger";
+}) as unknown as PolymorphicComponent<NavbarDropdownTriggerProps, HTMLButtonElement>);
 
 export type NavbarDropdownContentProps = DropdownMenuContentProps & {
   variant?: NavbarVariant;
@@ -388,7 +377,7 @@ export type NavbarDropdownContentProps = DropdownMenuContentProps & {
   tone?: NavbarTone;
 };
 
-export const NavbarDropdownContent = forwardRef<
+export const NavbarDropdownContent = /* @__PURE__ */ namedComponent("NavbarDropdownContent", () => forwardRef<
   HTMLDivElement,
   NavbarDropdownContentProps
 >(function NavbarDropdownContent(
@@ -410,9 +399,7 @@ export const NavbarDropdownContent = forwardRef<
       {...props}
     />
   );
-});
-
-NavbarDropdownContent.displayName = "NavbarDropdownContent";
+}));
 
 export type NavbarDropdownItemProps = DropdownMenuItemProps & {
   variant?: NavbarVariant;
@@ -420,7 +407,7 @@ export type NavbarDropdownItemProps = DropdownMenuItemProps & {
   tone?: NavbarTone;
 };
 
-export const NavbarDropdownItem = forwardRef<
+export const NavbarDropdownItem = /* @__PURE__ */ namedComponent("NavbarDropdownItem", () => forwardRef<
   HTMLButtonElement,
   NavbarDropdownItemProps
 >(function NavbarDropdownItem(
@@ -441,9 +428,7 @@ export const NavbarDropdownItem = forwardRef<
       {...props}
     />
   );
-}) as unknown as PolymorphicComponent<NavbarDropdownItemProps, HTMLButtonElement>;
-
-NavbarDropdownItem.displayName = "NavbarDropdownItem";
+}) as unknown as PolymorphicComponent<NavbarDropdownItemProps, HTMLButtonElement>);
 
 export type NavbarDropdownLinkProps =
   AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -456,7 +441,7 @@ export type NavbarDropdownLinkProps =
     tone?: NavbarTone;
   };
 
-export const NavbarDropdownLink = forwardRef<
+export const NavbarDropdownLink = /* @__PURE__ */ namedComponent("NavbarDropdownLink", () => forwardRef<
   HTMLAnchorElement,
   NavbarDropdownLinkProps
 >(function NavbarDropdownLink(
@@ -496,9 +481,7 @@ export const NavbarDropdownLink = forwardRef<
       />
     </DropdownMenuItem>
   );
-}) as unknown as PolymorphicComponent<NavbarDropdownLinkProps, HTMLAnchorElement>;
-
-NavbarDropdownLink.displayName = "NavbarDropdownLink";
+}) as unknown as PolymorphicComponent<NavbarDropdownLinkProps, HTMLAnchorElement>);
 
 export type NavbarActionsProps = {
   asChild?: boolean;
@@ -510,7 +493,7 @@ export type NavbarActionsProps = {
   tone?: NavbarTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const NavbarActions = forwardRef<HTMLDivElement, NavbarActionsProps>(
+export const NavbarActions = /* @__PURE__ */ namedComponent("NavbarActions", () => forwardRef<HTMLDivElement, NavbarActionsProps>(
   function NavbarActions(
     {
       asChild = false,
@@ -540,6 +523,4 @@ export const NavbarActions = forwardRef<HTMLDivElement, NavbarActionsProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<NavbarActionsProps, HTMLDivElement>;
-
-NavbarActions.displayName = "NavbarActions";
+) as unknown as PolymorphicComponent<NavbarActionsProps, HTMLDivElement>);

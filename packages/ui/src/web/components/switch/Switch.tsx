@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { InputHTMLAttributes, ReactNode, forwardRef, useId } from "react";
 import { useFieldControl } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -36,7 +37,7 @@ const toneStyles: Record<SwitchTone, string> = {
   red: "peer-checked:bg-[var(--sw-color-red)]",
 };
 
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+export const Switch = /* @__PURE__ */ namedComponent("Switch", () => forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   {
     label,
     description,
@@ -111,6 +112,4 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       )}
     </label>
   );
-});
-
-Switch.displayName = "Switch";
+}));

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import {
   copyFileSync,
   existsSync,
@@ -11,6 +11,7 @@ import {
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { scopeComponentStyles } from "./scope-component-styles.mjs";
 
 const require = createRequire(import.meta.url);
@@ -19,25 +20,40 @@ const distDir = join(packageDir, "dist");
 const fontsPath = join(distDir, "fonts.css");
 const stylesPath = join(distDir, "styles.css");
 const nativeFontsDir = join(distDir, "native", "fonts");
-const webEntryPath = join(distDir, "index.js");
+const nativeLicensesDir = join(distDir, "native", "licenses");
 
-// Bundling flattens the per-component client directives into one web entry.
-writeFileSync(webEntryPath, '"use client";\n' + readFileSync(webEntryPath, "utf8"));
+copyFileSync(join(packageDir, "../../LICENSE"), join(distDir, "LICENSE"));
+
+// Keep client-only exports behind their own boundary. The facade itself can run on the server.
+for (const entry of ["web-client", "web-primitives"]) {
+  const path = join(distDir, `${entry}.js`);
+  writeFileSync(path, '"use client";\n' + readFileSync(path, "utf8"));
+}
+const webFacade = [
+  'export * from "./web-client.js";',
+  'export { Button, Card, CardBadge, CardContent, CardMedia, CardMeta, CardTitle, Field, FieldDescription, FieldError, FieldHint, FieldLabel, Input, InputField, Label, Textarea, SwirskiProvider, useSwirskiTheme } from "./web-primitives.js";',
+  'export { Separator, Skeleton, Progress, Loader } from "./web-static.js";',
+  'export { createSwirskiTheme, resolveSwirskiTheme, swirskiDefaultTheme, swirskiDarkTheme, swirskiThemePresets } from "./web-theme.js";',
+].join("\n") + "\n";
+writeFileSync(join(distDir, "index.js"), webFacade);
 
 const binName = process.platform === "win32" ? "postcss.cmd" : "postcss";
 const localPostcssBin = join(packageDir, "node_modules", ".bin", binName);
 const postcssCommand = existsSync(localPostcssBin) ? localPostcssBin : binName;
 
-for (const entry of ["styles", "reset", "fonts"]) {
-  execFileSync(
+const compile = promisify(execFile);
+const compiled = await Promise.allSettled(["styles", "reset", "fonts"].map((entry) =>
+  compile(
     postcssCommand,
     [`src/${entry}.css`, "-o", `dist/${entry}.css`, "--env", "production", "--config", "."],
-    {
-      cwd: packageDir,
-      stdio: "inherit",
-      shell: process.platform === "win32",
-    },
-  );
+    { cwd: packageDir, shell: process.platform === "win32" },
+  ),
+));
+
+for (const result of compiled) {
+  if (result.status === "rejected") throw result.reason;
+  if (result.value.stdout) process.stdout.write(result.value.stdout);
+  if (result.value.stderr) process.stderr.write(result.value.stderr);
 }
 
 writeFileSync(stylesPath, scopeComponentStyles(readFileSync(stylesPath, "utf8")));
@@ -57,6 +73,7 @@ for (const fontPackage of fontPackages) {
   const outputDir = join(distDir, "fonts", fontPackage.outputDir);
 
   mkdirSync(outputDir, { recursive: true });
+  copyFileSync(join(fontPackageDir, "LICENSE"), join(outputDir, "OFL.txt"));
 
   const escapedPackageName = fontPackage.name.replace(
     /[.*+?^${}()|[\]\\]/g,
@@ -110,6 +127,17 @@ const nativeFontFiles = [
 ];
 
 mkdirSync(nativeFontsDir, { recursive: true });
+mkdirSync(nativeLicensesDir, { recursive: true });
+copyFileSync(
+  join(packageDir, "scripts/notices/inter-native-copyright.txt"),
+  join(nativeLicensesDir, "inter-COPYRIGHT.txt"),
+);
+
+for (const packageName of new Set(nativeFontFiles.map((font) => font.packageName))) {
+  const packageDir = dirname(require.resolve(`${packageName}/package.json`));
+  const family = packageName.split("/").at(-1);
+  copyFileSync(join(packageDir, "LICENSE_FONT"), join(nativeLicensesDir, `${family}-OFL.txt`));
+}
 
 for (const fontFile of nativeFontFiles) {
   const packageJsonPath = require.resolve(`${fontFile.packageName}/package.json`);

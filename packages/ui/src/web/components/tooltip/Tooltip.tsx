@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import {
   HTMLAttributes,
   ReactNode,
@@ -44,7 +45,7 @@ const toneStyles: Record<TooltipTone, string> = {
   yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-ink)] shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
 };
 
-export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
+export const Tooltip = /* @__PURE__ */ namedComponent("Tooltip", () => forwardRef<HTMLSpanElement, TooltipProps>(
   function Tooltip(
     {
       asChild = false,
@@ -167,6 +168,4 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
       </>
     );
   },
-) as unknown as PolymorphicComponent<TooltipProps, HTMLSpanElement>;
-
-Tooltip.displayName = "Tooltip";
+) as unknown as PolymorphicComponent<TooltipProps, HTMLSpanElement>);

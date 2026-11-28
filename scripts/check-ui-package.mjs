@@ -1,142 +1,131 @@
 #!/usr/bin/env node
 
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { declarationExports } from "./fixtures/package-contract/read-declarations.mjs";
 
-const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const packageDir = join(repoRoot, "packages", "ui");
-const packageJsonPath = join(packageDir, "package.json");
-const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf8"));
-const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
+const repoRoot = fileURLToPath(new URL("../", import.meta.url));
+const packageDir = join(repoRoot, "packages/ui");
+const requireUi = createRequire(join(packageDir, "package.json"));
+const ts = requireUi("typescript");
+const contractDirectory = join(repoRoot, "scripts/fixtures/package-contract");
+const baseline = JSON.parse(readFileSync(join(contractDirectory, "baseline.json"), "utf8"));
+const temporary = mkdtempSync(join(tmpdir(), "swirski-package-check-"));
+const unpacked = join(temporary, "node_modules/@swirski/ui");
+const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+const run = (command, args, options = {}) => execFileSync(command, args, {
+  encoding: "utf8", shell: process.platform === "win32" && command.endsWith(".cmd"), ...options,
+});
 
-const packJson = execFileSync(
-  npmCommand,
-  ["pack", "--dry-run", "--json"],
-  {
-    cwd: packageDir,
-    encoding: "utf8",
-    shell: process.platform === "win32",
-    stdio: ["ignore", "pipe", "pipe"],
-  },
-);
-
-const pack = parsePackOutput(packJson);
-const files = pack.files
-  .map((file) => file.path.replaceAll("\\", "/"))
-  .sort();
-
-const requiredFiles = [
-  "dist/index.d.ts",
-  "dist/index.js",
-  "dist/native/index.d.ts",
-  "dist/native/index.js",
-  "dist/native/fonts/Anton_400Regular.ttf",
-  "dist/native/fonts/Bangers_400Regular.ttf",
-  "dist/native/fonts/Inter_400Regular.ttf",
-  "dist/native/fonts/Inter_500Medium.ttf",
-  "dist/native/fonts/Inter_700Bold.ttf",
-  "dist/native/fonts/Inter_900Black.ttf",
-  "dist/styles.css",
-  "dist/reset.css",
-  "dist/fonts.css",
-  "dist/fonts/anton/anton-latin-400-normal.woff2",
-  "dist/fonts/bangers/bangers-latin-400-normal.woff2",
-  "package.json",
-  "scripts/setup-native.mjs",
-];
-
-const allowedRootFiles = new Set([
-  "LICENSE",
-  "README.md",
-  "README.native.md",
-  "package.json",
-]);
-const allowedScriptFiles = new Set(["scripts/setup-native.mjs"]);
-const leakedPrefixes = ["src/", "scripts/", ".storybook/", "node_modules/"];
-const leakedRootFiles = new Set([
-  "postcss.config.js",
-  "tailwind.config.ts",
-  "tsconfig.json",
-  "vitest.config.ts",
-]);
-
-const errors = [];
-const missingFiles = requiredFiles.filter((file) => !files.includes(file));
-const leakedFiles = files.filter(
-  (file) =>
-    !allowedScriptFiles.has(file) &&
-    (leakedPrefixes.some((prefix) => file.startsWith(prefix)) ||
-      leakedRootFiles.has(file)),
-);
-const unexpectedFiles = files.filter(
-  (file) =>
-    !file.startsWith("dist/") &&
-    !allowedRootFiles.has(file) &&
-    !allowedScriptFiles.has(file),
-);
-
-if (!Array.isArray(packageJson.files) || !packageJson.files.includes("dist")) {
-  errors.push('packages/ui/package.json must publish the "dist" directory.');
-}
-
-if (packageJson.bin?.["swirski-native"] !== "./scripts/setup-native.mjs") {
-  errors.push(
-    'packages/ui/package.json must expose "swirski-native" from ./scripts/setup-native.mjs.',
-  );
-}
-
-for (const field of ["main", "module", "types"]) {
-  if (!packageJson[field]?.startsWith("./dist/")) {
-    errors.push(`packages/ui/package.json field "${field}" must point into ./dist.`);
-  }
-}
-
-if (missingFiles.length > 0) {
-  errors.push(`Missing required packed files: ${missingFiles.join(", ")}.`);
-}
-
-if (leakedFiles.length > 0) {
-  errors.push(`Source/config files leaked into the npm package: ${leakedFiles.join(", ")}.`);
-}
-
-if (unexpectedFiles.length > 0) {
-  errors.push(`Unexpected files in the npm package: ${unexpectedFiles.join(", ")}.`);
-}
-
-if (errors.length > 0) {
-  console.error("UI package check failed:");
-
-  for (const error of errors) {
-    console.error(`- ${error}`);
-  }
-
-  console.error("");
-  console.error("Packed files:");
-
+try {
+  const args = ["pack", "--json", "--pack-destination", temporary];
+  if (process.argv.includes("--skip-build")) args.push("--ignore-scripts");
+  const output = run(npm, args, { cwd: packageDir });
+  const jsonStart = output.search(/\[\s*\{\s*"id"\s*:/);
+  assert.ok(jsonStart !== -1, "npm pack did not report its tarball");
+  const [pack] = JSON.parse(output.slice(jsonStart));
+  const archive = join(temporary, pack.filename);
+  const files = new Set(pack.files.map(({ path }) => path.replaceAll("\\", "/")));
+  const read = (file) => readFileSync(join(unpacked, file));
+  const requirePacked = (file) => assert.ok(files.has(file), `Missing packed file: ${file}`);
+  mkdirSync(unpacked, { recursive: true });
+  run("tar", ["-xzf", archive, "-C", unpacked, "--strip-components", "1"]);
+  const manifest = JSON.parse(read("package.json"));
+  const allowed = new Set(["LICENSE", "README.md", "README.native.md", "package.json", "scripts/setup-native.mjs"]);
   for (const file of files) {
-    console.error(`- ${file}`);
+    assert.ok(file.startsWith("dist/") || allowed.has(file), `Unexpected packed file: ${file}`);
+  }
+  assert.deepEqual(manifest.exports, baseline.exports, "Public package import paths changed");
+  assert.deepEqual(manifest.bin, baseline.bin, "Public CLI entries changed");
+  assert.ok(manifest.files.includes("dist"), "dist must be on the npm allowlist");
+  for (const field of ["main", "module", "types"]) {
+    assert.equal(manifest[field], baseline[field], `Public ${field} entry changed`);
+    requirePacked(manifest[field].slice(2));
+  }
+  for (const path of Object.values(manifest.bin)) requirePacked(path.replace(/^\.\//, ""));
+
+  // Walk the actual archive's JavaScript and declaration graphs, including
+  // generated hashed chunks that are deliberately absent from the exports map.
+  const reachable = new Set();
+  function visit(file) {
+    requirePacked(file);
+    if (reachable.has(file) || !file.endsWith(".js") && !file.endsWith(".d.ts")) return;
+    reachable.add(file);
+    const { importedFiles, referencedFiles } = ts.preProcessFile(read(file).toString(), true, true);
+    for (const { fileName } of [...importedFiles, ...referencedFiles]) {
+      if (!fileName.startsWith(".")) continue;
+      let target = posix.normalize(posix.join(posix.dirname(file), fileName));
+      if (file.endsWith(".d.ts")) target = target.replace(/\.js$/, ".d.ts");
+      visit(target);
+    }
   }
 
-  process.exit(1);
-}
-
-console.log(`UI package check passed: ${files.length} packed files, dist payload only.`);
-
-function parsePackOutput(output) {
-  const start = output.search(/\[\s*\{\s*"id"\s*:/);
-
-  if (start === -1) {
-    throw new Error("npm pack did not return JSON output.");
+  const assetEntries = [];
+  const declarations = {};
+  for (const [key, entry] of Object.entries(manifest.exports)) {
+    if (typeof entry === "string") {
+      requirePacked(entry.slice(2));
+      assetEntries.push(key);
+    } else {
+      declarations[key] = entry.types.slice(2);
+      visit(entry.import.slice(2));
+      visit(declarations[key]);
+    }
+  }
+  for (const entry of ["web-client", "web-primitives", "web-static", "web-theme"]) {
+    assert.ok(reachable.has(`dist/${entry}.js`), `Internal entry is not reachable: ${entry}`);
   }
 
-  const packs = JSON.parse(output.slice(start));
-  const [firstPack] = packs;
+  const fontCss = read("dist/fonts.css").toString();
+  const webFonts = new Set([...fontCss.matchAll(/url\(["']?(\.\/fonts\/(?:inter|anton|bangers)\/[^"'()]+\.woff2?)["']?\)/g)]
+    .map(([, asset]) => posix.join("dist", asset)));
+  assert.ok(webFonts.size > 0, "Bundled font CSS is missing its font URLs");
+  const nativeFonts = [
+    "Anton_400Regular.ttf", "Bangers_400Regular.ttf", "Inter_400Regular.ttf",
+    "Inter_500Medium.ttf", "Inter_700Bold.ttf", "Inter_900Black.ttf",
+  ].map((file) => `dist/native/fonts/${file}`);
+  const packedFonts = new Set([...files].filter((file) => /\.(?:ttf|otf|woff2?)$/i.test(file)));
+  assert.deepEqual(packedFonts, new Set([...webFonts, ...nativeFonts]), "Unaccounted or missing font assets");
 
-  if (!firstPack?.files) {
-    throw new Error("npm pack JSON output did not include a file list.");
+  assert.deepEqual(read("dist/LICENSE"), readFileSync(join(repoRoot, "LICENSE")));
+  assert.deepEqual(read("dist/native/licenses/inter-COPYRIGHT.txt"),
+    readFileSync(join(packageDir, "scripts/notices/inter-native-copyright.txt")));
+  for (const family of ["anton", "bangers", "inter"]) {
+    const webScope = family === "inter" ? "@fontsource-variable" : "@fontsource";
+    for (const [provider, license, target] of [
+      [webScope, "LICENSE", `dist/fonts/${family}/OFL.txt`],
+      ["@expo-google-fonts", "LICENSE_FONT", `dist/native/licenses/${family}-OFL.txt`],
+    ]) {
+      requirePacked(target);
+      const source = dirname(requireUi.resolve(`${provider}/${family}/package.json`));
+      const notice = read(target);
+      assert.match(notice.toString(), /SIL OPEN FONT LICENSE Version 1\.1/i, target);
+      assert.match(notice.toString(), /^Copyright /, target);
+      assert.deepEqual(notice, readFileSync(join(source, license)), `Changed upstream notice: ${target}`);
+    }
   }
+  // Use workspace peers only to evaluate the packed public namespaces.
+  // The independent consumer suites install the tarball and peers separately.
+  symlinkSync(join(packageDir, "node_modules"), join(unpacked, "node_modules"), "junction");
+  const probe = join(temporary, "read-exports.mjs");
+  copyFileSync(join(contractDirectory, "read-exports.mjs"), probe);
+  const runtime = JSON.parse(run(process.execPath, [probe]));
+  assert.deepEqual(runtime, baseline.runtime, "Runtime export names or React display names changed");
+  assert.deepEqual(declarationExports(unpacked, declarations), baseline.declarations, "Declaration exports changed");
+  console.log(`UI package check passed: ${files.size} packed files, ${reachable.size} JavaScript/declaration modules, seven font notices.`);
 
-  return firstPack;
+  run(pnpm, ["exec", "publint", "--strict", archive], { cwd: repoRoot, stdio: "inherit" });
+  // Stylesheets and fonts have no JavaScript or TS declarations.
+  run(pnpm, ["exec", "attw", archive, "--profile", "esm-only", "--no-definitely-typed", "--format", "ascii", "--no-color",
+    "--exclude-entrypoints", ...assetEntries], {
+    cwd: repoRoot, stdio: "inherit",
+  });
+} finally {
+  rmSync(temporary, { recursive: true, force: true });
 }

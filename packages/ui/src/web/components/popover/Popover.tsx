@@ -1,4 +1,5 @@
 "use client";
+import { namedComponent } from "../../../shared/contracts";
 import { useOverlayLayer } from "../../system/overlay";
 
 import {
@@ -40,7 +41,7 @@ type PopoverContextValue = {
   contentId: string;
 };
 
-const PopoverContext = createContext<PopoverContextValue | null>(null);
+const PopoverContext = /* @__PURE__ */ createContext<PopoverContextValue | null>(null);
 
 export type PopoverProps = {
   children: ReactNode;
@@ -63,7 +64,7 @@ function usePopover() {
   return context;
 }
 
-export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
+export const Popover = /* @__PURE__ */ namedComponent("Popover", () => forwardRef<HTMLDivElement, PopoverProps>(
   function Popover(
     {
       children,
@@ -114,9 +115,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
       </PopoverContext.Provider>
     );
   },
-);
-
-Popover.displayName = "Popover";
+));
 
 export type PopoverTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   asChild?: boolean;
@@ -132,7 +131,7 @@ const triggerSizeStyles: Record<PopoverSize, string> = {
   lg: "px-5 py-3 text-base",
 };
 
-export const PopoverTrigger = forwardRef<
+export const PopoverTrigger = /* @__PURE__ */ namedComponent("PopoverTrigger", () => forwardRef<
   HTMLButtonElement,
   PopoverTriggerProps
 >(function PopoverTrigger(
@@ -190,9 +189,7 @@ export const PopoverTrigger = forwardRef<
       tabIndex={asChild && isDisabled ? -1 : props.tabIndex}
     />
   );
-}) as unknown as PolymorphicComponent<PopoverTriggerProps, HTMLButtonElement>;
-
-PopoverTrigger.displayName = "PopoverTrigger";
+}) as unknown as PolymorphicComponent<PopoverTriggerProps, HTMLButtonElement>);
 
 export type PopoverContentProps = HTMLAttributes<HTMLDivElement> & {
   align?: "start" | "end";
@@ -202,7 +199,7 @@ export type PopoverContentProps = HTMLAttributes<HTMLDivElement> & {
   tone?: PopoverTone;
 };
 
-export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
+export const PopoverContent = /* @__PURE__ */ namedComponent("PopoverContent", () => forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
     {
       className,
@@ -256,6 +253,4 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       portalRoot,
     );
   },
-);
-
-PopoverContent.displayName = "PopoverContent";
+));

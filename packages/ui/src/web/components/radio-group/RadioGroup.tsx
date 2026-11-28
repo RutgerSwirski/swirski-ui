@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import {
   HTMLAttributes,
   InputHTMLAttributes,
@@ -75,7 +76,7 @@ const dotToneStyles: Record<RadioGroupTone, string> = {
   red: "bg-[var(--sw-color-on-red)]",
 };
 
-export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
+export const RadioGroup = /* @__PURE__ */ namedComponent("RadioGroup", () => forwardRef<HTMLDivElement, RadioGroupProps>(
   function RadioGroup(
     {
       name,
@@ -200,6 +201,4 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
       </div>
     );
   },
-);
-
-RadioGroup.displayName = "RadioGroup";
+));

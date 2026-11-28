@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
 import { cn, swirskiAttrs } from "../../system";
 
@@ -19,7 +20,7 @@ const sizeStyles: Record<AlertTitleSize, string> = {
   lg: "text-3xl",
 };
 
-export const AlertTitle = forwardRef<HTMLHeadingElement, AlertTitleProps>(
+export const AlertTitle = /* @__PURE__ */ namedComponent("AlertTitle", () => forwardRef<HTMLHeadingElement, AlertTitleProps>(
   function AlertTitle(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -37,6 +38,4 @@ export const AlertTitle = forwardRef<HTMLHeadingElement, AlertTitleProps>(
       />
     );
   },
-);
-
-AlertTitle.displayName = "AlertTitle";
+));

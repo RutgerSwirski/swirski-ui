@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, type CSSProperties, type HTMLAttributes } from "react";
 import { cn, swirskiAttrs } from "../../system";
 
@@ -33,7 +34,7 @@ function toCssAngle(value: number | string) {
   return typeof value === "number" ? `${value}deg` : value;
 }
 
-export const DiagonalLines = forwardRef<HTMLDivElement, DiagonalLinesProps>(
+export const DiagonalLines = /* @__PURE__ */ namedComponent("DiagonalLines", () => forwardRef<HTMLDivElement, DiagonalLinesProps>(
   function DiagonalLines(
     {
       angle = -45,
@@ -90,6 +91,4 @@ export const DiagonalLines = forwardRef<HTMLDivElement, DiagonalLinesProps>(
       />
     );
   },
-);
-
-DiagonalLines.displayName = "DiagonalLines";
+));

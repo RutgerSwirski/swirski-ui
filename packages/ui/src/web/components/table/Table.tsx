@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import {
   HTMLAttributes,
   TableHTMLAttributes,
@@ -21,7 +22,7 @@ export type TableProps = {
   wrapperClassName?: string;
 } & TableHTMLAttributes<HTMLTableElement>;
 
-export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
+export const Table = /* @__PURE__ */ namedComponent("Table", () => forwardRef<HTMLTableElement, TableProps>(function Table(
   {
     className,
     wrapperClassName,
@@ -48,9 +49,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
       />
     </div>
   );
-});
-
-Table.displayName = "Table";
+}));
 
 export type TableHeadProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -63,7 +62,7 @@ export type TableHeadProps = {
 
 export type TableBodyProps = TableHeadProps;
 
-export const TableHead = forwardRef<HTMLTableSectionElement, TableHeadProps>(
+export const TableHead = /* @__PURE__ */ namedComponent("TableHead", () => forwardRef<HTMLTableSectionElement, TableHeadProps>(
   function TableHead(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -77,11 +76,9 @@ export const TableHead = forwardRef<HTMLTableSectionElement, TableHeadProps>(
       />
     );
   },
-);
+));
 
-TableHead.displayName = "TableHead";
-
-export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
+export const TableBody = /* @__PURE__ */ namedComponent("TableBody", () => forwardRef<HTMLTableSectionElement, TableBodyProps>(
   function TableBody(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -95,9 +92,7 @@ export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
       />
     );
   },
-);
-
-TableBody.displayName = "TableBody";
+));
 
 export type TableRowProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -108,7 +103,7 @@ export type TableRowProps = {
   tone?: TableTone;
 } & HTMLAttributes<HTMLTableRowElement>;
 
-export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
+export const TableRow = /* @__PURE__ */ namedComponent("TableRow", () => forwardRef<HTMLTableRowElement, TableRowProps>(
   function TableRow(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -122,9 +117,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
       />
     );
   },
-);
-
-TableRow.displayName = "TableRow";
+));
 
 export type TableHeaderProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -140,7 +133,7 @@ const cellSizeStyles: Record<TableSize, string> = {
   lg: "px-5 py-4 text-base",
 };
 
-export const TableHeader = forwardRef<HTMLTableCellElement, TableHeaderProps>(
+export const TableHeader = /* @__PURE__ */ namedComponent("TableHeader", () => forwardRef<HTMLTableCellElement, TableHeaderProps>(
   function TableHeader(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -154,9 +147,7 @@ export const TableHeader = forwardRef<HTMLTableCellElement, TableHeaderProps>(
       />
     );
   },
-);
-
-TableHeader.displayName = "TableHeader";
+));
 
 export type TableCellProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -166,7 +157,7 @@ export type TableCellProps = {
   tone?: TableTone;
 } & TdHTMLAttributes<HTMLTableCellElement>;
 
-export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
+export const TableCell = /* @__PURE__ */ namedComponent("TableCell", () => forwardRef<HTMLTableCellElement, TableCellProps>(
   function TableCell(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -184,6 +175,4 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
       />
     );
   },
-);
-
-TableCell.displayName = "TableCell";
+));

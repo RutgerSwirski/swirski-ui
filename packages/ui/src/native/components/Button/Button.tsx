@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useEffect, useMemo, useState } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -113,7 +114,7 @@ function getButtonStyles({
   };
 }
 
-export const NativeButton = forwardRef<ComponentRef<typeof Pressable>, NativeButtonProps>(
+export const NativeButton = /* @__PURE__ */ namedComponent("NativeButton", () => forwardRef<ComponentRef<typeof Pressable>, NativeButtonProps>(
   function NativeButton(
     {
       children,
@@ -235,8 +236,6 @@ export const NativeButton = forwardRef<ComponentRef<typeof Pressable>, NativeBut
       </AnimatedPressable>
     );
   },
-);
-
-NativeButton.displayName = "NativeButton";
+));
 
 export default NativeButton;

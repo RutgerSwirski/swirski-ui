@@ -15,7 +15,7 @@ export type InputFieldProps = InputProps & {
 };
 
 /** A native input with a label and optional description and validation text. */
-export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
+export const InputField = /* @__PURE__ */ forwardRef<HTMLInputElement, InputFieldProps>(
   function InputField({ label, hint, error, id, fieldClassName, tone, ...props }, ref) {
     const generatedId = useId();
     const inputId = id ?? generatedId;

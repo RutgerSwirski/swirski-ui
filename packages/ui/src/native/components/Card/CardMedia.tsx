@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -25,7 +26,7 @@ function resolveAspectRatio(aspect: NativeCardMediaProps["aspect"]) {
   return width && height ? width / height : 4 / 3;
 }
 
-export const NativeCardMedia = forwardRef<
+export const NativeCardMedia = /* @__PURE__ */ namedComponent("NativeCardMedia", () => forwardRef<
   ComponentRef<typeof View>,
   NativeCardMediaProps
 >(function NativeCardMedia(
@@ -56,8 +57,6 @@ export const NativeCardMedia = forwardRef<
       {children}
     </View>
   );
-});
-
-NativeCardMedia.displayName = "NativeCardMedia";
+}));
 
 export default NativeCardMedia;

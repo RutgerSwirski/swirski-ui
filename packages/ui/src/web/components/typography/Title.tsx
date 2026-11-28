@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { ElementType, HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -39,7 +40,7 @@ function sizeForOrder(order: TitleOrder): TitleSize {
   return `h${order}` as TitleSize;
 }
 
-export const Title = forwardRef<HTMLHeadingElement, TitleProps>(function Title(
+export const Title = /* @__PURE__ */ namedComponent("Title", () => forwardRef<HTMLHeadingElement, TitleProps>(function Title(
   {
     as,
     asChild = false,
@@ -71,6 +72,4 @@ export const Title = forwardRef<HTMLHeadingElement, TitleProps>(function Title(
       {children}
     </Component>
   );
-}) as unknown as PolymorphicComponent<TitleProps, HTMLHeadingElement>;
-
-Title.displayName = "Title";
+}) as unknown as PolymorphicComponent<TitleProps, HTMLHeadingElement>);

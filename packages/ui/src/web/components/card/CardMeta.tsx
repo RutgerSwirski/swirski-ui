@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef, useContext } from "react";
 import { CardSizeContext } from "./CardSizeContext";
 import type { PolymorphicComponent } from "../../system";
@@ -29,7 +30,7 @@ const toneStyles: Record<CardMetaTone, string> = {
   inverted: "text-white",
 };
 
-export const CardMeta = forwardRef<HTMLDivElement, CardMetaProps>(
+export const CardMeta = /* @__PURE__ */ namedComponent("CardMeta", () => forwardRef<HTMLDivElement, CardMetaProps>(
   function CardMeta(
     {
       asChild = false,
@@ -62,6 +63,4 @@ export const CardMeta = forwardRef<HTMLDivElement, CardMetaProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<CardMetaProps, HTMLDivElement>;
-
-CardMeta.displayName = "CardMeta";
+) as unknown as PolymorphicComponent<CardMetaProps, HTMLDivElement>);

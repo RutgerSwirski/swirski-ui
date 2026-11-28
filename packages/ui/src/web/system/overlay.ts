@@ -14,7 +14,7 @@ type LayerOptions = {
   modal?: boolean;
 };
 
-export const OverlayParentContext = createContext<RefObject<HTMLElement | null> | null>(null);
+export const OverlayParentContext = /* @__PURE__ */ createContext<RefObject<HTMLElement | null> | null>(null);
 const layers: Array<LayerOptions & { parent: RefObject<HTMLElement | null> | null }> = [];
 const hiddenBackground = new Set<Element>();
 

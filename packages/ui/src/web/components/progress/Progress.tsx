@@ -1,5 +1,6 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
-import { cn, swirskiAttrs } from "../../system";
+import { cn, swirskiAttrs } from "../../system/presentation";
 
 export type ProgressVariant = "solid" | "striped";
 export type ProgressSize = "sm" | "md" | "lg";
@@ -26,7 +27,7 @@ const toneStyles: Record<ProgressTone, string> = {
   black: "bg-[var(--sw-color-ink)]",
 };
 
-export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
+export const Progress = /* @__PURE__ */ namedComponent("Progress", () => forwardRef<HTMLDivElement, ProgressProps>(
   function Progress(
     {
       value = 0,
@@ -69,6 +70,4 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
       </div>
     );
   },
-);
-
-Progress.displayName = "Progress";
+));

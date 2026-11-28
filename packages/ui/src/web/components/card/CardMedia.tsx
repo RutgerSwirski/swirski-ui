@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { CSSProperties, HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -14,7 +15,7 @@ export type CardMediaProps = {
   aspect?: string; // "4/3", "4/5"
 } & Omit<HTMLAttributes<HTMLDivElement>, "color">;
 
-export const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(
+export const CardMedia = /* @__PURE__ */ namedComponent("CardMedia", () => forwardRef<HTMLDivElement, CardMediaProps>(
   function CardMedia(
     {
       asChild = false,
@@ -46,6 +47,4 @@ export const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<CardMediaProps, HTMLDivElement>;
-
-CardMedia.displayName = "CardMedia";
+) as unknown as PolymorphicComponent<CardMediaProps, HTMLDivElement>);

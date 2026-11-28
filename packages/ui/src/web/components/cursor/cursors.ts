@@ -334,10 +334,10 @@ function pixelCursorSet(fill: string, accent: string, shadow: string) {
   };
 }
 
-const studioClassic = pixelCursorSet("#FFFFFF", "#F5F5F3", "#00D7DF");
-const bangYellow = pixelCursorSet("#FFD400", "#FFFFFF", "#0057FF");
-const comicPink = pixelCursorSet("#FF4FD8", "#FFD400", "#0057FF");
-const stitchGreen = pixelCursorSet("#00D084", "#FFFFFF", "#FF4FD8");
+const studioClassic = /* @__PURE__ */ pixelCursorSet("#FFFFFF", "#F5F5F3", "#00D7DF");
+const bangYellow = /* @__PURE__ */ pixelCursorSet("#FFD400", "#FFFFFF", "#0057FF");
+const comicPink = /* @__PURE__ */ pixelCursorSet("#FF4FD8", "#FFD400", "#0057FF");
+const stitchGreen = /* @__PURE__ */ pixelCursorSet("#00D084", "#FFFFFF", "#FF4FD8");
 
 export const swirskiCursors: SwirskiCursor[] = [
   {

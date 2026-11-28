@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes } from "react";
 import { forwardRef, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -18,7 +19,7 @@ export type MobileMenuContentProps = HTMLAttributes<HTMLDivElement> & {
   tone?: NavbarTone;
 };
 
-export const MobileMenuContent = forwardRef<
+export const MobileMenuContent = /* @__PURE__ */ namedComponent("MobileMenuContent", () => forwardRef<
   HTMLDivElement,
   MobileMenuContentProps
 >(function MobileMenuContent(
@@ -83,6 +84,4 @@ export const MobileMenuContent = forwardRef<
     </div>,
     portalRoot,
   );
-});
-
-MobileMenuContent.displayName = "MobileMenuContent";
+}));

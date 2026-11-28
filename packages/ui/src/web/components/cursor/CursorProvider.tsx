@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useCallback, useEffect, useMemo, useState } from "react";
 import { cn, swirskiAttrs } from "../../system";
@@ -27,7 +28,7 @@ export type CursorProviderProps = {
   tone?: "default";
 } & HTMLAttributes<HTMLDivElement>;
 
-export const CursorProvider = forwardRef<HTMLDivElement, CursorProviderProps>(
+export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", () => forwardRef<HTMLDivElement, CursorProviderProps>(
   function CursorProvider(
     {
       children,
@@ -192,6 +193,4 @@ export const CursorProvider = forwardRef<HTMLDivElement, CursorProviderProps>(
       </CursorContext.Provider>
     );
   },
-);
-
-CursorProvider.displayName = "CursorProvider";
+));

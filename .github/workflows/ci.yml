@@ -79,8 +79,11 @@ jobs:
       - name: Build UI
         run: pnpm build:ui
 
-      - name: Check UI package tarball
-        run: pnpm check:ui-package
+      - name: Verify packed files, public API and font notices with publint and ATTW
+        run: pnpm check:ui-package --skip-build
+
+      - name: Check packed production bundles
+        run: pnpm measure:ui --skip-build --next --check
 
       - name: Check standalone CLI tarball
         run: pnpm test:cli

@@ -43,7 +43,7 @@ export type NativeSwirskiTheme = NativeThemeLayer & {
   dark?: NativeThemeLayer;
 };
 
-const NativeThemeContext = createContext<{ scheme: NativeScheme; layers: readonly NativeSwirskiTheme[] } | null>(null);
+const NativeThemeContext = /* @__PURE__ */ createContext<{ scheme: NativeScheme; layers: readonly NativeSwirskiTheme[] } | null>(null);
 
 export function NativeSwirskiProvider({ children, colorScheme, theme }: {
   children: ReactNode;

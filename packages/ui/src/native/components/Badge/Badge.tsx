@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -36,7 +37,7 @@ function tint(color: string, alpha: number) {
   return `rgba(${rgb.join(", ")}, ${alpha})`;
 }
 
-export const NativeBadge = forwardRef<
+export const NativeBadge = /* @__PURE__ */ namedComponent("NativeBadge", () => forwardRef<
   ComponentRef<typeof RNText>,
   NativeBadgeProps
 >(function NativeBadge(
@@ -117,8 +118,6 @@ export const NativeBadge = forwardRef<
       {children}
     </RNText>
   );
-});
-
-NativeBadge.displayName = "NativeBadge";
+}));
 
 export default NativeBadge;

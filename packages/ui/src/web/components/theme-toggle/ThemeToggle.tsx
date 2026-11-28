@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef } from "react";
 import { swirskiAttrs } from "../../system";
 import type { SwirskiColorScheme } from "../../theme";
@@ -14,7 +15,7 @@ export type ThemeToggleProps = Omit<
   onColorSchemeChange: (colorScheme: SwirskiColorScheme) => void;
 };
 
-export const ThemeToggle = forwardRef<HTMLInputElement, ThemeToggleProps>(
+export const ThemeToggle = /* @__PURE__ */ namedComponent("ThemeToggle", () => forwardRef<HTMLInputElement, ThemeToggleProps>(
   function ThemeToggle(
     { colorScheme, onColorSchemeChange, label = "Dark mode", ...props },
     ref,
@@ -36,6 +37,4 @@ export const ThemeToggle = forwardRef<HTMLInputElement, ThemeToggleProps>(
       />
     );
   },
-);
-
-ThemeToggle.displayName = "ThemeToggle";
+));

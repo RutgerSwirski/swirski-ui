@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -23,7 +24,7 @@ export type DrawerCloseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: DrawerTone;
 };
 
-export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(
+export const DrawerClose = /* @__PURE__ */ namedComponent("DrawerClose", () => forwardRef<HTMLButtonElement, DrawerCloseProps>(
   function DrawerClose(
     {
       asChild = false,
@@ -78,6 +79,4 @@ export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<DrawerCloseProps, HTMLButtonElement>;
-
-DrawerClose.displayName = "DrawerClose";
+) as unknown as PolymorphicComponent<DrawerCloseProps, HTMLButtonElement>);

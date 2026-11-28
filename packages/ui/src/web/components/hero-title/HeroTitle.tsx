@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, type ReactNode } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { swirskiAttrs } from "../../system";
@@ -12,7 +13,7 @@ export type HeroTitleProps = {
   size?: TitleSize;
 } & TitleProps;
 
-export const HeroTitle = forwardRef<HTMLHeadingElement, HeroTitleProps>(
+export const HeroTitle = /* @__PURE__ */ namedComponent("HeroTitle", () => forwardRef<HTMLHeadingElement, HeroTitleProps>(
   function HeroTitle(
     {
       children,
@@ -40,6 +41,4 @@ export const HeroTitle = forwardRef<HTMLHeadingElement, HeroTitleProps>(
       </Title>
     );
   },
-) as unknown as PolymorphicComponent<HeroTitleProps, HTMLHeadingElement>;
-
-HeroTitle.displayName = "HeroTitle";
+) as unknown as PolymorphicComponent<HeroTitleProps, HTMLHeadingElement>);

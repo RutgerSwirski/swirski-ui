@@ -14,7 +14,8 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import clsx, { type ClassValue } from "clsx";
+import { cn } from "./presentation";
+export { cn, swirskiAttrs } from "./presentation";
 
 // create the swirski tone system
 export type SwirskiTone =
@@ -68,33 +69,12 @@ export type PolymorphicComponent<Props, DefaultElement extends HTMLElement> = {
   readonly $$typeof: symbol;
 };
 
-// combines class names
-export function cn(...inputs: ClassValue[]) {
-  return clsx(...inputs);
-}
-
 export const focusVisibleStyles =
   "focus-visible:outline focus-visible:outline-[length:var(--sw-border-width)] focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-color-focus)] forced-colors:focus-visible:outline-solid";
 
 export const disabledInteractiveStyles =
   "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:active:translate-x-0 disabled:active:translate-y-0 disabled:active:scale-100";
 
-// apply swirski data attributes to component
-export function swirskiAttrs(
-  component: string,
-  options: {
-    size?: string;
-    tone?: string;
-    variant?: string;
-  } = {},
-) {
-  return {
-    "data-swirski-component": component,
-    "data-swirski-size": options.size,
-    "data-swirski-tone": options.tone,
-    "data-swirski-variant": options.variant,
-  };
-}
 // compose the refs so that refs and passed refs will work together
 const supportsRefCleanup = Number.parseInt(version, 10) >= 19;
 
@@ -192,7 +172,7 @@ export type SlotProps = HTMLAttributes<HTMLElement> & {
   children?: ReactNode;
 };
 
-export const Slot = forwardRef<HTMLElement, SlotProps>(
+export const Slot = /* @__PURE__ */ forwardRef<HTMLElement, SlotProps>(
   ({ children, ...props }, forwardedRef) => {
     const child = Children.only(children);
 

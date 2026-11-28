@@ -15,16 +15,20 @@ import { Button, Card, Text, Title } from "@swirski/ui";
 ```
 
 Import the stylesheet once in your app entry or Next.js App Router's
-`app/layout.tsx`. It includes
-the compiled component styles, Tailwind’s global reset, and bundled Inter,
-Anton, and Bangers fonts. The web entry exposes a React client boundary, so
-Next.js App Router pages can render components imported directly from it.
+`app/layout.tsx`. Import `@swirski/ui/reset.css` for the optional global reset
+and `@swirski/ui/fonts.css` for Inter, Anton and Bangers. Next.js App Router pages
+can render components imported from the package root. Static components and
+pure theme helpers can run in Server Components.
 Keep event handlers and other interactive logic in a client component.
 
 For custom font loading, the Latin display fonts have public asset paths:
 
 - `@swirski/ui/fonts/anton-latin.woff2`
 - `@swirski/ui/fonts/bangers-latin.woff2`
+
+The package includes the fonts' SIL Open Font License 1.1 terms and copyright
+notices under `dist/fonts/<family>/OFL.txt` and `dist/native/licenses/`.
+Keep the applicable notices with redistributed font files.
 
 `SwirskiProvider` is optional. Use it to set a color scheme or override tokens
 for a subtree. Overlays opened inside it inherit that subtree’s theme.

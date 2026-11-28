@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useEffect, useMemo, useState } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -64,7 +65,7 @@ function textToneForCard(tone: NativeCardTone): NativeCardResolvedTextTone {
   return tone === "blue" || tone === "black" ? "inverted" : "default";
 }
 
-export const NativeCard = forwardRef<
+export const NativeCard = /* @__PURE__ */ namedComponent("NativeCard", () => forwardRef<
   ComponentRef<typeof Pressable>,
   NativeCardProps
 >(function NativeCard(
@@ -179,8 +180,6 @@ export const NativeCard = forwardRef<
       </AnimatedPressable>
     </NativeCardProvider>
   );
-});
-
-NativeCard.displayName = "NativeCard";
+}));
 
 export default NativeCard;

@@ -1,5 +1,6 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
-import { cn, swirskiAttrs } from "../../system";
+import { cn, swirskiAttrs } from "../../system/presentation";
 
 export type SkeletonVariant = "default" | "text";
 export type SkeletonSize = "sm" | "md" | "lg";
@@ -18,7 +19,7 @@ const sizeStyles: Record<SkeletonSize, string> = {
   lg: "min-h-10",
 };
 
-export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
+export const Skeleton = /* @__PURE__ */ namedComponent("Skeleton", () => forwardRef<HTMLDivElement, SkeletonProps>(
   function Skeleton(
     { className, variant = "default", size = "md", tone = "default", ...props },
     ref,
@@ -37,6 +38,4 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       />
     );
   },
-);
-
-Skeleton.displayName = "Skeleton";
+));

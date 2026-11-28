@@ -11,8 +11,8 @@ export type SwirskiProviderProps = {
   theme?: SwirskiTheme;
 } & HTMLAttributes<HTMLDivElement>;
 
-const SwirskiThemeContext = createContext(swirskiDefaultTheme);
-const ThemeLineage = createContext<{ scheme: SwirskiColorScheme; themes: readonly SwirskiTheme[] } | null>(null);
+const SwirskiThemeContext = /* @__PURE__ */ createContext(swirskiDefaultTheme);
+const ThemeLineage = /* @__PURE__ */ createContext<{ scheme: SwirskiColorScheme; themes: readonly SwirskiTheme[] } | null>(null);
 
 export function SwirskiProvider({ children, className, colorScheme, style, theme, ...props }: SwirskiProviderProps) {
   const parent = useContext(ThemeLineage);

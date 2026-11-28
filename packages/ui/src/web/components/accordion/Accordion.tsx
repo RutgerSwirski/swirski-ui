@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import {
   DetailsHTMLAttributes,
   HTMLAttributes,
@@ -16,7 +17,7 @@ export type AccordionVariant = "default" | "compact";
 export type AccordionSize = "sm" | "md" | "lg";
 export type AccordionTone = "default";
 
-const AccordionStyles = createContext<{
+const AccordionStyles = /* @__PURE__ */ createContext<{
   variant: AccordionVariant;
   size: AccordionSize;
   tone: AccordionTone;
@@ -36,7 +37,7 @@ const gapStyles: Record<AccordionSize, string> = {
   lg: "gap-4",
 };
 
-export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
+export const Accordion = /* @__PURE__ */ namedComponent("Accordion", () => forwardRef<HTMLDivElement, AccordionProps>(
   function Accordion(
     {
       asChild = false,
@@ -61,9 +62,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       </AccordionStyles.Provider>
     );
   },
-) as unknown as PolymorphicComponent<AccordionProps, HTMLDivElement>;
-
-Accordion.displayName = "Accordion";
+) as unknown as PolymorphicComponent<AccordionProps, HTMLDivElement>);
 
 export type AccordionItemProps = {
   /** Initially open in uncontrolled mode. */
@@ -76,7 +75,7 @@ export type AccordionItemProps = {
   tone?: AccordionTone;
 } & DetailsHTMLAttributes<HTMLDetailsElement>;
 
-export const AccordionItem = forwardRef<HTMLDetailsElement, AccordionItemProps>(
+export const AccordionItem = /* @__PURE__ */ namedComponent("AccordionItem", () => forwardRef<HTMLDetailsElement, AccordionItemProps>(
   function AccordionItem(
     {
       className, variant: variantProp, size: sizeProp, tone: toneProp,
@@ -121,9 +120,7 @@ export const AccordionItem = forwardRef<HTMLDetailsElement, AccordionItemProps>(
       </AccordionStyles.Provider>
     );
   },
-);
-
-AccordionItem.displayName = "AccordionItem";
+));
 
 export type AccordionTriggerProps = {
   children?: ReactNode;
@@ -140,7 +137,7 @@ const triggerSizeStyles: Record<AccordionSize, string> = {
   lg: "px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(5*var(--sw-spacing-unit,0.25rem))] text-lg",
 };
 
-export const AccordionTrigger = forwardRef<HTMLElement, AccordionTriggerProps>(
+export const AccordionTrigger = /* @__PURE__ */ namedComponent("AccordionTrigger", () => forwardRef<HTMLElement, AccordionTriggerProps>(
   function AccordionTrigger(
     {
       children,
@@ -175,9 +172,7 @@ export const AccordionTrigger = forwardRef<HTMLElement, AccordionTriggerProps>(
       </summary>
     );
   },
-);
-
-AccordionTrigger.displayName = "AccordionTrigger";
+));
 
 export type AccordionContentProps = {
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -193,7 +188,7 @@ const contentSizeStyles: Record<AccordionSize, string> = {
   lg: "px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(5*var(--sw-spacing-unit,0.25rem))] text-base leading-7",
 };
 
-export const AccordionContent = forwardRef<
+export const AccordionContent = /* @__PURE__ */ namedComponent("AccordionContent", () => forwardRef<
   HTMLDivElement,
   AccordionContentProps
 >(function AccordionContent(
@@ -216,6 +211,4 @@ export const AccordionContent = forwardRef<
       {...props}
     />
   );
-});
-
-AccordionContent.displayName = "AccordionContent";
+}));

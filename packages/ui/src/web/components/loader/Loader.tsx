@@ -1,5 +1,6 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
-import { cn, swirskiAttrs } from "../../system";
+import { cn, swirskiAttrs } from "../../system/presentation";
 
 export type LoaderVariant =
   | "pixel-dots"
@@ -180,7 +181,7 @@ function PixelScanLoader({ size }: { size: LoaderSize }) {
   );
 }
 
-export const Loader = forwardRef<HTMLSpanElement, LoaderProps>(function Loader(
+export const Loader = /* @__PURE__ */ namedComponent("Loader", () => forwardRef<HTMLSpanElement, LoaderProps>(function Loader(
   {
     variant = "pixel-dots",
     tone = "yellow",
@@ -213,6 +214,4 @@ export const Loader = forwardRef<HTMLSpanElement, LoaderProps>(function Loader(
       <span className="sr-only sw-motion-loading-label">{label}</span>
     </span>
   );
-});
-
-Loader.displayName = "Loader";
+}));

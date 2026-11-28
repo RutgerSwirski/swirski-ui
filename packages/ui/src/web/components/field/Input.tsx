@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, InputHTMLAttributes } from "react";
 import { useFieldControl } from "../../system/field";
 import { cn, swirskiAttrs } from "../../system";
@@ -27,7 +28,7 @@ const toneStyles: Record<InputTone, string> = {
   danger: "border-[color:var(--sw-color-red)]",
 };
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(
+export const Input = /* @__PURE__ */ namedComponent("Input", () => forwardRef<HTMLInputElement, InputProps>(
   (
     { className, variant = "default", size: sizeProp, tone: toneProp, ...props },
     ref,
@@ -55,6 +56,4 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       />
     );
   },
-);
-
-Input.displayName = "Input";
+));

@@ -10,7 +10,7 @@ export type CursorContextValue = {
   setCursor: (cursorId: CursorId) => void;
 };
 
-export const CursorContext = createContext<CursorContextValue | null>(null);
+export const CursorContext = /* @__PURE__ */ createContext<CursorContextValue | null>(null);
 
 export function useSwirskiCursor() {
   const context = useContext(CursorContext);

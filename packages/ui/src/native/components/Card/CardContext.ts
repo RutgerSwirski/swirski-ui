@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 
 export type NativeCardResolvedTextTone = "default" | "inverted";
 
-const NativeCardContext = createContext<{
+const NativeCardContext = /* @__PURE__ */ createContext<{
   textTone: NativeCardResolvedTextTone;
   textColor?: string;
   accented?: boolean;

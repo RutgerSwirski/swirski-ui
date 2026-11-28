@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -22,7 +23,7 @@ export type DialogTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: DialogTone;
 };
 
-export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
+export const DialogTrigger = /* @__PURE__ */ namedComponent("DialogTrigger", () => forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger(
     {
       asChild = false,
@@ -82,6 +83,4 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<DialogTriggerProps, HTMLButtonElement>;
-
-DialogTrigger.displayName = "DialogTrigger";
+) as unknown as PolymorphicComponent<DialogTriggerProps, HTMLButtonElement>);

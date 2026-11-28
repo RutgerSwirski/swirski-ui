@@ -1,5 +1,6 @@
 "use client";
 
+import { namedComponent } from "../../../shared/contracts";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
@@ -22,7 +23,7 @@ export type DrawerTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: DrawerTone;
 };
 
-export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
+export const DrawerTrigger = /* @__PURE__ */ namedComponent("DrawerTrigger", () => forwardRef<HTMLButtonElement, DrawerTriggerProps>(
   function DrawerTrigger(
     {
       asChild = false,
@@ -79,6 +80,4 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
       />
     );
   },
-) as unknown as PolymorphicComponent<DrawerTriggerProps, HTMLButtonElement>;
-
-DrawerTrigger.displayName = "DrawerTrigger";
+) as unknown as PolymorphicComponent<DrawerTriggerProps, HTMLButtonElement>);

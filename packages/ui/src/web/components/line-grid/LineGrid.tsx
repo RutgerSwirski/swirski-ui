@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { forwardRef, type CSSProperties, type HTMLAttributes } from "react";
 import { cn, swirskiAttrs } from "../../system";
 
@@ -74,7 +75,7 @@ function getLineLayers({
   return layers;
 }
 
-export const LineGrid = forwardRef<HTMLDivElement, LineGridProps>(
+export const LineGrid = /* @__PURE__ */ namedComponent("LineGrid", () => forwardRef<HTMLDivElement, LineGridProps>(
   function LineGrid(
     {
       className,
@@ -147,6 +148,4 @@ export const LineGrid = forwardRef<HTMLDivElement, LineGridProps>(
       />
     );
   },
-);
-
-LineGrid.displayName = "LineGrid";
+));

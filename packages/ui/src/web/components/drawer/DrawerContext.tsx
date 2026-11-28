@@ -19,7 +19,7 @@ type DrawerContextValue = {
   setDescribedById: (id: string | undefined) => void;
 };
 
-export const DrawerContext = createContext<DrawerContextValue | null>(null);
+export const DrawerContext = /* @__PURE__ */ createContext<DrawerContextValue | null>(null);
 
 export type DrawerProps = {
   children: ReactNode;

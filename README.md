@@ -410,6 +410,17 @@ pnpm test:react-compatibility        # both React releases
 pnpm test:react-compatibility 18     # only React 18
 ```
 
+### Package performance and Server Components
+
+Use the root import for named components and import the stylesheet once.
+`Loader`, `Progress`, `Separator`, `Skeleton` and the pure theme helpers can
+run in App Router Server Components. Components that need client-side React
+features retain their client boundaries. Pass serializable props from Server
+Components and define event handlers in Client Components.
+
+See the [package performance audit](docs/package-performance.md) for build
+measurements, fixture commands and CSS and asset costs.
+
 ### Forms
 
 See the [form guide](docs/forms.md) for native form submission, shared Field

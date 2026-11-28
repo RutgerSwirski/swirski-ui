@@ -229,10 +229,22 @@ import type {ReactNode} from "react";
 export default function Layout({children}: {children: ReactNode}) {
   return <html lang="en"><body>{children}</body></html>;
 }`);
-    write("app/page.tsx", 'export { CompatibilityProbe as default } from "../CompatibilityProbe";');
+    write("app/page.tsx", `import { createSwirskiTheme, Progress, SwirskiProvider } from "@swirski/ui";
+import { CompatibilityProbe } from "../CompatibilityProbe";
+
+export default function Page() {
+  const theme = createSwirskiTheme({ semantic: { primary: "#254d80" } });
+  return <SwirskiProvider theme={theme}>
+    <Progress aria-label="Server progress" value={50} />
+    <CompatibilityProbe />
+  </SwirskiProvider>;
+}`);
     run(["exec", "--", "next", "build"], fixture, { ...process.env, NEXT_TELEMETRY_DISABLED: "1" });
     const next = await startNext(fixture);
     try {
+      const html = await (await fetch(next.url)).text();
+      assert.match(html, /aria-label="Server progress"/);
+      assert.match(html, /#254d80/);
       await verify(browser, next.url, { major, hydrated: true, strictReplay: false });
     } finally {
       await next.stop();

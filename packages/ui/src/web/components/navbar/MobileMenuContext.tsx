@@ -15,7 +15,7 @@ type MobileMenuContextValue = {
   setOpen: (open: boolean) => void;
 };
 
-const MobileMenuContext = createContext<MobileMenuContextValue | null>(null);
+const MobileMenuContext = /* @__PURE__ */ createContext<MobileMenuContextValue | null>(null);
 
 export type MobileMenuProps = {
   children: ReactNode;

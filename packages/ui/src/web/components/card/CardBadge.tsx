@@ -1,3 +1,4 @@
+import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -40,7 +41,7 @@ const positionStyles: Record<CardBadgePosition, string> = {
   "bottom-right": "bottom-3 right-3",
 };
 
-export const CardBadge = forwardRef<HTMLSpanElement, CardBadgeProps>(
+export const CardBadge = /* @__PURE__ */ namedComponent("CardBadge", () => forwardRef<HTMLSpanElement, CardBadgeProps>(
   function CardBadge(
     {
       asChild = false,
@@ -75,6 +76,4 @@ export const CardBadge = forwardRef<HTMLSpanElement, CardBadgeProps>(
       </Component>
     );
   },
-) as unknown as PolymorphicComponent<CardBadgeProps, HTMLSpanElement>;
-
-CardBadge.displayName = "CardBadge";
+) as unknown as PolymorphicComponent<CardBadgeProps, HTMLSpanElement>);

@@ -18,7 +18,7 @@ export type FieldContextValue = {
   registerControl: (id: string | undefined, labelable: boolean) => () => void;
 };
 
-export const FieldContext = createContext<FieldContextValue | null>(null);
+export const FieldContext = /* @__PURE__ */ createContext<FieldContextValue | null>(null);
 
 export function useFieldPart(part: FieldPart, id?: string) {
   const field = useContext(FieldContext);
