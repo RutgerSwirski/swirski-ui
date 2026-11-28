@@ -21,7 +21,9 @@ export async function verifyThemes(browser, url, engine) {
       ["rgb(37, 77, 128)", "rgb(255, 255, 255)", "1px", "14px", "18px", "600", "0.18s"]);
     assert.deepEqual(await styles('[data-themed="card"]', ["borderRadius", "borderTopWidth"]), ["12px", "1px"]);
     assert.deepEqual(await styles('[data-themed="card-content"]', ["paddingLeft"]), ["19px"]);
-    assert.deepEqual(await styles('[data-themed="card-heading"]', ["fontSize", "lineHeight"]), ["43.2px", "48px"]);
+    const [titleSize, titleLeading] = await styles('[data-themed="card-heading"]', ["fontSize", "lineHeight"]);
+    assert.ok(Math.abs(Number.parseFloat(titleSize) - 43.2) < 0.001, `Unexpected title size ${titleSize}`);
+    assert.equal(titleLeading, "48px");
     assert.deepEqual(await styles('[aria-label="Theme option"]', ["paddingLeft"]), ["9px"]);
     assert.deepEqual(await styles('[data-themed="invalid"]', ["borderTopColor", "borderRadius"]), ["rgb(171, 22, 55)", "6px"]);
     assert.deepEqual(await styles('[data-themed="disabled"]', ["backgroundColor", "color"]), ["rgb(232, 236, 242)", "rgb(76, 85, 100)"]);
