@@ -89,3 +89,25 @@ describe("CursorProvider", () => {
     expect(provider).not.toHaveAttribute("data-swirski-cursor-pressed-state");
   });
 });
+
+it("keeps the active body cursor when providers unmount out of order", () => {
+  document.body.setAttribute("data-swirski-cursor", "host");
+  document.body.style.setProperty("--swirski-cursor", "crosshair", "important");
+  const { rerender, unmount } = render(<>
+    <CursorProvider key="one" cursor="bolt" storageKey={false}>First</CursorProvider>
+    <CursorProvider key="two" cursor="sticker" storageKey={false}>Second</CursorProvider>
+  </>);
+  try {
+    const active = document.body.getAttribute("data-swirski-cursor");
+    expect(active).not.toBe("bolt");
+    rerender(<CursorProvider key="two" cursor="sticker" storageKey={false}>Second</CursorProvider>);
+    expect(document.body).toHaveAttribute("data-swirski-cursor", active);
+    unmount();
+    expect(document.body).toHaveAttribute("data-swirski-cursor", "host");
+    expect(document.body.style.getPropertyValue("--swirski-cursor")).toBe("crosshair");
+    expect(document.body.style.getPropertyPriority("--swirski-cursor")).toBe("important");
+  } finally {
+    document.body.removeAttribute("data-swirski-cursor");
+    document.body.style.removeProperty("--swirski-cursor");
+  }
+});

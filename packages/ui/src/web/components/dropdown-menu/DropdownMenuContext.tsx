@@ -1,6 +1,6 @@
 "use client";
 
-import type { MutableRefObject, RefObject } from "react";
+import type { Dispatch, MutableRefObject, RefObject, SetStateAction } from "react";
 import { createContext, useContext } from "react";
 import type { DropdownMenuFocusIntent, DropdownMenuSize, DropdownMenuTone, DropdownMenuVariant } from "./dropdown-menu-types";
 
@@ -9,7 +9,7 @@ export type DropdownMenuContextValue = {
   size: DropdownMenuSize;
   tone: DropdownMenuTone;
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: Dispatch<SetStateAction<boolean>>;
   rootRef: RefObject<HTMLDivElement | null>;
   triggerRef: RefObject<HTMLButtonElement | null>;
   contentRef: RefObject<HTMLDivElement | null>;

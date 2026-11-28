@@ -74,7 +74,7 @@ export const DropdownMenuTrigger = /* @__PURE__ */ namedComponent("DropdownMenuT
 
         if (!event.defaultPrevented) {
           if (!open) focusIntentRef.current = "first";
-          setOpen(!open);
+          setOpen((current) => !current);
         }
       }}
       onKeyDown={(event) => {

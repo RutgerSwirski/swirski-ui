@@ -13,14 +13,14 @@ export function getFocusableElements(container: HTMLElement) {
       element.tabIndex >= 0 &&
       !element.matches(":disabled, input[type=hidden]") &&
       !element.closest("[hidden], [inert], [aria-hidden=true]") &&
-      getComputedStyle(element).visibility === "visible" &&
+      element.ownerDocument.defaultView?.getComputedStyle(element).visibility === "visible" &&
       !hasDisplayNoneAncestor(element),
     );
 }
 
 function hasDisplayNoneAncestor(element: HTMLElement) {
   for (let ancestor: HTMLElement | null = element; ancestor; ancestor = ancestor.parentElement) {
-    if (getComputedStyle(ancestor).display === "none") return true;
+    if (ancestor.ownerDocument.defaultView?.getComputedStyle(ancestor).display === "none") return true;
   }
   return false;
 }
@@ -49,7 +49,9 @@ export function trapFocus(
 
   const firstElement = focusableElements[0];
   const lastElement = focusableElements[focusableElements.length - 1];
-  const activeElement = document.activeElement;
+  const root = container.getRootNode() as Document | ShadowRoot;
+  let activeElement = root.activeElement;
+  while (activeElement?.shadowRoot?.activeElement) activeElement = activeElement.shadowRoot.activeElement;
   const currentIndex = focusableElements.findIndex((element) => element === activeElement);
 
   if (portals.length && currentIndex >= 0) {

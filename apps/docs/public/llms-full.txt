@@ -768,6 +768,7 @@ Category: Interaction
 Docs: https://ui.swirski.dev/components/cursor
 Registry: https://ui.swirski.dev/r/cursor.json
 Source: `packages/ui/src/components/cursor`
+Copy dependencies: `use-reduced-motion`
 
 Import:
 ```tsx
@@ -1635,8 +1636,8 @@ Usage:
 ```tsx
 const clipboard = useClipboard();
 
-<Button onClick={() => clipboard.copy("pnpm add @swirski/ui")}>
-  {clipboard.copied ? "Copied" : "Copy"}
+<Button onClick={() => { void clipboard.copy("pnpm add @swirski/ui").catch(() => {}); }}>
+  {clipboard.error ? "Copy failed" : clipboard.copied ? "Copied" : "Copy"}
 </Button>
 ```
 
@@ -1645,7 +1646,7 @@ Props:
 
 Returns:
 - `copied`: `boolean` - True immediately after a successful copy.
-- `copy`: `(value: string) => Promise<void>` - Copies text to the clipboard.
+- `copy`: `(value: string) => Promise<void>` - Copies text and rejects on failure. Each success restarts copied feedback.
 - `error`: `Error | null` - Last copy error.
 - `reset`: `() => void` - Clears copied and error state.
 
@@ -1675,11 +1676,11 @@ const [value, setValue] = useControllableState({
 Props:
 - `value`: `T` - Controlled value.
 - `defaultValue`: `T` required - Uncontrolled initial value.
-- `onChange`: `(value: T) => void` - Called when the setter resolves a value.
+- `onChange`: `(value: T) => void` - Called synchronously for every setter invocation, including identical requests.
 
 Returns:
 - `value`: `T` - Current controlled or uncontrolled value.
-- `setValue`: `Dispatch<SetStateAction<T>>` - Updates internal state or calls onChange with the resolved value.
+- `setValue`: `Dispatch<SetStateAction<T>>` - Uncontrolled functional updates accumulate. Controlled requests read the last committed prop.
 
 ### useDisclosure
 
@@ -1778,7 +1779,7 @@ Returns:
 
 ### useLocalStorage
 
-Persists React state in localStorage with serializer hooks.
+Persists React state and synchronizes a key across hooks and tabs.
 
 Category: Hooks
 Docs: https://ui.swirski.dev/hooks/use-local-storage
@@ -1793,8 +1794,8 @@ import { useLocalStorage } from "@swirski/ui";
 Usage:
 ```tsx
 const [cursor, setCursor, clearCursor] = useLocalStorage(
-  "swirski-cursor",
-  "bolt",
+  "docs-display-preference",
+  "default",
 );
 ```
 
@@ -1805,13 +1806,13 @@ Props:
 - `options.deserialize`: `(value: string) => T` - Custom parser.
 
 Returns:
-- `value`: `T` - Current state, initialized from defaultValue and then hydrated from localStorage.
-- `setValue`: `Dispatch<SetStateAction<T>>` - Updates React state and persists the serialized value.
-- `removeValue`: `() => void` - Removes the stored item and resets state to defaultValue.
+- `value`: `T` - Uses defaultValue during SSR and hydration, then reads the current key.
+- `setValue`: `Dispatch<SetStateAction<T>>` - Updates local state immediately and shares serialized values with other hooks on the same key.
+- `removeValue`: `() => void` - Clears the key and restores each consumer’s default. Storage restrictions do not throw.
 
 ### useMediaQuery
 
-Tracks a CSS media query in React state.
+Tracks a CSS media query and shares the browser listener with identical queries.
 
 Category: Hooks
 Docs: https://ui.swirski.dev/hooks/use-media-query
@@ -1830,7 +1831,7 @@ const isDesktop = useMediaQuery("(min-width: 1024px)");
 
 Props:
 - `query`: `string` required - CSS media query to observe.
-- `initialValue`: `boolean` default false - Initial value before the browser runs the query.
+- `initialValue`: `boolean` default false - Fallback during SSR, hydration and when matchMedia is unavailable.
 
 Returns:
 - `matches`: `boolean` - Whether the media query currently matches.

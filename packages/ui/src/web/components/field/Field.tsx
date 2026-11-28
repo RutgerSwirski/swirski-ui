@@ -1,7 +1,7 @@
 "use client";
 
 import { namedComponent } from "../../../shared/contracts";
-import { HTMLAttributes, forwardRef, useCallback, useId, useState } from "react";
+import { HTMLAttributes, forwardRef, useCallback, useId, useMemo, useState } from "react";
 import type { PolymorphicComponent } from "../../system";
 import { FieldContext, type FieldContextValue } from "../../system/field";
 import { Slot, cn, swirskiAttrs } from "../../system";
@@ -62,13 +62,14 @@ export const Field = /* @__PURE__ */ namedComponent("Field", () => forwardRef<HT
     setControl(entry);
     return () => setControl((current) => current === entry ? undefined : current);
   }, []);
+  const field = useMemo<FieldContextValue>(() => ({
+    controlId: controlId ?? generatedId, explicitControlId: control?.id, labelable: control?.labelable, size,
+    required, disabled, invalid, readOnly, parts, registerPart, registerControl,
+  }), [controlId, generatedId, control, size, required, disabled, invalid, readOnly, parts, registerPart, registerControl]);
   const Component = asChild ? Slot : "div";
 
   return (
-    <FieldContext.Provider value={{
-      controlId: controlId ?? generatedId, explicitControlId: control?.id, labelable: control?.labelable, size,
-      required, disabled, invalid, readOnly, parts, registerPart, registerControl,
-    }}>
+    <FieldContext.Provider value={field}>
       <Component
         ref={ref}
         className={cn(

@@ -1849,6 +1849,7 @@
         "packages/ui/src/web/components/cursor/CursorDock.tsx",
         "packages/ui/src/web/components/cursor/CursorPicker.tsx",
         "packages/ui/src/web/components/cursor/CursorProvider.tsx",
+        "packages/ui/src/web/components/cursor/cursor-body.ts",
         "packages/ui/src/web/components/cursor/cursor-selectors.ts",
         "packages/ui/src/web/components/cursor/cursor-state.ts",
         "packages/ui/src/web/components/cursor/cursor-storage.ts",

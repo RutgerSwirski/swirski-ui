@@ -15,7 +15,11 @@ function toPathname(value: PathnameUrl) {
     return normalizePathname(value.pathname);
   }
 
-  return normalizePathname(new URL(value, URL_BASE).pathname);
+  try {
+    return normalizePathname(new URL(value, URL_BASE).pathname);
+  } catch {
+    return undefined;
+  }
 }
 
 function normalizePathname(pathname: string) {
@@ -38,6 +42,7 @@ export function isPathnameActive(
 ) {
   const targetPathname = toPathname(pathname);
   const currentPathname = toPathname(currentUrl);
+  if (targetPathname === undefined || currentPathname === undefined) return false;
 
   if (exact || targetPathname === "/") {
     return currentPathname === targetPathname;

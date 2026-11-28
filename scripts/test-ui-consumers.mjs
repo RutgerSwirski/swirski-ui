@@ -195,7 +195,7 @@ export default function Page() {
 import { Title } from "@swirski/ui";
 import { createRoot } from "react-dom/client";
 import { CoexistenceProbe } from "./CoexistenceProbe";
-import { InteractionProbe } from "./InteractionProbe";
+import { InteractionProbe, ShadowModalProbe } from "./InteractionProbe";
 import { FormProbe } from "./FormProbe";
 import { SemanticThemeProbe } from "./SemanticThemeProbe";
 import { ConsumerExample } from "./ThemeProbe";
@@ -211,7 +211,7 @@ async function start() {
   }
   const interactions = new URLSearchParams(location.search).get("interactions");
   if (interactions !== null) {
-    createRoot(root).render(<InteractionProbe initiallyOpen={interactions === "initial"} siblings={interactions === "siblings"} />);
+    createRoot(root).render(interactions.startsWith("shadow-") ? <ShadowModalProbe drawer={interactions === "shadow-drawer"} /> : <InteractionProbe initiallyOpen={interactions === "initial"} siblings={interactions === "siblings"} />);
     return;
   }
   const host = new URLSearchParams(location.search).get("host");

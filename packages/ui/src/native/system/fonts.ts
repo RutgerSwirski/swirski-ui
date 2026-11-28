@@ -1,4 +1,5 @@
 import { Platform } from "react-native";
+import { notifyNativeFontChange } from "./font-changes";
 
 export type NativeFontFamilies = {
   body: string;
@@ -58,6 +59,7 @@ export function configureSwirskiNativeFonts(
   fontFamilies: Partial<NativeFontFamilies>,
 ) {
   Object.assign(nativeFontFamilies, fontFamilies);
+  notifyNativeFontChange();
 }
 
 export function nativeBodyFontForWeight(weight: NativeFontWeight) {

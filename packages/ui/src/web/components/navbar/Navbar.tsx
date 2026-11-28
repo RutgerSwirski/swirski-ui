@@ -312,7 +312,7 @@ export const NavbarDropdownTrigger = /* @__PURE__ */ namedComponent("NavbarDropd
 
         if (!event.defaultPrevented) {
           if (!open) focusIntentRef.current = "first";
-          setOpen(!open);
+          setOpen((current) => !current);
         }
       }}
       onKeyDown={(event) => {

@@ -80,7 +80,9 @@ jobs:
         run: pnpm build:ui
 
       - name: Verify packed files, public API and font notices with publint and ATTW
-        run: pnpm check:ui-package --skip-build
+        run: |
+          node --test scripts/fixtures/package-contract/compare-exports.test.mjs
+          pnpm check:ui-package --skip-build
 
       - name: Check packed production bundles
         run: pnpm measure:ui --skip-build --next --check

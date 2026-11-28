@@ -17,6 +17,13 @@ export async function verifyMotion(browser, url) {
     assert.equal(await css(button, "transitionDuration"), "0.2s");
     assert.notEqual(await css(button, "translate"), "none");
     assert.match(await css(button, "cursor"), /url\(/);
+    const cursor = page.locator('[data-swirski-component="cursor-provider"]');
+    await page.mouse.down();
+    await cursor.locator("xpath=self::*[@data-swirski-cursor-pressed]").waitFor();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await cursor.locator("xpath=self::*[@data-swirski-cursor-pressed]").waitFor({ state: "hidden" });
+    await page.mouse.up();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     assert.equal(await loops(), 18);
     const dotsLabel = loading.getByText("Loading dots", { exact: true });
     assert.equal(await css(dotsLabel, "position"), "absolute");

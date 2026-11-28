@@ -24,7 +24,7 @@ export function useEscapeKey(
     const listener = (event: Event) => {
       const keyboardEvent = event as KeyboardEvent;
 
-      if (keyboardEvent.key === "Escape") {
+      if (keyboardEvent.key === "Escape" && !keyboardEvent.defaultPrevented) {
         handler(keyboardEvent);
       }
     };

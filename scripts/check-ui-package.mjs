@@ -2,11 +2,12 @@
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { compareExports } from "./fixtures/package-contract/compare-exports.mjs";
 import { declarationExports } from "./fixtures/package-contract/read-declarations.mjs";
 
 const repoRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -14,7 +15,9 @@ const packageDir = join(repoRoot, "packages/ui");
 const requireUi = createRequire(join(packageDir, "package.json"));
 const ts = requireUi("typescript");
 const contractDirectory = join(repoRoot, "scripts/fixtures/package-contract");
-const baseline = JSON.parse(readFileSync(join(contractDirectory, "baseline.json"), "utf8"));
+const snapshotPath = join(contractDirectory, "baseline.json");
+const baseline = JSON.parse(readFileSync(snapshotPath, "utf8"));
+const updateAdditions = process.argv.includes("--update-additions");
 const temporary = mkdtempSync(join(tmpdir(), "swirski-package-check-"));
 const unpacked = join(temporary, "node_modules/@swirski/ui");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -116,8 +119,9 @@ try {
   const probe = join(temporary, "read-exports.mjs");
   copyFileSync(join(contractDirectory, "read-exports.mjs"), probe);
   const runtime = JSON.parse(run(process.execPath, [probe]));
-  assert.deepEqual(runtime, baseline.runtime, "Runtime export names or React display names changed");
-  assert.deepEqual(declarationExports(unpacked, declarations), baseline.declarations, "Declaration exports changed");
+  const declared = declarationExports(unpacked, declarations);
+  const additions = compareExports(baseline.runtime, runtime, "Runtime", updateAdditions)
+    + compareExports(baseline.declarations, declared, "Declaration", updateAdditions);
   console.log(`UI package check passed: ${files.size} packed files, ${reachable.size} JavaScript/declaration modules, seven font notices.`);
 
   run(pnpm, ["exec", "publint", "--strict", archive], { cwd: repoRoot, stdio: "inherit" });
@@ -126,6 +130,13 @@ try {
     "--exclude-entrypoints", ...assetEntries], {
     cwd: repoRoot, stdio: "inherit",
   });
+  if (additions > 0) {
+    const snapshot = JSON.stringify({ ...baseline, runtime, declarations: declared }, null, 2)
+      .replace(/\[\n(\s*"[^"\n]+"(?:,\n\s*"[^"\n]+")*)\n\s*\]/g,
+        (_, entries) => `[${entries.split("\n").map((line) => line.trim()).join(" ")}]`);
+    writeFileSync(snapshotPath, snapshot + "\n");
+    console.log(`Recorded ${additions} additive runtime and declaration entries in the package snapshot.`);
+  }
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }

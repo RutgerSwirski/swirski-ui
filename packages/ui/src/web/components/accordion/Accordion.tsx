@@ -79,7 +79,7 @@ export const AccordionItem = /* @__PURE__ */ namedComponent("AccordionItem", () 
   function AccordionItem(
     {
       className, variant: variantProp, size: sizeProp, tone: toneProp,
-      open, defaultOpen, onOpenChange, onToggle, ...props
+      open, defaultOpen, onOpenChange, onToggle, onClick, ...props
     },
     ref,
   ) {
@@ -101,6 +101,18 @@ export const AccordionItem = /* @__PURE__ */ namedComponent("AccordionItem", () 
             className,
           )}
           open={open ?? initialOpen.current}
+          onClick={(event) => {
+            onClick?.(event);
+            if (!controlled || event.defaultPrevented) return;
+            const target = event.target as Element;
+            const summary = target.closest?.("summary");
+            if (!summary || summary !== event.currentTarget.querySelector(":scope > summary")) return;
+            if (target.closest("a[href],button,input,select,textarea")) return;
+            // Let the owner accept the request before native details can flip,
+            // coalesce toggle events or close a sibling in a named group.
+            event.preventDefault();
+            onOpenChange?.(!open);
+          }}
           onToggle={(event) => {
             const details = event.currentTarget;
             const nextOpen = details.open;

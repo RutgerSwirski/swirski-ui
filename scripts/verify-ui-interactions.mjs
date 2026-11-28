@@ -19,7 +19,8 @@ const tabColors = (tab) => tab.evaluate((element) => {
 const focused = (locator) => locator.and(locator.page().locator(":focus")).waitFor();
 
 export async function verifyInteractions(browser, url, name) {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   page.setDefaultTimeout(7000);
   const role = (kind, name) => page.getByRole(kind, { name, exact: true });
   const press = (key) => page.keyboard.press(key);
@@ -156,6 +157,84 @@ export async function verifyInteractions(browser, url, name) {
     await secondTab.hover();
     assert.deepEqual(await tabColors(secondTab), ["rgb(11, 11, 12)", "rgb(255, 212, 0)"]);
 
+    const summary = (name) => page.locator("summary").filter({ hasText: name });
+    await summary("Second grouped item").press("Enter");
+    await page.getByText("Second grouped details", { exact: true }).waitFor();
+    await page.getByText("First grouped details", { exact: true }).waitFor({ state: "hidden" });
+    await summary("Controlled grouped item").press("Space");
+    await page.locator("[data-native-requests]").getByText("1", { exact: true }).waitFor();
+    assert.ok(await page.getByText("Second grouped details", { exact: true }).isVisible());
+    assert.equal(await page.getByText("Controlled grouped details", { exact: true }).isVisible(), false);
+    const mixed = role("checkbox", "Controlled mixed input");
+    await mixed.press("Space");
+    assert.deepEqual(await mixed.evaluate(({ checked, indeterminate }) => [checked, indeterminate]), [false, true]);
+
+    const observer = await context.newPage();
+    try {
+      await observer.goto(`${url}?interactions`);
+      const observe = (targetPage, value) => targetPage.locator("[data-storage-peer]").getByText(value, { exact: true }).waitFor();
+      await observe(observer, "0");
+      await page.bringToFront();
+      await role("button", "Increment storage twice").click();
+      await observe(page, "2");
+      await observe(observer, "2");
+      await observer.evaluate(() => localStorage.clear());
+      await observe(page, "0");
+      await role("button", "Increment storage twice").click();
+      await role("button", "Reset storage").click();
+      await observe(observer, "0");
+      assert.equal(await page.evaluate(() => localStorage.getItem("swirski-fixture-count")), null);
+    } finally {
+      await observer.close();
+    }
+
+    for (const variant of ["dialog", "drawer"]) {
+      await page.goto(`${url}?interactions=shadow-${variant}`);
+      const host = page.locator("[data-shadow-modal-host]");
+      const shadowTrigger = host.locator("[data-shadow-modal-trigger]");
+      await shadowTrigger.press("Enter");
+      const dialog = host.locator('[role="dialog"]');
+      await dialog.waitFor();
+      const outside = page.locator("[data-document-background]");
+      await page.waitForFunction(() => document.body.style.overflow === "hidden");
+      assert.equal(await host.evaluate((element) => Boolean(element.closest("[inert]"))), false,
+        "The active modal's shadow host must stay interactive");
+      assert.notEqual(await outside.getAttribute("inert"), null);
+      assert.notEqual(await shadowTrigger.getAttribute("inert"), null);
+
+      await host.evaluate((element) => {
+        const late = document.createElement("button");
+        late.textContent = "Late shadow background";
+        late.dataset.lateShadow = "";
+        element.shadowRoot.append(late);
+      });
+      await host.locator("[data-late-shadow][inert]").waitFor({ state: "attached" });
+
+      const first = role("button", "First shadow action");
+      const last = role("button", "Last shadow action");
+      await focused(first);
+      await outside.evaluate((element) => element.focus());
+      await focused(first);
+      await press("Shift+Tab");
+      await focused(last);
+      await press("Tab");
+      await focused(first);
+
+      await press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(shadowTrigger);
+      assert.equal(await outside.getAttribute("inert"), null);
+      assert.equal(await shadowTrigger.getAttribute("inert"), null);
+      assert.equal(await host.locator("[data-late-shadow]").getAttribute("inert"), null);
+      assert.equal(await page.evaluate(() => document.body.style.overflow), "");
+
+      await shadowTrigger.press("Enter");
+      await focused(first);
+      await host.locator("[data-swirski-backdrop]").dispatchEvent("pointerdown", { button: 0, composed: true, bubbles: true });
+      await dialog.waitFor({ state: "hidden" });
+      await focused(shadowTrigger);
+    }
+
     if (name === "chromium") {
       await page.emulateMedia({ forcedColors: "active" });
       await page.goto(`${url}?interactions`);
@@ -177,7 +256,7 @@ const focused = document.activeElement;
       await page.waitForFunction(() => getComputedStyle(document.activeElement).outlineStyle === "solid");
     }
   } finally {
-    await page.close();
+    await context.close();
   }
 
   const mobile = await browser.newPage({ hasTouch: true, viewport: { width: 375, height: 700 } });

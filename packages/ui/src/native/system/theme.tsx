@@ -1,5 +1,6 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { swirskiColors, swirskiRadii, swirskiSpacing } from "../../shared/tokens";
+import { nativeFontRevision, subscribeToNativeFonts } from "./font-changes";
 import { nativeFontFamilies, type NativeFontFamilies } from "./fonts";
 
 type NativeScheme = "light" | "dark";
@@ -43,7 +44,13 @@ export type NativeSwirskiTheme = NativeThemeLayer & {
   dark?: NativeThemeLayer;
 };
 
-const NativeThemeContext = /* @__PURE__ */ createContext<{ scheme: NativeScheme; layers: readonly NativeSwirskiTheme[] } | null>(null);
+const NativeThemeContext = /* @__PURE__ */ createContext<{
+  scheme: NativeScheme;
+  layers: readonly NativeSwirskiTheme[];
+  resolved: ReturnType<typeof resolveTheme>;
+} | null>(null);
+
+const emptySubscription = () => () => {};
 
 export function NativeSwirskiProvider({ children, colorScheme, theme }: {
   children: ReactNode;
@@ -52,13 +59,25 @@ export function NativeSwirskiProvider({ children, colorScheme, theme }: {
 }) {
   const parent = useContext(NativeThemeContext);
   const scheme = colorScheme ?? parent?.scheme ?? "light";
-  const layers = [...(parent?.layers ?? []), ...(theme ? [theme] : [])];
-  return <NativeThemeContext.Provider value={{ scheme, layers }}>{children}</NativeThemeContext.Provider>;
+  const parentLayers = parent?.layers;
+  const layers = useMemo(() => theme ? [...(parentLayers ?? []), theme] : (parentLayers ?? []), [parentLayers, theme]);
+  const fontRevision = useSyncExternalStore(subscribeToNativeFonts, nativeFontRevision, nativeFontRevision);
+  const resolved = useMemo(() => resolveTheme(scheme, layers), [scheme, layers, fontRevision]);
+  const context = useMemo(() => ({ scheme, layers, resolved }), [scheme, layers, resolved]);
+  return <NativeThemeContext.Provider value={context}>{children}</NativeThemeContext.Provider>;
 }
+
+let standalone: { revision: number; theme: ReturnType<typeof resolveTheme> } | undefined;
 
 export function useNativeSwirskiTheme() {
   const context = useContext(NativeThemeContext);
-  const scheme = context?.scheme ?? "light";
+  const revision = useSyncExternalStore(context ? emptySubscription : subscribeToNativeFonts, nativeFontRevision, nativeFontRevision);
+  if (context) return context.resolved;
+  if (standalone?.revision !== revision) standalone = { revision, theme: resolveTheme("light", []) };
+  return standalone.theme;
+}
+
+function resolveTheme(scheme: NativeScheme, layers: readonly NativeSwirskiTheme[]) {
   const colors: NativeThemeColors = { ...baseColors, ...(scheme === "dark" ? darkColors : undefined) };
   const spacing: Record<keyof typeof swirskiSpacing, number> = { ...swirskiSpacing };
   const radii: Record<keyof typeof swirskiRadii, number> = { ...swirskiRadii };
@@ -68,7 +87,7 @@ export function useNativeSwirskiTheme() {
   let typeScale = 1;
   let reduceMotion = false;
   let stiffnessScale = 1;
-  for (const theme of context?.layers ?? []) {
+  for (const theme of layers) {
     for (const layer of [theme, theme[scheme]]) {
       const primitive = layer?.primitive;
       if (primitive) {

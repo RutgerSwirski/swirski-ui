@@ -4,6 +4,8 @@ import { useOverlayLayer } from "../../system/overlay";
 
 import {
   ButtonHTMLAttributes,
+  type Dispatch,
+  type SetStateAction,
   HTMLAttributes,
   ReactNode,
   createContext,
@@ -35,7 +37,7 @@ type PopoverContextValue = {
   variant: PopoverVariant;
   tone: PopoverTone;
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: Dispatch<SetStateAction<boolean>>;
   rootRef: React.RefObject<HTMLDivElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
   contentId: string;
@@ -174,7 +176,7 @@ export const PopoverTrigger = /* @__PURE__ */ namedComponent("PopoverTrigger", (
         onClick?.(event);
 
         if (!event.defaultPrevented) {
-          setOpen(!open);
+          setOpen((current) => !current);
         }
       }}
       type={asChild ? undefined : "button"}

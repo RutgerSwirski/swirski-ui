@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { StrictMode } from "react";
+import { memo, StrictMode } from "react";
 import { expect, it, vi } from "vitest";
 import { Checkbox } from "../checkbox";
 import { RadioGroup } from "../radio-group";
@@ -7,6 +7,7 @@ import { Select } from "../select";
 import { Slider } from "../slider";
 import { Switch } from "../switch";
 import { Field, FieldError, FieldHint, Input, Label, Textarea } from "./index";
+import { useFieldControl } from "../../system/field";
 
 it("associates a native control with its field label and descriptions", () => {
   render(
@@ -123,4 +124,23 @@ it("associates Select, Slider and Switch without changing their native roles", (
   expect(selectRef).toHaveBeenCalledWith(country);
   expect(screen.getByRole("slider", { name: "Volume" })).toBeEnabled();
   expect(screen.getByRole("switch", { name: "Updates" })).toHaveAccessibleDescription("Only order updates");
+});
+
+it("keeps Field context stable across presentation-only rerenders", () => {
+  const renderControl = vi.fn();
+  const Control = memo(function Control() {
+    renderControl();
+    const { id, disabled } = useFieldControl({});
+    return <input id={id} disabled={disabled} />;
+  });
+  const children = <Control />;
+  const { rerender } = render(<Field className="one">{children}</Field>);
+  const control = screen.getByRole("textbox");
+  const id = control.id;
+  rerender(<Field className="two">{children}</Field>);
+  expect(control.id).toBe(id);
+  expect(renderControl).toHaveBeenCalledOnce();
+  rerender(<Field className="two" disabled>{children}</Field>);
+  expect(control).toBeDisabled();
+  expect(renderControl).toHaveBeenCalledTimes(2);
 });

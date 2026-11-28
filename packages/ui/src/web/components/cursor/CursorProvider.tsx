@@ -2,10 +2,12 @@
 
 import { namedComponent } from "../../../shared/contracts";
 import type { HTMLAttributes, ReactNode } from "react";
-import { forwardRef, useCallback, useEffect, useMemo, useState } from "react";
-import { cn, swirskiAttrs } from "../../system";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "../../hooks/use-reduced-motion";
+import { cn, composeRefs, swirskiAttrs } from "../../system";
+import { registerBodyCursor } from "./cursor-body";
 import { CursorContext } from "./CursorContext";
-import { cursorSelectorStyles, cursorVariableNames } from "./cursor-selectors";
+import { cursorSelectorStyles } from "./cursor-selectors";
 import { getPressedCursorState, type PressedCursorState } from "./cursor-state";
 import { getCursorStyle } from "./cursor-style";
 import { findCursor, getStoredCursor, storeCursor } from "./cursor-storage";
@@ -48,6 +50,9 @@ export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", (
     ref,
   ) {
     const isControlled = cursor !== undefined;
+    const root = useRef<HTMLDivElement>(null);
+    const rootRef = useMemo(() => composeRefs(root, ref), [ref]);
+    const reducedMotion = useReducedMotion();
 
     const [selectedCursor, setSelectedCursor] = useState<CursorId>(() => {
       return defaultCursor;
@@ -69,7 +74,12 @@ export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", (
     }, [cursors, isControlled, storageKey]);
 
     useEffect(() => {
-      if (!pressedCursor || typeof window === "undefined") {
+      const ownerWindow = root.current?.ownerDocument.defaultView;
+      if (reducedMotion) {
+        if (pressedCursor) setPressedCursor(null);
+        return;
+      }
+      if (!pressedCursor || !ownerWindow) {
         return;
       }
 
@@ -77,18 +87,18 @@ export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", (
         setPressedCursor(null);
       };
 
-      window.addEventListener("pointerup", releaseCursor);
-      window.addEventListener("pointercancel", releaseCursor);
-      window.addEventListener("blur", releaseCursor);
-      window.addEventListener("contextmenu", releaseCursor);
+      ownerWindow.addEventListener("pointerup", releaseCursor);
+      ownerWindow.addEventListener("pointercancel", releaseCursor);
+      ownerWindow.addEventListener("blur", releaseCursor);
+      ownerWindow.addEventListener("contextmenu", releaseCursor);
 
       return () => {
-        window.removeEventListener("pointerup", releaseCursor);
-        window.removeEventListener("pointercancel", releaseCursor);
-        window.removeEventListener("blur", releaseCursor);
-        window.removeEventListener("contextmenu", releaseCursor);
+        ownerWindow.removeEventListener("pointerup", releaseCursor);
+        ownerWindow.removeEventListener("pointercancel", releaseCursor);
+        ownerWindow.removeEventListener("blur", releaseCursor);
+        ownerWindow.removeEventListener("contextmenu", releaseCursor);
       };
-    }, [pressedCursor]);
+    }, [pressedCursor, reducedMotion]);
 
     const cursorId = cursor ?? selectedCursor;
 
@@ -128,43 +138,21 @@ export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", (
       return getCursorStyle(activeCursor);
     }, [activeCursor]);
 
+    const bodyCursor = useRef({ id: activeCursor.id, style: cursorStyle });
+    const applyBodyCursor = useRef<(() => void) | undefined>(undefined);
     useEffect(() => {
-      if (typeof document === "undefined") {
-        return;
-      }
-
-      const body = document.body;
-      const previousCursor = body.getAttribute("data-swirski-cursor");
-      const previousVariables = cursorVariableNames.map((name) =>
-        body.style.getPropertyValue(name),
-      );
-
-      body.setAttribute("data-swirski-cursor", activeCursor.id);
-      cursorVariableNames.forEach((name) => {
-        const value = cursorStyle[name];
-
-        if (typeof value === "string") {
-          body.style.setProperty(name, value);
-        }
-      });
-
+      const body = root.current?.ownerDocument.body;
+      if (!body) return;
+      const subscription = registerBodyCursor(body, bodyCursor.current);
+      applyBodyCursor.current = subscription.apply;
       return () => {
-        if (previousCursor === null) {
-          body.removeAttribute("data-swirski-cursor");
-        } else {
-          body.setAttribute("data-swirski-cursor", previousCursor);
-        }
-
-        cursorVariableNames.forEach((name, index) => {
-          const previousValue = previousVariables[index];
-
-          if (previousValue) {
-            body.style.setProperty(name, previousValue);
-          } else {
-            body.style.removeProperty(name);
-          }
-        });
+        applyBodyCursor.current = undefined;
+        subscription.release();
       };
+    }, []);
+    useEffect(() => {
+      Object.assign(bodyCursor.current, { id: activeCursor.id, style: cursorStyle });
+      applyBodyCursor.current?.();
     }, [activeCursor.id, cursorStyle]);
 
     return (
@@ -172,7 +160,7 @@ export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", (
         <style>{cursorSelectorStyles}</style>
 
         <div
-          ref={ref}
+          ref={rootRef}
           className={cn("min-h-full", className)}
           data-swirski-cursor={activeCursor.id}
           data-swirski-cursor-pressed={pressedCursor ? "true" : undefined}
@@ -182,7 +170,10 @@ export const CursorProvider = /* @__PURE__ */ namedComponent("CursorProvider", (
           onPointerDownCapture={(event) => {
             onPointerDownCapture?.(event);
 
-            if (event.pointerType === "mouse") {
+            const target = event.target as Element;
+            if (!event.defaultPrevented && !reducedMotion && event.pointerType === "mouse" &&
+                !target.closest?.("[data-swirski-reduce-motion]") &&
+                target.closest?.('[data-swirski-component="cursor-provider"]') === event.currentTarget) {
               setPressedCursor(getPressedCursorState(event.target));
             }
           }}

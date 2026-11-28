@@ -15,39 +15,72 @@ type LayerOptions = {
 };
 
 export const OverlayParentContext = /* @__PURE__ */ createContext<RefObject<HTMLElement | null> | null>(null);
-const layers: Array<LayerOptions & { parent: RefObject<HTMLElement | null> | null }> = [];
-const hiddenBackground = new Set<Element>();
+type Layer = Pick<LayerOptions, "contentRef" | "rootRef" | "modal"> & {
+  parent: RefObject<HTMLElement | null> | null;
+  latest: RefObject<LayerOptions>;
+};
+type DocumentState = {
+  layers: Layer[];
+  hidden: Set<Element>;
+  lockCount: number;
+  overflow: string;
+  removeListeners?: () => void;
+};
 
-function getTopModalIndex() {
+const documents = new WeakMap<Document, DocumentState>();
+
+function getState(owner: Document) {
+  let state = documents.get(owner);
+  if (!state) {
+    state = { layers: [], hidden: new Set(), lockCount: 0, overflow: "" };
+    documents.set(owner, state);
+  }
+  return state;
+}
+
+function getTopModalIndex(layers: Layer[]) {
   return layers.map((entry) => entry.modal).lastIndexOf(true);
 }
 
-function updateBackground() {
-  for (const element of hiddenBackground) element.removeAttribute("inert");
-  hiddenBackground.clear();
+function shadowHost(node: Node) {
+  return node.nodeType === 11 ? (node as ShadowRoot).host : undefined;
+}
 
-  const modalIndex = getTopModalIndex();
+function updateBackground(owner: Document, { layers, hidden }: DocumentState) {
+  for (const element of hidden) element.removeAttribute("inert");
+  hidden.clear();
+
+  const modalIndex = getTopModalIndex(layers);
   const modal = layers[modalIndex]?.contentRef.current;
   if (!modal) return;
-  const modalWrapper = modal.parentElement;
+  const modalWrapper = modal.parentNode;
 
-  const allowed = [modal, ...layers.slice(modalIndex + 1).flatMap((entry) =>
-    [entry.contentRef.current, entry.rootRef?.current].filter(Boolean),
-  )];
-  function visit(parent: Element) {
+  const allowed = new Set([modal, ...layers.slice(modalIndex + 1).flatMap((entry) =>
+    [entry.contentRef.current, entry.rootRef?.current],
+  )]);
+  const ancestors = new Set<Node>();
+  for (const element of allowed) {
+    for (let node: Node | null = element ?? null; node && !ancestors.has(node);) {
+      ancestors.add(node);
+      node = node.parentNode ?? shadowHost(node) ?? null;
+    }
+  }
+
+  function visit(parent: Element | ShadowRoot) {
     for (const child of parent.children) {
-      if (allowed.includes(child as HTMLElement) ||
+      if (allowed.has(child as HTMLElement) ||
           (parent === modalWrapper && child.hasAttribute("data-swirski-backdrop"))) continue;
-      if (allowed.some((element) => element && child.contains(element))) {
+      if (ancestors.has(child)) {
         visit(child);
+        if (child.shadowRoot && ancestors.has(child.shadowRoot)) visit(child.shadowRoot);
       } else if (!child.hasAttribute("inert")) {
         child.setAttribute("inert", "");
-        hiddenBackground.add(child);
+        hidden.add(child);
       }
     }
   }
 
-  visit(modal.ownerDocument.body);
+  visit(owner.body);
 }
 
 export function useOverlayLayer(options: LayerOptions) {
@@ -59,59 +92,70 @@ export function useOverlayLayer(options: LayerOptions) {
   const { open, contentRef, rootRef, modal } = options;
 
   useEffect(() => {
-    if (!open) return;
+    const owner = (contentRef.current ?? rootRef?.current)?.ownerDocument;
+    const view = owner?.defaultView;
+    if (!open || !owner || !view) return;
 
-    const layer = { ...latest.current, contentRef, rootRef, modal, parent };
+    const state = getState(owner);
+    const { layers } = state;
+    const layer = { latest, contentRef, rootRef, modal, parent };
     // A child initially open in the same commit registers before its parent.
     const childIndex = layers.findIndex((entry) =>
       entry.parent === contentRef ||
       contentRef.current?.contains(entry.rootRef?.current ?? entry.contentRef.current),
     );
     layers.splice(childIndex < 0 ? layers.length : childIndex, 0, layer);
-    updateBackground();
+    updateBackground(owner, state);
 
-    const isTop = () => layers[layers.length - 1] === layer;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented || !isTop()) return;
-      event.preventDefault();
-      latest.current.onEscape();
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      if (!isTop() || event.defaultPrevented) return;
-      const path = event.composedPath();
-      if (path.some((element) => element === rootRef?.current || element === contentRef.current)) return;
-      latest.current.onOutside?.(event);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
+    if (!state.removeListeners) {
+      const onKeyDown = (event: KeyboardEvent) => {
+        const top = layers[layers.length - 1];
+        if (!top || event.key !== "Escape" || event.defaultPrevented) return;
+        event.preventDefault();
+        top.latest.current.onEscape();
+      };
+      const onPointerDown = (event: PointerEvent) => {
+        const top = layers[layers.length - 1];
+        if (!top || event.defaultPrevented) return;
+        const path = event.composedPath();
+        if (path.some((element) => element === top.rootRef?.current || element === top.contentRef.current)) return;
+        top.latest.current.onOutside?.(event);
+      };
+      view.addEventListener("keydown", onKeyDown);
+      view.addEventListener("pointerdown", onPointerDown);
+      state.removeListeners = () => {
+        view.removeEventListener("keydown", onKeyDown);
+        view.removeEventListener("pointerdown", onPointerDown);
+      };
+    }
     return () => {
       layers.splice(layers.indexOf(layer), 1);
-      updateBackground();
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
+      updateBackground(owner, state);
+      if (!layers.length) {
+        state.removeListeners?.();
+        state.removeListeners = undefined;
+      }
     };
   }, [open, contentRef, rootRef, modal, parent]);
 }
 
-let bodyScrollLockCount = 0;
-let originalBodyOverflow = "";
-
-function lockBodyScroll() {
-  if (bodyScrollLockCount === 0) {
-    originalBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+function lockBodyScroll(owner: Document, state: DocumentState) {
+  if (state.lockCount === 0) {
+    state.overflow = owner.body.style.overflow;
+    owner.body.style.overflow = "hidden";
   }
 
-  bodyScrollLockCount += 1;
-
+  state.lockCount++;
   return () => {
-    bodyScrollLockCount = Math.max(0, bodyScrollLockCount - 1);
-
-    if (bodyScrollLockCount === 0) {
-      document.body.style.overflow = originalBodyOverflow;
-      originalBodyOverflow = "";
-    }
+    state.lockCount--;
+    if (state.lockCount === 0) owner.body.style.overflow = state.overflow;
   };
+}
+
+function activeElement(owner: Document) {
+  let focus = owner.activeElement;
+  while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
+  return focus as HTMLElement | null;
 }
 
 export type UseModalOverlayOptions = {
@@ -135,36 +179,40 @@ export function useModalOverlay({
 }: UseModalOverlayOptions) {
   const previousFocus = useRef<HTMLElement | null>(null);
   useBrowserLayoutEffect(() => {
-    if (open) previousFocus.current = document.activeElement as HTMLElement | null;
-  }, [open]);
+    const owner = contentRef.current?.ownerDocument;
+    if (open && owner) previousFocus.current = activeElement(owner);
+  }, [open, contentRef]);
 
   useOverlayLayer({
     open, contentRef, onEscape, modal: true,
     onOutside: (event) => {
-      if (event.button === 0 && (event.target as Element)?.parentElement === contentRef.current?.parentElement &&
-          (event.target as Element)?.hasAttribute?.("data-swirski-backdrop")) onEscape();
+      const target = event.composedPath()[0] as Element | undefined;
+      if (event.button === 0 && target?.parentNode === contentRef.current?.parentNode &&
+          target?.hasAttribute?.("data-swirski-backdrop")) onEscape();
     },
   });
 
   useEffect(() => {
-    if (!open) {
-      return;
-    }
+    const owner = contentRef.current?.ownerDocument;
+    const view = owner?.defaultView;
+    if (!open || !owner || !view) return;
 
+    const state = getState(owner);
+    const { layers } = state;
     const previouslyFocusedElement = previousFocus.current;
-    const releaseScrollLock = lockScroll ? lockBodyScroll() : undefined;
+    const releaseScrollLock = lockScroll ? lockBodyScroll(owner, state) : undefined;
     const animationFrame = autoFocus
-      ? window.requestAnimationFrame(() => {
+      ? view.requestAnimationFrame(() => {
           if (contentRef.current &&
               isActiveModal() &&
-              !inPortalledLayer(document.activeElement)) {
+              !inPortalledLayer(activeElement(owner))) {
             focusInitialElement(contentRef.current);
           }
         })
       : undefined;
 
     const isActiveModal = () =>
-      layers[getTopModalIndex()]?.contentRef === contentRef;
+      layers[getTopModalIndex(layers)]?.contentRef === contentRef;
     const portalledContent = () => {
       const index = layers.findIndex((layer) => layer.contentRef === contentRef);
       return layers.slice(index + 1).flatMap((layer) => {
@@ -180,38 +228,44 @@ export function useModalOverlay({
       }
     };
     const handleFocus = (event: FocusEvent) => {
-      const target = event.target as Node;
+      const path = event.composedPath();
       if (trapFocus && isActiveModal() && contentRef.current &&
-          !contentRef.current.contains(target) && !inPortalledLayer(target)) {
+          !path.includes(contentRef.current) && !portalledContent().some((content) => path.includes(content))) {
         focusInitialElement(contentRef.current);
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("focusin", handleFocus);
-    const observer = new MutationObserver(updateBackground);
-    observer.observe(document.body, { childList: true, subtree: true });
+    view.addEventListener("keydown", handleKeyDown);
+    owner.addEventListener("focusin", handleFocus);
+    const observer = new view.MutationObserver(() => updateBackground(owner, state));
+    observer.observe(owner.body, { childList: true, subtree: true });
+    for (let root = contentRef.current?.getRootNode(); root;) {
+      const host = shadowHost(root);
+      if (!host) break;
+      observer.observe(root, { childList: true, subtree: true });
+      root = host.getRootNode();
+    }
 
     return () => {
       if (animationFrame !== undefined) {
-        window.cancelAnimationFrame(animationFrame);
+        view.cancelAnimationFrame(animationFrame);
       }
 
       releaseScrollLock?.();
-      window.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("focusin", handleFocus);
+      view.removeEventListener("keydown", handleKeyDown);
+      owner.removeEventListener("focusin", handleFocus);
       observer.disconnect();
 
       if (!restoreFocus) return;
-      const activeModal = layers[getTopModalIndex()]?.contentRef.current;
+      const activeModal = layers[getTopModalIndex(layers)]?.contentRef.current;
       if (
         previouslyFocusedElement &&
-        document.contains(previouslyFocusedElement) &&
+        previouslyFocusedElement.isConnected && previouslyFocusedElement.ownerDocument === owner &&
         !previouslyFocusedElement.closest("[inert]") &&
-        (!activeModal || previouslyFocusedElement !== document.body)
+        (!activeModal || previouslyFocusedElement !== owner.body)
       ) {
         previouslyFocusedElement.focus();
-      } else if (activeModal && !activeModal.contains(document.activeElement)) {
+      } else if (activeModal && !activeModal.contains(activeElement(owner))) {
         focusInitialElement(activeModal);
       }
     };

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Accordion, AccordionItem, AccordionTrigger, AccordionContent, Button, Card,
   Checkbox, CursorPicker, CursorProvider, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
@@ -9,7 +10,7 @@ import {
   InputField, Loader, Skeleton, Popover, PopoverContent, PopoverTrigger, RadioGroup, Select,
   MobileMenu, MobileMenuClose, MobileMenuContent, MobileMenuTrigger,
   Slider, SwirskiProvider, Switch, Tabs, TabsContent, TabsList, TabsTrigger,
-  ThemeToggle, Tooltip,
+  ThemeToggle, Tooltip, useLocalStorage,
 } from "@swirski/ui";
 
 const options = [{ value: "blue", label: "Blue" }, { value: "red", label: "Red" }];
@@ -24,6 +25,43 @@ function Menu() {
         <DropdownMenuItem>Rename</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+function StorageProbe() {
+  const [count, setCount, reset] = useLocalStorage("swirski-fixture-count", 0);
+  const [peer] = useLocalStorage("swirski-fixture-count", 0);
+  return (
+    <section aria-label="Storage state checks">
+      <Button onClick={() => { setCount((count) => count + 1); setCount((count) => count + 1); }}>Increment storage twice</Button>
+      <Button onClick={reset}>Reset storage</Button>
+      <output data-storage-count>{count}</output>
+      <output data-storage-peer>{peer}</output>
+    </section>
+  );
+}
+
+function NativeStateProbe() {
+  const [requests, setRequests] = useState(0);
+  return (
+    <section aria-label="Native control state checks">
+      <Accordion>
+        <AccordionItem name="native-fixture" defaultOpen>
+          <AccordionTrigger>First grouped item</AccordionTrigger>
+          <AccordionContent>First grouped details</AccordionContent>
+        </AccordionItem>
+        <AccordionItem name="native-fixture">
+          <AccordionTrigger>Second grouped item</AccordionTrigger>
+          <AccordionContent>Second grouped details</AccordionContent>
+        </AccordionItem>
+        <AccordionItem name="native-fixture" open={false} onOpenChange={() => setRequests((n) => n + 1)}>
+          <AccordionTrigger>Controlled grouped item</AccordionTrigger>
+          <AccordionContent>Controlled grouped details</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <output data-native-requests>{requests}</output>
+      <Checkbox label="Controlled mixed input" checked={false} indeterminate onChange={() => {}} />
+    </section>
   );
 }
 
@@ -102,6 +140,8 @@ export function InteractionProbe({ initiallyOpen = false, siblings = false }) {
           <TabsContent value="one">First tab</TabsContent>
           <TabsContent value="two">Second tab</TabsContent>
         </Tabs>
+        <NativeStateProbe />
+        <StorageProbe />
         <Checkbox label="Accept terms" />
         <Switch label="Notifications" />
         <ThemeToggle colorScheme={scheme} onColorSchemeChange={setScheme} />
@@ -124,5 +164,36 @@ export function InteractionProbe({ initiallyOpen = false, siblings = false }) {
         </div>
       </main>
     </SwirskiProvider>
+  );
+}
+
+export function ShadowModalProbe({ drawer = false }) {
+  const Modal = drawer ? Drawer : Dialog;
+  const Trigger = drawer ? DrawerTrigger : DialogTrigger;
+  const Content = drawer ? DrawerContent : DialogContent;
+  const Title = drawer ? DrawerTitle : DialogTitle;
+  const [shadow, setShadow] = useState<ShadowRoot | null>(null);
+  const mount = useCallback((host: HTMLDivElement | null) => {
+    if (host) setShadow(host.shadowRoot ?? host.attachShadow({ mode: "open" }));
+  }, []);
+
+  return (
+    <>
+      <button data-document-background>Document background</button>
+      <div data-shadow-modal-host ref={mount} />
+      {shadow && createPortal(
+        <SwirskiProvider>
+          <Modal>
+            <Trigger data-shadow-modal-trigger>Open shadow modal</Trigger>
+            <Content>
+              <Title>Shadow modal</Title>
+              <button type="button">First shadow action</button>
+              <button type="button">Last shadow action</button>
+            </Content>
+          </Modal>
+        </SwirskiProvider>,
+        shadow,
+      )}
+    </>
   );
 }
