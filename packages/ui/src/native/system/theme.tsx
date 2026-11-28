@@ -7,12 +7,12 @@ const baseColors = {
   ...swirskiColors,
   onBlue: "#ffffff", onYellow: "#0b0b0c", onRed: "#0b0b0c",
   blueText: "#0046d1", yellowText: "#735800", redText: "#a91c1c",
-  muted: "rgba(11, 11, 12, 0.68)", subtle: "rgba(11, 11, 12, 0.54)",
+  muted: "rgba(11, 11, 12, 0.68)", subtle: "rgba(11, 11, 12, 0.67)",
 };
 
 const darkColors: Partial<Record<keyof typeof baseColors, string>> = {
   paper: "#121212", surface: "#1d1d1f", ink: "#f7f7f2", shadow: "#ffd400", focus: "#ffd400",
-  muted: "rgba(247, 247, 242, 0.68)", subtle: "rgba(247, 247, 242, 0.54)",
+  muted: "rgba(247, 247, 242, 0.68)", subtle: "rgba(247, 247, 242, 0.67)",
   blueText: "#82aaff", yellowText: "#ffd400", redText: "#ff7777",
 };
 

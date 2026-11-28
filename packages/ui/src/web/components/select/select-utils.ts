@@ -1,15 +1,15 @@
 import type { SelectOption, SelectSize } from "./select-types";
 
 export const triggerSizeStyles: Record<SelectSize, string> = {
-  sm: "min-h-10 px-3 py-1.5 text-xs",
-  md: "min-h-12 px-3 py-2 text-sm",
-  lg: "min-h-14 px-4 py-3 text-base",
+  sm: "min-h-10 px-[calc(3*var(--sw-spacing-unit,0.25rem))] py-[calc(1.5*var(--sw-spacing-unit,0.25rem))] text-xs",
+  md: "min-h-12 px-[calc(3*var(--sw-spacing-unit,0.25rem))] py-[calc(2*var(--sw-spacing-unit,0.25rem))] text-sm",
+  lg: "min-h-14 px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-base",
 };
 
 export const optionSizeStyles: Record<SelectSize, string> = {
-  sm: "min-h-9 px-2 py-1.5 text-xs",
-  md: "min-h-10 px-3 py-2 text-xs",
-  lg: "min-h-12 px-4 py-3 text-sm",
+  sm: "min-h-9 px-[calc(2*var(--sw-spacing-unit,0.25rem))] py-[calc(1.5*var(--sw-spacing-unit,0.25rem))] text-xs",
+  md: "min-h-10 px-[calc(3*var(--sw-spacing-unit,0.25rem))] py-[calc(2*var(--sw-spacing-unit,0.25rem))] text-xs",
+  lg: "min-h-12 px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-sm",
 };
 
 export function optionText(option: SelectOption) {

@@ -18,9 +18,9 @@ export type CardTitleProps = {
 } & HTMLAttributes<HTMLHeadingElement>;
 
 const sizeStyles: Record<CardTitleSize, string> = {
-  sm: "text-2xl",
-  md: "text-4xl",
-  lg: "text-5xl",
+  sm: "text-[length:calc(1.5rem*var(--sw-type-scale,1))] leading-[calc(2rem*var(--sw-type-scale,1))]",
+  md: "text-[length:calc(2.25rem*var(--sw-type-scale,1))] leading-[calc(2.5rem*var(--sw-type-scale,1))]",
+  lg: "text-[length:calc(3rem*var(--sw-type-scale,1))] leading-[calc(3rem*var(--sw-type-scale,1))]",
 };
 
 const toneStyles: Record<CardTitleTone, string> = {

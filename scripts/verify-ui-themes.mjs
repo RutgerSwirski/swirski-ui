@@ -12,12 +12,17 @@ export async function verifyThemes(browser, url, engine) {
     const button = '[data-themed="primary"]';
     assert.deepEqual(await styles('[data-themed="classic"]', ["backgroundColor", "color", "borderTopWidth", "borderRadius", "paddingLeft", "height", "fontSize"]),
       ["rgb(0, 87, 255)", "rgb(255, 255, 255)", "4px", "0px", "24px", "52px", "14px"]);
+    for (const key of ["backgroundColor", "color", "borderTopWidth", "borderRadius", "paddingLeft", "height", "fontSize", "boxShadow"]) {
+      assert.deepEqual(await styles('[data-themed="standalone"]', [key]), await styles('[data-themed="classic"]', [key]));
+    }
     assert.deepEqual(await styles('[data-themed="industrial"]', ["backgroundColor", "borderTopWidth", "borderRadius"]),
       ["rgb(61, 82, 69)", "2px", "3px"]);
     assert.deepEqual(await styles(button, ["backgroundColor", "color", "borderTopWidth", "borderRadius", "paddingLeft", "fontWeight", "transitionDuration"]),
       ["rgb(37, 77, 128)", "rgb(255, 255, 255)", "1px", "14px", "18px", "600", "0.18s"]);
     assert.deepEqual(await styles('[data-themed="card"]', ["borderRadius", "borderTopWidth"]), ["12px", "1px"]);
     assert.deepEqual(await styles('[data-themed="card-content"]', ["paddingLeft"]), ["19px"]);
+    assert.deepEqual(await styles('[data-themed="card-heading"]', ["fontSize", "lineHeight"]), ["43.2px", "48px"]);
+    assert.deepEqual(await styles('[aria-label="Theme option"]', ["paddingLeft"]), ["9px"]);
     assert.deepEqual(await styles('[data-themed="invalid"]', ["borderTopColor", "borderRadius"]), ["rgb(171, 22, 55)", "6px"]);
     assert.deepEqual(await styles('[data-themed="disabled"]', ["backgroundColor", "color"]), ["rgb(232, 236, 242)", "rgb(76, 85, 100)"]);
     assert.deepEqual(await styles('[data-themed="portal"]', ["backgroundColor", "borderTopWidth", "borderRadius"]), ["rgb(255, 255, 255)", "1px", "12px"]);

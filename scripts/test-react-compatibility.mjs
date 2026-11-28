@@ -103,6 +103,10 @@ async function verify(browser, url, { major, expectedVersion, hydrated, strictRe
       const style = getComputedStyle(node);
       return [style.backgroundColor, style.borderTopWidth, style.borderRadius];
     }), ["rgb(66, 89, 74)", "2px", "7px"]);
+    assert.deepEqual(await page.locator("[data-legacy-theme]").evaluate((node) => {
+      const style = getComputedStyle(node);
+      return [style.backgroundColor, style.color, style.borderTopWidth];
+    }), ["rgb(86, 49, 125)", "rgb(255, 255, 255)", "3px"]);
     const button = (name) => page.getByRole("button", { name, exact: true });
     const link = page.getByRole("link", { name: "Composed link" });
     assert.equal(await link.getAttribute("data-swirski-component"), "button");

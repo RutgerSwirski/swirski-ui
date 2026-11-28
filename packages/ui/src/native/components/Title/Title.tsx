@@ -1,3 +1,4 @@
+import { useNativeCardText } from "../Card/CardContext";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -68,6 +69,7 @@ export const NativeTitle = forwardRef<
   ref,
 ) {
   const { colors, fonts, typeScale } = useNativeSwirskiTheme();
+  const { textColor, accented } = useNativeCardText();
   const resolvedSize = size ?? sizeForOrder(order);
 
   return (
@@ -83,7 +85,7 @@ export const NativeTitle = forwardRef<
           : { fontFamily: fonts.body },
         sizeStyles[resolvedSize],
         { fontSize: Number(sizeStyles[resolvedSize].fontSize) * typeScale, lineHeight: Number(sizeStyles[resolvedSize].lineHeight) * typeScale },
-        toneStyles(colors)[tone],
+        (tone === "default" || (accented && (tone === "muted"))) && textColor ? { color: textColor } : toneStyles(colors)[tone],
         style,
       ]}
       {...props}

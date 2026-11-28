@@ -110,3 +110,52 @@ unoverridden values and the active scheme. Set a scheme explicitly if a
 subtree previously depended on the implicit light reset. Some previously
 fixed colours on controls and overlay surfaces now follow the selected
 scheme. Decorative artwork retains its original palette. [Baseline audit](theme-audit.md)
+
+### Semantic aliases and literal colours
+
+Named tones describe component treatments. They may resolve through semantic
+roles rather than literal paint. For example, NativeButton's solid `white`
+tone uses `surface` with `foreground` text. Its solid `black` tone uses
+`foreground` with `surface` text. Those pairs therefore adapt together in
+dark mode. Blue, yellow and red filled tones use their paired on-colours.
+The outline Card uses its surrounding foreground because its fill is transparent.
+In a filled Card, default and low-emphasis text use the Card's readable
+foreground where muted or subtle colours are unsuitable for that fill.
+
+Native palette `white` and `black` remain literal slots in the built-in
+schemes. Inverted native typography and the literal treatments of CardBadge
+use those slots. Place explicitly inverted text on a compatible dark surface.
+Legacy web `colorWhite` and `colorBlack` are scheme-relative CSS aliases.
+Use an explicit literal colour in a custom palette or style when the content
+must stay the same colour in both schemes. Changing a legacy palette slot
+affects surfaces that actually consume that slot.
+
+The native soft Badge derives its tint from six-digit hex colours. A custom
+non-hex colour falls back to a transparent tint. Transparent and soft
+treatments are checked against the preset background and expect an appropriate
+backdrop in consumer compositions. Overrides still need a colour-pair review.
+
+### Token coverage
+
+Type scale also applies to web Card, Dialog, Drawer and mobile-menu headings.
+The spacing unit applies to Select and DropdownMenu controls, Tabs, and
+Accordion padding. Defaults preserve their original rem dimensions and
+heading line heights. Fixed artwork, layout breakpoints, control minimum
+sizes, and individual decoration dimensions can keep local values.
+
+Web `onAccent`, `onSuccess`, `onWarning` and `onInformation` primarily serve
+filled Alerts. Loader also uses selected semantic colour values for pixel
+effects. Component-level Button, Card and Field tokens intentionally cover
+their own surfaces. Native `focus`, `spacing.xl` and the `display` font slot
+are available to consumers and have no built-in native component use yet.
+
+### Native device verification
+
+The automated contrast matrix resolves the actual component styles through
+mocked React Native hosts. Check the built-in schemes on iOS and Android
+devices or simulators before claiming native visual verification. Cover
+white and black Button tones, filled and outline Cards, Badge variants,
+typography and text scaling, font fallback, elevation and shadow rendering,
+and a runtime scheme change. Exercise press feedback and system Reduce
+Motion on each platform. Review focus and announcements with VoiceOver and
+TalkBack where relevant.

@@ -1,3 +1,4 @@
+import { useNativeCardText } from "../Card/CardContext";
 import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
@@ -68,13 +69,14 @@ export const NativeText = forwardRef<ComponentRef<typeof RNText>, NativeTextProp
     ref,
   ) {
     const { colors, fonts, typeScale } = useNativeSwirskiTheme();
+    const { textColor, accented } = useNativeCardText();
     return (
       <RNText
         ref={ref}
         style={[
           sizeStyles[size],
           { fontSize: Number(sizeStyles[size].fontSize) * typeScale, lineHeight: Number(sizeStyles[size].lineHeight) * typeScale },
-          toneStyles(colors)[tone],
+          (tone === "default" || (accented && (tone === "muted" || tone === "subtle"))) && textColor ? { color: textColor } : toneStyles(colors)[tone],
           {
             ...weightStyles[weight],
             fontFamily: fonts[weight === "black" ? "bodyBlack" : weight === "bold" ? "bodyBold" : weight === "medium" ? "bodyMedium" : "body"],

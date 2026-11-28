@@ -66,8 +66,8 @@ function getButtonStyles({
             : normalizedTone === "red"
               ? colors.red
               : normalizedTone === "white"
-                ? colors.white
-                : colors.black,
+                ? colors.surface
+                : colors.ink,
       borderColor: colors.ink,
     },
     outline: {

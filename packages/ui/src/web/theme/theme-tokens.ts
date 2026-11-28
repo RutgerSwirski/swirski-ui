@@ -160,7 +160,7 @@ export type SwirskiThemeLayer = Partial<SwirskiThemeTokens> & {
     card?: Values<typeof cardVariables>;
     field?: Values<typeof fieldVariables>;
   };
-  cssVariables?: Record<`--${string}`, string>;
+  cssVariables?: Record<string, string>;
 };
 
 export type SwirskiTheme = SwirskiThemeLayer & {

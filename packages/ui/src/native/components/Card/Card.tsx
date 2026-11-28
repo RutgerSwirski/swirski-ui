@@ -10,7 +10,7 @@ import { Animated, Pressable } from "react-native";
 
 import type { NativeThemeColors } from "../../system/theme";
 import { usePressMotion } from "../../system/press-motion";
-import { NativeCardProvider, type NativeCardResolvedTextTone } from "./CardContext";
+import { NativeCardProvider, useNativeCardText, type NativeCardResolvedTextTone } from "./CardContext";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const pressSpring = { damping: 16, mass: 0.8, stiffness: 420 };
@@ -93,7 +93,15 @@ export const NativeCard = forwardRef<
   const canShowPressFeedback = interactive && !disabled;
   const { progress: pressProgress, animate, reduced } = usePressMotion(canShowPressFeedback, { ...pressSpring, stiffness: pressSpring.stiffness * stiffnessScale }, reduceMotion || theme.reduceMotion);
   const shadowOffset = shadowOffsets[size] * shadowScale;
-  const textTone = textToneForCard(tone);
+  const parentText = useNativeCardText();
+  const filled = variant !== "outline";
+  const textTone = filled ? textToneForCard(tone) : parentText.textTone;
+  const accented = filled
+    ? tone === "blue" || tone === "yellow" || tone === "black"
+    : parentText.accented;
+  const textColor = filled
+    ? tone === "blue" ? colors.onBlue : tone === "yellow" ? colors.onYellow : tone === "black" ? colors.surface : colors.ink
+    : parentText.textColor ?? colors.ink;
   const animatedFeedbackStyle = useMemo(
     () => ({
       transform: [
@@ -138,7 +146,7 @@ export const NativeCard = forwardRef<
   );
 
   return (
-    <NativeCardProvider value={{ textTone, textColor: tone === "blue" ? colors.onBlue : tone === "yellow" ? colors.onYellow : tone === "black" ? colors.surface : colors.ink }}>
+    <NativeCardProvider value={{ textTone, accented, textColor }}>
       <AnimatedPressable
         accessibilityRole={accessibilityRole ?? (onPress ? "button" : undefined)}
         disabled={disabled}

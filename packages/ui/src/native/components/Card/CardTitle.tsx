@@ -44,7 +44,7 @@ export const NativeCardTitle = forwardRef<
   ref,
 ) {
   const { colors, fonts, typeScale } = useNativeSwirskiTheme();
-  const { textTone: cardTextTone, textColor } = useNativeCardText();
+  const { textTone: cardTextTone, textColor, accented } = useNativeCardText();
   const resolvedTone = tone ?? cardTextTone;
 
   return (
@@ -59,7 +59,7 @@ export const NativeCardTitle = forwardRef<
         },
         sizeStyles[size],
         { fontSize: Number(sizeStyles[size].fontSize) * typeScale, lineHeight: Number(sizeStyles[size].lineHeight) * typeScale },
-        tone === undefined && textColor ? { color: textColor } : toneStyles(colors)[resolvedTone],
+        (tone === undefined || tone === "default" || (tone === "muted" && accented)) && textColor ? { color: textColor } : toneStyles(colors)[resolvedTone],
         variant === "plain" ? { textDecorationLine: "none" } : undefined,
         style,
       ]}

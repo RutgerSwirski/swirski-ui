@@ -3,8 +3,21 @@
 import { useCallback, useEffect, useId, useRef, useState, version } from "react";
 import {
   Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
-  Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip, swirskiThemePresets,
+  Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip, swirskiThemePresets, createSwirskiTheme, type SwirskiTheme, type SwirskiThemeTokens,
 } from "@swirski/ui";
+
+const legacyKey: string = "--sw-color-blue";
+type LegacyCssVariables = NonNullable<SwirskiTheme["cssVariables"]>;
+const legacyVariables: LegacyCssVariables = { [legacyKey]: "#56317d" };
+const legacyTheme: SwirskiTheme = createSwirskiTheme({
+  colorOnBlue: "#ffffff",
+  borderWidth: "3px",
+  cssVariables: legacyVariables,
+});
+const readLegacyVariable = (name: string) => legacyVariables[name];
+const legacyInkKey: keyof SwirskiThemeTokens = "colorInk";
+void readLegacyVariable;
+void legacyInkKey;
 
 export function CompatibilityProbe() {
   const id = useId();
@@ -50,6 +63,7 @@ export function CompatibilityProbe() {
     <SwirskiProvider colorScheme="light">
       <main data-ready={effectRuns > 0} data-react-version={version} data-effect-runs={effectRuns}>
         <h1>React compatibility</h1>
+        <SwirskiProvider theme={legacyTheme}><Button data-legacy-theme>Legacy theme probe</Button></SwirskiProvider>
         <SwirskiProvider theme={swirskiThemePresets.industrial} colorScheme="dark">
           <SwirskiProvider theme={{ components: { button: { radius: "7px" } } }}>
             <Button data-compat-theme>Hydrated theme probe</Button>

@@ -135,9 +135,9 @@ export type AccordionTriggerProps = {
 } & HTMLAttributes<HTMLElement>;
 
 const triggerSizeStyles: Record<AccordionSize, string> = {
-  sm: "px-4 py-3 text-sm",
-  md: "px-5 py-4",
-  lg: "px-6 py-5 text-lg",
+  sm: "px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-sm",
+  md: "px-[calc(5*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))]",
+  lg: "px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(5*var(--sw-spacing-unit,0.25rem))] text-lg",
 };
 
 export const AccordionTrigger = forwardRef<HTMLElement, AccordionTriggerProps>(
@@ -188,9 +188,9 @@ export type AccordionContentProps = {
 } & HTMLAttributes<HTMLDivElement>;
 
 const contentSizeStyles: Record<AccordionSize, string> = {
-  sm: "px-4 py-3 text-xs leading-5",
-  md: "px-5 py-4 text-sm leading-6",
-  lg: "px-6 py-5 text-base leading-7",
+  sm: "px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(3*var(--sw-spacing-unit,0.25rem))] text-xs leading-5",
+  md: "px-[calc(5*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))] text-sm leading-6",
+  lg: "px-[calc(6*var(--sw-spacing-unit,0.25rem))] py-[calc(5*var(--sw-spacing-unit,0.25rem))] text-base leading-7",
 };
 
 export const AccordionContent = forwardRef<

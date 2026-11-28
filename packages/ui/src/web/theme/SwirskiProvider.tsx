@@ -21,7 +21,7 @@ export function SwirskiProvider({ children, className, colorScheme, style, theme
     const cssVariables: NonNullable<SwirskiTheme["cssVariables"]> = {};
     for (const [name, value] of Object.entries(style ?? {})) {
       if (name.startsWith("--") && typeof value === "string") {
-        cssVariables[name as `--${string}`] = value;
+        cssVariables[name] = value;
       }
     }
     return { scheme, themes: [...(parent?.themes ?? []), ...(theme ? [theme] : []), { cssVariables }] };

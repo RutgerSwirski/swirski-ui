@@ -29,6 +29,13 @@ const sizeStyles: Record<NativeBadgeSize, TextStyle> = {
   lg: { fontSize: 16, lineHeight: 16, paddingHorizontal: 16, paddingVertical: 8 },
 };
 
+// Built-in themes use hex. Arbitrary native colours still keep the readable text treatment.
+function tint(color: string, alpha: number) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return "transparent";
+  const rgb = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
+  return `rgba(${rgb.join(", ")}, ${alpha})`;
+}
+
 export const NativeBadge = forwardRef<
   ComponentRef<typeof RNText>,
   NativeBadgeProps
@@ -57,16 +64,16 @@ export const NativeBadge = forwardRef<
     blue: { backgroundColor: colors.surface, color: colors.blueText },
     yellow: { backgroundColor: colors.surface, color: colors.ink },
     red: { backgroundColor: colors.surface, color: colors.redText },
-    white: { backgroundColor: "transparent", borderColor: colors.surface, color: colors.surface },
+    white: { backgroundColor: colors.surface, color: colors.ink },
     black: { backgroundColor: colors.surface, color: colors.ink },
   };
 
   const softToneStyles: Record<NativeBadgeTone, TextStyle> = {
-    blue: { backgroundColor: "rgba(0, 87, 255, 0.15)", color: colors.blueText },
-    yellow: { backgroundColor: "rgba(255, 212, 0, 0.35)", color: colors.ink },
-    red: { backgroundColor: "rgba(255, 49, 49, 0.15)", color: colors.redText },
-    white: { backgroundColor: "rgba(255, 255, 255, 0.25)", color: colors.surface },
-    black: { backgroundColor: "rgba(11, 11, 12, 0.1)", color: colors.ink },
+    blue: { backgroundColor: tint(colors.blue, 0.15), color: colors.blueText },
+    yellow: { backgroundColor: tint(colors.yellow, 0.35), color: colors.ink },
+    red: { backgroundColor: tint(colors.red, 0.15), color: colors.redText },
+    white: { backgroundColor: tint(colors.surface, 0.25), color: colors.ink },
+    black: { backgroundColor: tint(colors.ink, 0.1), color: colors.ink },
   };
 
   const variantToneStyles: Record<

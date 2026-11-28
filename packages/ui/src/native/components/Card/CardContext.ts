@@ -5,6 +5,7 @@ export type NativeCardResolvedTextTone = "default" | "inverted";
 const NativeCardContext = createContext<{
   textTone: NativeCardResolvedTextTone;
   textColor?: string;
+  accented?: boolean;
 }>({
   textTone: "default",
 });
