@@ -7,7 +7,9 @@ import {
   ReactNode,
   createContext,
   forwardRef,
+  useCallback,
   useContext,
+  useMemo,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
@@ -57,19 +59,20 @@ export function ToastProvider({
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
-  function addToast(toast: Omit<ToastItem, "id"> & { id?: string }) {
+  const addToast = useCallback<ToastContextValue["addToast"]>((toast) => {
     const id = toast.id ?? `${Date.now()}-${Math.random()}`;
     setToasts((currentToasts) => [...currentToasts, { ...toast, id }]);
-  }
+  }, []);
 
-  function removeToast(id: string) {
+  const removeToast = useCallback((id: string) => {
     setToasts((currentToasts) =>
       currentToasts.filter((toast) => toast.id !== id),
     );
-  }
+  }, []);
+  const context = useMemo(() => ({ toasts, addToast, removeToast }), [toasts, addToast, removeToast]);
 
   return (
-    <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+    <ToastContext.Provider value={context}>
       {children}
     </ToastContext.Provider>
   );

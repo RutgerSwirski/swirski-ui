@@ -1,24 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-/** Track a CSS media query. Returns the initial value until the browser checks it. */
-export function useMediaQuery(query: string, initialValue = false) {
-  const [matches, setMatches] = useState(initialValue);
+type Query = {
+  media: MediaQueryList;
+  listeners: Set<() => void>;
+  remove: () => void;
+};
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(query);
+const queries = new Map<string, Query>();
 
-    setMatches(mediaQuery.matches);
+function match(query: string) {
+  try {
+    return window.matchMedia?.(query);
+  } catch {
+    return undefined;
+  }
+}
 
-    const listener = (event: MediaQueryListEvent) => {
-      setMatches(event.matches);
+function subscribe(query: string, listener: () => void) {
+  let entry = queries.get(query);
+  if (!entry) {
+    const media = match(query);
+    if (!media) return () => {};
+    const listeners = new Set<() => void>();
+    const changed = () => listeners.forEach((notify) => notify());
+    const modern = typeof media.addEventListener === "function";
+    if (modern) media.addEventListener("change", changed);
+    else media.addListener?.(changed);
+    entry = {
+      media,
+      listeners,
+      remove: () => {
+        if (modern) media.removeEventListener("change", changed);
+        else media.removeListener?.(changed);
+      },
     };
+    queries.set(query, entry);
+  }
+  const { listeners, remove } = entry;
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) {
+      remove();
+      queries.delete(query);
+    }
+  };
+}
 
-    mediaQuery.addEventListener("change", listener);
-
-    return () => mediaQuery.removeEventListener("change", listener);
-  }, [query]);
-
-  return matches;
+/** Track a CSS media query. Returns the initial value on the server and during hydration. */
+export function useMediaQuery(query: string, initialValue = false) {
+  const listen = useCallback((listener: () => void) => subscribe(query, listener), [query]);
+  const snapshot = useCallback(() => queries.get(query)?.media.matches ?? initialValue, [query, initialValue]);
+  return useSyncExternalStore(listen, snapshot, () => initialValue);
 }

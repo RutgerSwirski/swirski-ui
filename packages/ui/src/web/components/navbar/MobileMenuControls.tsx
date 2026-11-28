@@ -34,6 +34,7 @@ export const MobileMenuTrigger = /* @__PURE__ */ namedComponent("MobileMenuTrigg
     className,
     label = "Open navigation menu",
     onClick,
+    disabled,
     variant: variantProp,
     size: sizeProp,
     tone: toneProp,
@@ -74,6 +75,7 @@ export const MobileMenuTrigger = /* @__PURE__ */ namedComponent("MobileMenuTrigg
       data-state={open ? "open" : "closed"}
       {...swirskiAttrs("mobile-menu-trigger", { size, tone, variant })}
       {...props}
+      {...(asChild ? disabled ? { "aria-disabled": true, tabIndex: -1 } : undefined : { disabled })}
     >
       {children ?? (
         <span aria-hidden="true" className="grid w-5 gap-1">
@@ -104,6 +106,7 @@ export const MobileMenuClose = /* @__PURE__ */ namedComponent("MobileMenuClose",
     children = "Close",
     className,
     onClick,
+    disabled,
     variant: variantProp,
     size: sizeProp,
     tone: toneProp,
@@ -139,6 +142,7 @@ export const MobileMenuClose = /* @__PURE__ */ namedComponent("MobileMenuClose",
       type={asChild ? undefined : "button"}
       {...swirskiAttrs("mobile-menu-close", { size, tone, variant })}
       {...props}
+      {...(asChild ? disabled ? { "aria-disabled": true, tabIndex: -1 } : undefined : { disabled })}
     >
       {children}
     </Component>

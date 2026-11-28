@@ -74,12 +74,14 @@ async function verify(browser, url, { major, expectedVersion, hydrated, strictRe
     if (["error", "warning"].includes(message.type()) && versionWarning.test(message.text())) warnings.push(message.text());
   });
   page.on("pageerror", (error) => warnings.push(error.message));
+  await page.addInitScript(() => localStorage.setItem("swirski-compat-value", "5"));
   try {
     const response = await page.goto(url);
     assert.ok(response?.ok());
     const html = await response.text();
     const serverId = html.match(/<output data-hydration-id="">([^<]+)<\/output>/)?.[1];
     assert.equal(Boolean(serverId), hydrated, `Unexpected SSR markup at ${url}`);
+    if (hydrated) assert.match(html, /<output data-hydration-storage="">0<\/output>/);
     const main = page.locator('main[data-ready="true"]');
     await main.waitFor();
     const runtime = await main.getAttribute("data-react-version");
@@ -108,6 +110,9 @@ async function verify(browser, url, { major, expectedVersion, hydrated, strictRe
       return [style.backgroundColor, style.color, style.borderTopWidth];
     }), ["rgb(86, 49, 125)", "rgb(255, 255, 255)", "3px"]);
     const button = (name) => page.getByRole("button", { name, exact: true });
+    await page.locator("[data-hydration-storage]").getByText("5", { exact: true }).waitFor();
+    await button("Batch state changes").click();
+    await page.locator("[data-batched-state]").getByText("2", { exact: true }).waitFor();
     const link = page.getByRole("link", { name: "Composed link" });
     assert.equal(await link.getAttribute("data-swirski-component"), "button");
     await link.click();

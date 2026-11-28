@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, version } from "react";
 import {
   Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
-  Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip, swirskiThemePresets, createSwirskiTheme, type SwirskiTheme, type SwirskiThemeTokens,
+  Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip, swirskiThemePresets, createSwirskiTheme, type SwirskiTheme, type SwirskiThemeTokens, useControllableState, useLocalStorage,
 } from "@swirski/ui";
 
 const legacyKey: string = "--sw-color-blue";
@@ -21,6 +21,8 @@ void legacyInkKey;
 
 export function CompatibilityProbe() {
   const id = useId();
+  const [batched, setBatched] = useControllableState({ defaultValue: 0 });
+  const [stored] = useLocalStorage("swirski-compat-value", 0);
   const [effectRuns, setEffectRuns] = useState(0);
   const [showLink, setShowLink] = useState(true);
   const [refReport, setRefReport] = useState("");
@@ -75,6 +77,9 @@ export function CompatibilityProbe() {
           <FieldDescription>Hydrated field description</FieldDescription>
         </Field>
         <output data-hydration-id="">{id}</output>
+        <output data-hydration-storage="">{stored}</output>
+        <output data-batched-state="">{batched}</output>
+        <Button onClick={() => { setBatched((n) => n + 1); setBatched((n) => n + 1); }}>Batch state changes</Button>
         {showLink && (
           <>
             <Button asChild ref={composedRef} onClick={() => events.current.push("slot")}>

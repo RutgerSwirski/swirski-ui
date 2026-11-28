@@ -171,7 +171,7 @@ export const Button = /* @__PURE__ */ namedComponent("Button", () => forwardRef<
     className: styles,
   };
 
-  const blockActivation = (event: MouseEvent<HTMLElement>) => {
+  const blockActivation = (event: Pick<MouseEvent, "preventDefault" | "stopPropagation">) => {
     event.preventDefault();
     event.stopPropagation();
   };
@@ -180,6 +180,9 @@ export const Button = /* @__PURE__ */ namedComponent("Button", () => forwardRef<
     tabIndex: -1,
     onClickCapture: blockActivation,
     onAuxClickCapture: blockActivation,
+    onKeyDownCapture: (event: { key: string } & Parameters<typeof blockActivation>[0]) => {
+      if (event.key === "Enter" || event.key === " ") blockActivation(event);
+    },
   };
 
   if (asChild) {
@@ -203,8 +206,8 @@ export const Button = /* @__PURE__ */ namedComponent("Button", () => forwardRef<
   }
 
   const Component = (as ?? (href ? "a" : "button")) as ElementType;
-  const isLink = Component === "a" || Boolean(href);
-  const disabledProps = isLink
+  const usesNativeDisabled = Component === "button" || Component === "input";
+  const disabledProps = !usesNativeDisabled
     ? (disabled ? disabledLinkProps : undefined)
     : { disabled: disabled || undefined };
   return <Component {...componentProps} {...disabledProps}>{content(children)}</Component>;

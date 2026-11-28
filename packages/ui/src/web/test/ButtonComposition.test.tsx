@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { expect, it, vi } from "vitest";
@@ -105,4 +105,36 @@ it("preserves callback ref cleanup in React 19", () => {
   unmount();
   expect(cleanup).toHaveBeenCalledOnce();
   expect(forwarded.current).toBeNull();
+});
+
+it("preserves loading and disabled status over slotted child props", () => {
+  const onClick = vi.fn();
+  render(<Button asChild loading><a href="#next" aria-busy={false} data-loading="false" tabIndex={0} onClick={onClick}>Next</a></Button>);
+  const button = screen.getByRole("link", { name: "Next" });
+  expect(button).toHaveAttribute("aria-busy", "true");
+  expect(button).toHaveAttribute("aria-disabled", "true");
+  expect(button).toHaveAttribute("data-loading", "");
+  expect(button).toHaveAttribute("tabindex", "-1");
+  fireEvent.click(button);
+  expect(onClick).not.toHaveBeenCalled();
+});
+
+it("blocks keyboard activation after a focused slotted link becomes disabled", () => {
+  const activate = vi.fn();
+  const example = (disabled: boolean) => (
+    <>
+      <Button asChild disabled={disabled}>
+        <a href="#action" onKeyDown={activate}>Action link</a>
+      </Button>
+      <button type="button">Next</button>
+    </>
+  );
+  const { rerender } = render(example(false));
+  const link = screen.getByRole("link", { name: "Action link" });
+  link.focus();
+  rerender(example(true));
+  expect(link).toHaveFocus();
+  fireEvent.keyDown(link, { key: "Enter" });
+  expect(activate).not.toHaveBeenCalled();
+  expect(link).toHaveAttribute("tabindex", "-1");
 });

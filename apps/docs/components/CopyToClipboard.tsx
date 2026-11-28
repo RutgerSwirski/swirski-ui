@@ -58,24 +58,25 @@ export default function CopyToClipboard({
   copiedLabel = "Copied",
   className = "",
 }: CopyToClipboardProps) {
-  const { copied, copy } = useClipboard();
+  const { copied, copy, error } = useClipboard();
+  const feedback = copied ? copiedLabel : error ? "Copy failed" : label;
 
   async function handleCopy() {
-    await copy(value);
+    await copy(value).catch(() => {});
   }
 
   return (
     <span className={className}>
-      <Tooltip content={copied ? copiedLabel : label}>
+      <Tooltip content={feedback}>
         <button
-          aria-label={copied ? copiedLabel : label}
+          aria-label={feedback}
           aria-live="polite"
           className="grid size-11 place-items-center border-4 border-docs-ink bg-[#FFD400] text-black shadow-[4px_4px_0_var(--sw-color-shadow)] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
           onClick={handleCopy}
           type="button"
         >
           {copied ? <CopiedIcon /> : <CopyIcon />}
-          <span className="sr-only">{copied ? copiedLabel : label}</span>
+          <span className="sr-only">{feedback}</span>
         </button>
       </Tooltip>
     </span>

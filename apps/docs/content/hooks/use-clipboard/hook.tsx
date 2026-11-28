@@ -15,8 +15,8 @@ export const useClipboardHookDoc: HookDoc = {
   importCode: `import { useClipboard } from "@swirski/ui";`,
   usageCode: `const clipboard = useClipboard();
 
-<Button onClick={() => clipboard.copy("pnpm add @swirski/ui")}>
-  {clipboard.copied ? "Copied" : "Copy"}
+<Button onClick={() => { void clipboard.copy("pnpm add @swirski/ui").catch(() => {}); }}>
+  {clipboard.error ? "Copy failed" : clipboard.copied ? "Copied" : "Copy"}
 </Button>`,
   preview: (
     <Card interactive={false} className="max-w-md bg-white">
@@ -45,7 +45,7 @@ export const useClipboardHookDoc: HookDoc = {
     {
       name: "copy",
       type: "(value: string) => Promise<void>",
-      description: "Copies text to the clipboard.",
+      description: "Copies text and rejects on failure. Each success restarts copied feedback.",
     },
     { name: "error", type: "Error | null", description: "Last copy error." },
     {

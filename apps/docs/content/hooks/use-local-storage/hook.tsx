@@ -9,12 +9,12 @@ import type { HookDoc } from "../../types";
 export const useLocalStorageHookDoc: HookDoc = {
   slug: "use-local-storage",
   title: "useLocalStorage",
-  description: "Persists React state in localStorage with serializer hooks.",
+  description: "Persists React state and synchronizes a key across hooks and tabs.",
   category: "Hooks",
   importCode: `import { useLocalStorage } from "@swirski/ui";`,
   usageCode: `const [cursor, setCursor, clearCursor] = useLocalStorage(
-  "swirski-cursor",
-  "bolt",
+  "docs-display-preference",
+  "default",
 );`,
   preview: (
     <Card interactive={false} className="max-w-md bg-[#FFD400]">
@@ -55,18 +55,18 @@ export const useLocalStorageHookDoc: HookDoc = {
       name: "value",
       type: "T",
       description:
-        "Current state, initialized from defaultValue and then hydrated from localStorage.",
+        "Uses defaultValue during SSR and hydration, then reads the current key.",
     },
     {
       name: "setValue",
       type: "Dispatch<SetStateAction<T>>",
-      description: "Updates React state and persists the serialized value.",
+      description: "Updates local state immediately and shares serialized values with other hooks on the same key.",
     },
     {
       name: "removeValue",
       type: "() => void",
       description:
-        "Removes the stored item and resets state to defaultValue.",
+        "Clears the key and restores each consumer’s default. Storage restrictions do not throw.",
     },
   ],
 };

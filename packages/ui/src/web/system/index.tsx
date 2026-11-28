@@ -138,14 +138,25 @@ function mergeSlotProps(
   const ariaDisabled = [slotProps["aria-disabled"], childProps["aria-disabled"]]
     .some((value) => value === true || value === "true");
   if (ariaDisabled) {
-    const blockActivation: NonNullable<HTMLAttributes<HTMLElement>["onClickCapture"]> = (event) => {
+    const blockActivation = (event: { preventDefault: () => void; stopPropagation: () => void }) => {
       event.preventDefault();
       event.stopPropagation();
     };
     mergedProps["aria-disabled"] = true;
+    if (slotProps.tabIndex === -1) mergedProps.tabIndex = -1;
+    const onKeyDownCapture = mergedProps.onKeyDownCapture;
+    mergedProps.onKeyDownCapture = (event) => {
+      if (event.key === "Enter" || event.key === " ") blockActivation(event);
+      else onKeyDownCapture?.(event);
+    };
     mergedProps.onClickCapture = blockActivation;
     mergedProps.onAuxClickCapture = blockActivation;
   }
+  if (slotProps["aria-busy"] === true || slotProps["aria-busy"] === "true") {
+    mergedProps["aria-busy"] = true;
+  }
+  const loading = (slotProps as { "data-loading"?: string })["data-loading"];
+  if (loading === "") Object.assign(mergedProps, { "data-loading": loading });
 
   return {
     ...mergedProps,

@@ -9,7 +9,7 @@ import {
   InputField, Loader, Skeleton, Popover, PopoverContent, PopoverTrigger, RadioGroup, Select,
   MobileMenu, MobileMenuClose, MobileMenuContent, MobileMenuTrigger,
   Slider, SwirskiProvider, Switch, Tabs, TabsContent, TabsList, TabsTrigger,
-  ThemeToggle, Tooltip,
+  ThemeToggle, Tooltip, useLocalStorage,
 } from "@swirski/ui";
 
 const options = [{ value: "blue", label: "Blue" }, { value: "red", label: "Red" }];
@@ -24,6 +24,43 @@ function Menu() {
         <DropdownMenuItem>Rename</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+function StorageProbe() {
+  const [count, setCount, reset] = useLocalStorage("swirski-fixture-count", 0);
+  const [peer] = useLocalStorage("swirski-fixture-count", 0);
+  return (
+    <section aria-label="Storage state checks">
+      <Button onClick={() => { setCount((count) => count + 1); setCount((count) => count + 1); }}>Increment storage twice</Button>
+      <Button onClick={reset}>Reset storage</Button>
+      <output data-storage-count>{count}</output>
+      <output data-storage-peer>{peer}</output>
+    </section>
+  );
+}
+
+function NativeStateProbe() {
+  const [requests, setRequests] = useState(0);
+  return (
+    <section aria-label="Native control state checks">
+      <Accordion>
+        <AccordionItem name="native-fixture" defaultOpen>
+          <AccordionTrigger>First grouped item</AccordionTrigger>
+          <AccordionContent>First grouped details</AccordionContent>
+        </AccordionItem>
+        <AccordionItem name="native-fixture">
+          <AccordionTrigger>Second grouped item</AccordionTrigger>
+          <AccordionContent>Second grouped details</AccordionContent>
+        </AccordionItem>
+        <AccordionItem name="native-fixture" open={false} onOpenChange={() => setRequests((n) => n + 1)}>
+          <AccordionTrigger>Controlled grouped item</AccordionTrigger>
+          <AccordionContent>Controlled grouped details</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <output data-native-requests>{requests}</output>
+      <Checkbox label="Controlled mixed input" checked={false} indeterminate onChange={() => {}} />
+    </section>
   );
 }
 
@@ -102,6 +139,8 @@ export function InteractionProbe({ initiallyOpen = false, siblings = false }) {
           <TabsContent value="one">First tab</TabsContent>
           <TabsContent value="two">Second tab</TabsContent>
         </Tabs>
+        <NativeStateProbe />
+        <StorageProbe />
         <Checkbox label="Accept terms" />
         <Switch label="Notifications" />
         <ThemeToggle colorScheme={scheme} onColorSchemeChange={setScheme} />

@@ -77,3 +77,16 @@ it("keeps the latest preference event and lets an app opt into static feedback",
   rerender({ reduceMotion: false });
   expect(result.current.reduced).toBe(false);
 });
+
+it("shares the native subscription and keeps it until the last control unmounts", () => {
+  const first = renderHook(() => usePressMotion(true, spring));
+  const second = renderHook(() => usePressMotion(true, spring));
+  expect(addEventListener).toHaveBeenCalledOnce();
+  expect(AccessibilityInfo.isReduceMotionEnabled).toHaveBeenCalledOnce();
+  first.unmount();
+  expect(remove).not.toHaveBeenCalled();
+  act(() => changePreference(false));
+  expect(second.result.current.reduced).toBe(false);
+  second.unmount();
+  expect(remove).toHaveBeenCalledOnce();
+});

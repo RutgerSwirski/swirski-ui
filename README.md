@@ -410,6 +410,12 @@ pnpm test:react-compatibility        # both React releases
 pnpm test:react-compatibility 18     # only React 18
 ```
 
+### Hooks and migration
+
+See the [hook reliability audit](docs/hooks-and-state-audit.md) for state,
+subscription and error contracts and the [2.0 migration guide](docs/migration-2.0.md)
+for changes to component usage and distribution.
+
 ### Package performance and Server Components
 
 Use the root import for named components and import the stylesheet once.

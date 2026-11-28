@@ -1,18 +1,56 @@
 "use client";
 
-import {
-  Dispatch,
-  SetStateAction,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { Dispatch, SetStateAction, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type UseLocalStorageOptions<T> = {
   serialize?: (value: T) => string;
   deserialize?: (value: string) => T;
 };
+
+type Listener = (raw: string | null) => void;
+const subscriptions = new Map<string, Set<Listener>>();
+const useCommitEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function storage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+function read(key: string) {
+  try {
+    return storage()?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function publish(key: string, raw: string | null, origin?: Listener) {
+  for (const listener of subscriptions.get(key) ?? []) {
+    if (listener !== origin) listener(raw);
+  }
+}
+
+function onStorage(event: StorageEvent) {
+  const local = storage();
+  if (!local || event.storageArea !== local) return;
+  if (event.key !== null) publish(event.key, event.newValue);
+  else for (const key of subscriptions.keys()) publish(key, null);
+}
+
+function subscribe(key: string, listener: Listener) {
+  if (!subscriptions.size) window.addEventListener("storage", onStorage);
+  const listeners = subscriptions.get(key) ?? new Set<Listener>();
+  subscriptions.set(key, listeners);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) subscriptions.delete(key);
+    if (!subscriptions.size) window.removeEventListener("storage", onStorage);
+  };
+}
 
 /** Persist a value in browser storage. Returns the value, setter, and reset action. */
 export function useLocalStorage<T>(
@@ -22,84 +60,68 @@ export function useLocalStorage<T>(
 ): [T, Dispatch<SetStateAction<T>>, () => void] {
   const serialize = options.serialize ?? JSON.stringify;
   const deserialize = options.deserialize ?? JSON.parse;
-  const [value, setValue] = useState(defaultValue);
-  const defaultValueRef = useRef(defaultValue);
-  const deserializeRef = useRef(deserialize);
-  const serializeRef = useRef(serialize);
-  const valueRef = useRef(value);
+  const [state, setState] = useState({ key, value: defaultValue });
+  const current = useRef(state);
+  const config = useRef({ key, defaultValue, serialize, deserialize });
 
-  defaultValueRef.current = defaultValue;
-  deserializeRef.current = deserialize;
-  serializeRef.current = serialize;
-  valueRef.current = value;
+  useCommitEffect(() => {
+    config.current = { key, defaultValue, serialize, deserialize };
+  }, [key, defaultValue, serialize, deserialize]);
 
-  useEffect(() => {
-    try {
-      const storedValue = window.localStorage.getItem(key);
-
-      const nextValue =
-        storedValue === null
-          ? defaultValueRef.current
-          : deserializeRef.current(storedValue);
-      valueRef.current = nextValue;
-      setValue(nextValue);
-    } catch {
-      valueRef.current = defaultValueRef.current;
-      setValue(defaultValueRef.current);
-    }
-
-    const handleStorage = (event: StorageEvent) => {
-      if (event.storageArea !== window.localStorage || event.key !== key) {
-        return;
-      }
-
-      try {
-        const nextValue =
-          event.newValue === null
-            ? defaultValueRef.current
-            : deserializeRef.current(event.newValue);
-        valueRef.current = nextValue;
-        setValue(nextValue);
-      } catch {
-        valueRef.current = defaultValueRef.current;
-        setValue(defaultValueRef.current);
-      }
-    };
-
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+  const commit = useCallback((value: T) => {
+    current.current = { key, value };
+    setState(current.current);
   }, [key]);
 
-  const setStoredValue = useCallback<Dispatch<SetStateAction<T>>>(
-    (nextValue) => {
-      const resolvedValue =
-        typeof nextValue === "function"
-          ? (nextValue as (previousValue: T) => T)(valueRef.current)
-          : nextValue;
-
-      valueRef.current = resolvedValue;
-      setValue(resolvedValue);
-
+  const receive = useCallback((raw: string | null) => {
+    const { defaultValue, deserialize } = config.current;
+    let value = defaultValue;
+    if (raw !== null) {
       try {
-        window.localStorage.setItem(
-          key,
-          serializeRef.current(resolvedValue),
-        );
+        value = deserialize(raw);
       } catch {
-        // Keep local React state usable when storage is unavailable.
+        // A corrupt or incompatible value does not overwrite storage.
       }
-    },
-    [key],
-  );
+    }
+    commit(value);
+  }, [commit]);
+
+  useCommitEffect(() => {
+    const unsubscribe = subscribe(key, receive);
+    receive(read(key));
+    return unsubscribe;
+  }, [key, receive]);
+
+  const setStoredValue = useCallback<Dispatch<SetStateAction<T>>>((nextValue) => {
+    if (config.current.key !== key) return;
+    const previous = current.current.key === key ? current.current.value : config.current.defaultValue;
+    const resolved = typeof nextValue === "function" ? (nextValue as (value: T) => T)(previous) : nextValue;
+    commit(resolved);
+    let raw: string;
+    try {
+      raw = config.current.serialize(resolved);
+      if (typeof raw !== "string") return;
+    } catch {
+      return;
+    }
+    try {
+      storage()?.setItem(key, raw);
+    } catch {
+      // Same-tab consumers can still use the value if persistence fails.
+    }
+    publish(key, raw, receive);
+  }, [key, commit, receive]);
 
   const removeValue = useCallback(() => {
+    if (config.current.key !== key) return;
     try {
-      window.localStorage.removeItem(key);
-    } finally {
-      valueRef.current = defaultValueRef.current;
-      setValue(defaultValueRef.current);
+      storage()?.removeItem(key);
+    } catch {
+      // Reset local state even without browser storage.
     }
-  }, [key]);
+    receive(null);
+    publish(key, null, receive);
+  }, [key, receive]);
 
-  return [value, setStoredValue, removeValue];
+  return [state.key === key ? state.value : defaultValue, setStoredValue, removeValue];
 }

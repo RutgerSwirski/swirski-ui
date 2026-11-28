@@ -28,3 +28,8 @@ describe("isPathnameActive", () => {
     expect(isPathnameActive("/", "/components")).toBe(false);
   });
 });
+
+it("treats malformed absolute URLs as a non-match", () => {
+  expect(isPathnameActive("/components", "https://[invalid")).toBe(false);
+  expect(isPathnameActive("https://[invalid", "/")).toBe(false);
+});

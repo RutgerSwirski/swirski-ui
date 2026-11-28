@@ -201,3 +201,17 @@ function invalidRefExamples() {
   return [invalidDefault, invalidExplicit];
 }
 void invalidRefExamples;
+
+it("requests each controlled summary activation without waiting for coalesced native toggle events", () => {
+  const onOpenChange = vi.fn();
+  const { getByText } = render(
+    <AccordionItem open={false} onOpenChange={onOpenChange}>
+      <AccordionTrigger>Controlled summary</AccordionTrigger>
+    </AccordionItem>,
+  );
+  const summary = getByText("Controlled summary");
+  fireEvent.click(summary);
+  fireEvent.click(summary);
+  expect(onOpenChange.mock.calls).toEqual([[true], [true]]);
+  expect(summary.closest("details")).not.toHaveAttribute("open");
+});

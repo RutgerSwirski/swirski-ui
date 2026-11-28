@@ -36,7 +36,7 @@ export const useControllableStateHookDoc: HookDoc = {
     {
       name: "onChange",
       type: "(value: T) => void",
-      description: "Called when the setter resolves a value.",
+      description: "Called synchronously for every setter invocation, including identical requests.",
     },
   ],
   returns: [
@@ -49,7 +49,7 @@ export const useControllableStateHookDoc: HookDoc = {
       name: "setValue",
       type: "Dispatch<SetStateAction<T>>",
       description:
-        "Updates internal state or calls onChange with the resolved value.",
+        "Uncontrolled functional updates accumulate. Controlled requests read the last committed prop.",
     },
   ],
 };

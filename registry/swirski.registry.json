@@ -13,7 +13,7 @@
     { "name": "card", "category": "cards", "description": "Framed content block.", "source": "packages/ui/src/components/card" },
     { "name": "checkbox", "category": "forms", "description": "Native checkbox with Swirski mark.", "source": "packages/ui/src/components/checkbox" },
     { "name": "container", "category": "layout", "description": "Centered page width helper.", "source": "packages/ui/src/components/container" },
-    { "name": "cursor", "category": "interaction", "description": "Custom cursor provider and picker.", "source": "packages/ui/src/components/cursor" },
+    { "name": "cursor", "category": "interaction", "description": "Custom cursor provider and picker.", "source": "packages/ui/src/components/cursor", "dependencies": ["use-reduced-motion"] },
     { "name": "diagonal-lines", "category": "backgrounds", "description": "Diagonal stripe background primitive.", "source": "packages/ui/src/components/diagonal-lines" },
     { "name": "dialog", "category": "interaction", "description": "Modal overlay primitive.", "source": "packages/ui/src/components/dialog", "dependencies": ["use-portal-root", "use-controllable-state"] },
     { "name": "dot-grid", "category": "backgrounds", "description": "Dot grid background primitive.", "source": "packages/ui/src/components/dot-grid" },

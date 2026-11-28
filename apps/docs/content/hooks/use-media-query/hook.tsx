@@ -4,7 +4,7 @@ import type { HookDoc } from "../../types";
 export const useMediaQueryHookDoc: HookDoc = {
   slug: "use-media-query",
   title: "useMediaQuery",
-  description: "Tracks a CSS media query in React state.",
+  description: "Tracks a CSS media query and shares the browser listener with identical queries.",
   category: "Hooks",
   importCode: `import { useMediaQuery } from "@swirski/ui";`,
   usageCode: `const isDesktop = useMediaQuery("(min-width: 1024px)");`,
@@ -20,7 +20,7 @@ export const useMediaQueryHookDoc: HookDoc = {
       name: "initialValue",
       type: "boolean",
       defaultValue: "false",
-      description: "Initial value before the browser runs the query.",
+      description: "Fallback during SSR, hydration and when matchMedia is unavailable.",
     },
   ],
   returns: [

@@ -19,7 +19,8 @@ const tabColors = (tab) => tab.evaluate((element) => {
 const focused = (locator) => locator.and(locator.page().locator(":focus")).waitFor();
 
 export async function verifyInteractions(browser, url, name) {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   page.setDefaultTimeout(7000);
   const role = (kind, name) => page.getByRole(kind, { name, exact: true });
   const press = (key) => page.keyboard.press(key);
@@ -156,6 +157,37 @@ export async function verifyInteractions(browser, url, name) {
     await secondTab.hover();
     assert.deepEqual(await tabColors(secondTab), ["rgb(11, 11, 12)", "rgb(255, 212, 0)"]);
 
+    const summary = (name) => page.locator("summary").filter({ hasText: name });
+    await summary("Second grouped item").press("Enter");
+    await page.getByText("Second grouped details", { exact: true }).waitFor();
+    await page.getByText("First grouped details", { exact: true }).waitFor({ state: "hidden" });
+    await summary("Controlled grouped item").press("Space");
+    await page.locator("[data-native-requests]").getByText("1", { exact: true }).waitFor();
+    assert.ok(await page.getByText("Second grouped details", { exact: true }).isVisible());
+    assert.equal(await page.getByText("Controlled grouped details", { exact: true }).isVisible(), false);
+    const mixed = role("checkbox", "Controlled mixed input");
+    await mixed.press("Space");
+    assert.deepEqual(await mixed.evaluate(({ checked, indeterminate }) => [checked, indeterminate]), [false, true]);
+
+    const observer = await context.newPage();
+    try {
+      await observer.goto(`${url}?interactions`);
+      const observe = (targetPage, value) => targetPage.locator("[data-storage-peer]").getByText(value, { exact: true }).waitFor();
+      await observe(observer, "0");
+      await page.bringToFront();
+      await role("button", "Increment storage twice").click();
+      await observe(page, "2");
+      await observe(observer, "2");
+      await observer.evaluate(() => localStorage.clear());
+      await observe(page, "0");
+      await role("button", "Increment storage twice").click();
+      await role("button", "Reset storage").click();
+      await observe(observer, "0");
+      assert.equal(await page.evaluate(() => localStorage.getItem("swirski-fixture-count")), null);
+    } finally {
+      await observer.close();
+    }
+
     if (name === "chromium") {
       await page.emulateMedia({ forcedColors: "active" });
       await page.goto(`${url}?interactions`);
@@ -177,7 +209,7 @@ const focused = document.activeElement;
       await page.waitForFunction(() => getComputedStyle(document.activeElement).outlineStyle === "solid");
     }
   } finally {
-    await page.close();
+    await context.close();
   }
 
   const mobile = await browser.newPage({ hasTouch: true, viewport: { width: 375, height: 700 } });
