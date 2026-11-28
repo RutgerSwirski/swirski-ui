@@ -79,7 +79,7 @@ export function useOverlayLayer(options: LayerOptions) {
   const { open, contentRef, rootRef, modal } = options;
 
   useEffect(() => {
-    const owner = contentRef.current?.ownerDocument;
+    const owner = (contentRef.current ?? rootRef?.current)?.ownerDocument;
     const view = owner?.defaultView;
     if (!open || !owner || !view) return;
 

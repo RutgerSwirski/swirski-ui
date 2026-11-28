@@ -68,7 +68,7 @@ export const MobileMenuTrigger = /* @__PURE__ */ namedComponent("MobileMenuTrigg
         onClick?.(event);
 
         if (!event.defaultPrevented) {
-          setOpen(!open);
+          setOpen((current) => !current);
         }
       }}
       type={asChild ? undefined : "button"}

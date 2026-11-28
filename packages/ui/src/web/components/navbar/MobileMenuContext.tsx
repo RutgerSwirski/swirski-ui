@@ -1,7 +1,7 @@
 "use client";
 
 import { useControllableState } from "../../hooks/use-controllable-state/useControllableState";
-import type { ReactNode } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { createContext, useContext, useId } from "react";
 import { useNavbarStyles } from "./Navbar";
 import type { NavbarSize, NavbarTone, NavbarVariant } from "./Navbar";
@@ -12,7 +12,7 @@ type MobileMenuContextValue = {
   size: NavbarSize;
   tone: NavbarTone;
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: Dispatch<SetStateAction<boolean>>;
 };
 
 const MobileMenuContext = /* @__PURE__ */ createContext<MobileMenuContextValue | null>(null);

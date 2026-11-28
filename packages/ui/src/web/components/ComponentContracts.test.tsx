@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { expect, it, vi } from "vitest";
 import { Accordion, AccordionItem, AccordionTrigger } from "./accordion";
@@ -8,7 +8,7 @@ import { Card, CardContent, CardTitle } from "./card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./dialog";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "./drawer";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
-import { Navbar, NavbarLink } from "./navbar";
+import { MobileMenu, MobileMenuTrigger, Navbar, NavbarLink } from "./navbar";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
@@ -214,4 +214,37 @@ it("requests each controlled summary activation without waiting for coalesced na
   fireEvent.click(summary);
   expect(onOpenChange.mock.calls).toEqual([[true], [true]]);
   expect(summary.closest("details")).not.toHaveAttribute("open");
+});
+
+it("registers an initially open dropdown before the portal host mounts", async () => {
+  const change = vi.fn();
+  render(
+    <DropdownMenu defaultOpen onOpenChange={change}>
+      <DropdownMenuTrigger>Initial actions</DropdownMenuTrigger>
+      <DropdownMenuContent><DropdownMenuItem>Action</DropdownMenuItem></DropdownMenuContent>
+    </DropdownMenu>,
+  );
+  const item = await screen.findByRole("menuitem", { name: "Action" });
+  fireEvent.keyDown(item, { key: "Escape" });
+  expect(change).toHaveBeenCalledWith(false);
+  expect(screen.queryByRole("menu")).toBeNull();
+});
+
+it("toggles each uncontrolled disclosure from the latest queued state", () => {
+  const change = vi.fn();
+  render(<>
+    <DropdownMenu onOpenChange={change}><DropdownMenuTrigger>Actions</DropdownMenuTrigger></DropdownMenu>
+    <Popover onOpenChange={change}><PopoverTrigger>Filters</PopoverTrigger></Popover>
+    <MobileMenu onOpenChange={change}><MobileMenuTrigger>Navigation</MobileMenuTrigger></MobileMenu>
+  </>);
+  for (const name of ["Actions", "Filters", "Navigation"]) {
+    change.mockClear();
+    const trigger = screen.getByRole("button", { name });
+    act(() => {
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+    });
+    expect(change.mock.calls).toEqual([[true], [false]]);
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  }
 });
