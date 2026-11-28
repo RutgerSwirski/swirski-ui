@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Accordion, AccordionItem, AccordionTrigger, AccordionContent, Button, Card,
   Checkbox, CursorPicker, CursorProvider, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
@@ -163,5 +164,36 @@ export function InteractionProbe({ initiallyOpen = false, siblings = false }) {
         </div>
       </main>
     </SwirskiProvider>
+  );
+}
+
+export function ShadowModalProbe({ drawer = false }) {
+  const Modal = drawer ? Drawer : Dialog;
+  const Trigger = drawer ? DrawerTrigger : DialogTrigger;
+  const Content = drawer ? DrawerContent : DialogContent;
+  const Title = drawer ? DrawerTitle : DialogTitle;
+  const [shadow, setShadow] = useState<ShadowRoot | null>(null);
+  const mount = useCallback((host: HTMLDivElement | null) => {
+    if (host) setShadow(host.shadowRoot ?? host.attachShadow({ mode: "open" }));
+  }, []);
+
+  return (
+    <>
+      <button data-document-background>Document background</button>
+      <div data-shadow-modal-host ref={mount} />
+      {shadow && createPortal(
+        <SwirskiProvider>
+          <Modal>
+            <Trigger data-shadow-modal-trigger>Open shadow modal</Trigger>
+            <Content>
+              <Title>Shadow modal</Title>
+              <button type="button">First shadow action</button>
+              <button type="button">Last shadow action</button>
+            </Content>
+          </Modal>
+        </SwirskiProvider>,
+        shadow,
+      )}
+    </>
   );
 }

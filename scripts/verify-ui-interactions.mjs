@@ -188,6 +188,53 @@ export async function verifyInteractions(browser, url, name) {
       await observer.close();
     }
 
+    for (const variant of ["dialog", "drawer"]) {
+      await page.goto(`${url}?interactions=shadow-${variant}`);
+      const host = page.locator("[data-shadow-modal-host]");
+      const shadowTrigger = host.locator("[data-shadow-modal-trigger]");
+      await shadowTrigger.press("Enter");
+      const dialog = host.locator('[role="dialog"]');
+      await dialog.waitFor();
+      const outside = page.locator("[data-document-background]");
+      await page.waitForFunction(() => document.body.style.overflow === "hidden");
+      assert.equal(await host.evaluate((element) => Boolean(element.closest("[inert]"))), false,
+        "The active modal's shadow host must stay interactive");
+      assert.notEqual(await outside.getAttribute("inert"), null);
+      assert.notEqual(await shadowTrigger.getAttribute("inert"), null);
+
+      await host.evaluate((element) => {
+        const late = document.createElement("button");
+        late.textContent = "Late shadow background";
+        late.dataset.lateShadow = "";
+        element.shadowRoot.append(late);
+      });
+      await host.locator("[data-late-shadow][inert]").waitFor({ state: "attached" });
+
+      const first = role("button", "First shadow action");
+      const last = role("button", "Last shadow action");
+      await focused(first);
+      await outside.evaluate((element) => element.focus());
+      await focused(first);
+      await press("Shift+Tab");
+      await focused(last);
+      await press("Tab");
+      await focused(first);
+
+      await press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(shadowTrigger);
+      assert.equal(await outside.getAttribute("inert"), null);
+      assert.equal(await shadowTrigger.getAttribute("inert"), null);
+      assert.equal(await host.locator("[data-late-shadow]").getAttribute("inert"), null);
+      assert.equal(await page.evaluate(() => document.body.style.overflow), "");
+
+      await shadowTrigger.press("Enter");
+      await focused(first);
+      await host.locator("[data-swirski-backdrop]").dispatchEvent("pointerdown", { button: 0, composed: true, bubbles: true });
+      await dialog.waitFor({ state: "hidden" });
+      await focused(shadowTrigger);
+    }
+
     if (name === "chromium") {
       await page.emulateMedia({ forcedColors: "active" });
       await page.goto(`${url}?interactions`);

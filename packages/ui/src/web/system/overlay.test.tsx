@@ -34,3 +34,26 @@ it("isolates dismissal, inertness, scroll lock and focus restoration per owner d
     frame.remove();
   }
 });
+
+it("keeps an open shadow host interactive and makes both backgrounds inert", () => {
+  const host = document.body.appendChild(document.createElement("div"));
+  const outside = document.body.appendChild(document.createElement("button"));
+  const shadow = host.attachShadow({ mode: "open" });
+  const inside = shadow.appendChild(document.createElement("button"));
+  inside.focus();
+  function Probe() {
+    const contentRef = useRef<HTMLDivElement>(null);
+    useModalOverlay({ open: true, contentRef, onEscape: vi.fn() });
+    return createPortal(<div ref={contentRef} tabIndex={-1}><button>Shadow action</button></div>, shadow);
+  }
+  const { unmount } = render(<Probe />);
+  try {
+    expect(host).not.toHaveAttribute("inert");
+    expect(outside).toHaveAttribute("inert");
+    expect(inside).toHaveAttribute("inert");
+  } finally {
+    unmount();
+    host.remove();
+    outside.remove();
+  }
+});

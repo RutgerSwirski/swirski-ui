@@ -46,9 +46,22 @@ Baseline is main at `0c0e0d9`, after PR #64.
 - **Control edge cases.** Disabled slotted MobileMenu and Button controls block activation and preserve the component's disabled or busy state when child attributes disagree. With controlled Accordion, summary activations request owner changes before native details can flip or affect grouped siblings. Uncontrolled disclosure and native named grouping retain platform behavior. Controlled Checkbox already restored its mixed property after native activation. Browser coverage checks the property and the independent checked value.
 - **Cursor.** Body cursor ownership follows provider mount order per document. Removing either provider restores the appropriate prior owner and preserves original inline CSS priorities when the last provider leaves. Motion preference changes clear pressed state and release listeners. Custom cursor CSS retains the existing pointer and reduced-motion media constraints.
 
+## Open Shadow DOM modals
+
+Mount a `SwirskiProvider` inside the open shadow root to scope the modal's
+portal host there. The pre-fix background walk could make the host or its light
+DOM ancestor inert because regular DOM containment stops at the shadow boundary.
+The walk now keeps the host path interactive and makes sibling background
+content inert on both sides of the boundary. It also tracks background content
+inserted into the modal's shadow root while open.
+
+The packed browser fixtures check Dialog and Drawer focus containment, focus
+restoration, Escape, backdrop dismissal and inert cleanup. Load the component
+stylesheet inside the shadow root because document styles do not cross it.
+
 ## Remaining limitations
 
-The native checks use mocked hosts and a Metro iOS JavaScript bundle. Physical iOS and Android validation should cover accessibility preference propagation while pressed, spring cancellation, native font registration and nested dark themes. Open shadow roots and owner-document routing are covered by targeted DOM tests. Closed shadow roots and embedded screen-reader behavior still need manual verification. If you combine controlled `details` items with the same native `name`, keep the controlled values consistent with the browser's exclusive group contract.
+The native checks use mocked hosts and a Metro iOS JavaScript bundle. Physical iOS and Android validation should cover accessibility preference propagation while pressed, spring cancellation, native font registration and nested dark themes. Closed shadow roots, projected slot layouts, focusable controls inside additional shadow roots within a modal and embedded screen-reader behavior are outside the verified coverage. If you combine controlled `details` items with the same native `name`, keep the controlled values consistent with the browser's exclusive group contract.
 
 ## Measured package impact
 

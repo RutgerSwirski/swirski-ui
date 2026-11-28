@@ -165,6 +165,15 @@ internal web entry files and their generated shared chunks. The React 18
 and 19 consumer fixtures exercise strict declarations and actual SSR,
 hydration and App Router imports.
 
+For an intentional additive component export, run
+`pnpm check:ui-package --update-additions` and review and commit the snapshot
+diff. The command records new runtime and declaration rows from the validated
+tarball. It rejects removed exports, changed display names and changes to
+existing declaration type/value kinds before writing. The normal CI check
+still requires every export to be recorded and verifies the existing import
+paths separately. The React consumer fixtures cover representative declaration
+signatures.
+
 The font audit checked the upstream licences and the embedded copyright
 and licence records in all 19 web fonts and six native TTFs. The tarball contains
 the original SIL Open Font License 1.1 notices from the locked Fontsource

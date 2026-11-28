@@ -42,6 +42,10 @@ function getTopModalIndex(layers: Layer[]) {
   return layers.map((entry) => entry.modal).lastIndexOf(true);
 }
 
+function shadowHost(node: Node) {
+  return node.nodeType === 11 ? (node as ShadowRoot).host : undefined;
+}
+
 function updateBackground(owner: Document, { layers, hidden }: DocumentState) {
   for (const element of hidden) element.removeAttribute("inert");
   hidden.clear();
@@ -49,17 +53,26 @@ function updateBackground(owner: Document, { layers, hidden }: DocumentState) {
   const modalIndex = getTopModalIndex(layers);
   const modal = layers[modalIndex]?.contentRef.current;
   if (!modal) return;
-  const modalWrapper = modal.parentElement;
+  const modalWrapper = modal.parentNode;
 
-  const allowed = [modal, ...layers.slice(modalIndex + 1).flatMap((entry) =>
-    [entry.contentRef.current, entry.rootRef?.current].filter(Boolean),
-  )];
-  function visit(parent: Element) {
+  const allowed = new Set([modal, ...layers.slice(modalIndex + 1).flatMap((entry) =>
+    [entry.contentRef.current, entry.rootRef?.current],
+  )]);
+  const ancestors = new Set<Node>();
+  for (const element of allowed) {
+    for (let node: Node | null = element ?? null; node && !ancestors.has(node);) {
+      ancestors.add(node);
+      node = node.parentNode ?? shadowHost(node) ?? null;
+    }
+  }
+
+  function visit(parent: Element | ShadowRoot) {
     for (const child of parent.children) {
-      if (allowed.includes(child as HTMLElement) ||
+      if (allowed.has(child as HTMLElement) ||
           (parent === modalWrapper && child.hasAttribute("data-swirski-backdrop"))) continue;
-      if (allowed.some((element) => element && child.contains(element))) {
+      if (ancestors.has(child)) {
         visit(child);
+        if (child.shadowRoot && ancestors.has(child.shadowRoot)) visit(child.shadowRoot);
       } else if (!child.hasAttribute("inert")) {
         child.setAttribute("inert", "");
         hidden.add(child);
@@ -173,8 +186,9 @@ export function useModalOverlay({
   useOverlayLayer({
     open, contentRef, onEscape, modal: true,
     onOutside: (event) => {
-      if (event.button === 0 && (event.target as Element)?.parentElement === contentRef.current?.parentElement &&
-          (event.target as Element)?.hasAttribute?.("data-swirski-backdrop")) onEscape();
+      const target = event.composedPath()[0] as Element | undefined;
+      if (event.button === 0 && target?.parentNode === contentRef.current?.parentNode &&
+          target?.hasAttribute?.("data-swirski-backdrop")) onEscape();
     },
   });
 
@@ -225,6 +239,12 @@ export function useModalOverlay({
     owner.addEventListener("focusin", handleFocus);
     const observer = new view.MutationObserver(() => updateBackground(owner, state));
     observer.observe(owner.body, { childList: true, subtree: true });
+    for (let root = contentRef.current?.getRootNode(); root;) {
+      const host = shadowHost(root);
+      if (!host) break;
+      observer.observe(root, { childList: true, subtree: true });
+      root = host.getRootNode();
+    }
 
     return () => {
       if (animationFrame !== undefined) {
