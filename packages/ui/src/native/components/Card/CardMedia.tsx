@@ -1,9 +1,9 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 import { View } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
 
 export type NativeCardMediaVariant = "default" | "flush";
 export type NativeCardMediaSize = "sm" | "md" | "lg";
@@ -32,20 +32,21 @@ export const NativeCardMedia = forwardRef<
   { aspect = "4/3", children, variant = "default", style, ...props },
   ref,
 ) {
+  const { colors, borderWidth } = useNativeSwirskiTheme();
   return (
     <View
       ref={ref}
       style={[
         {
           aspectRatio: resolveAspectRatio(aspect),
-          backgroundColor: swirskiColors.white,
+          backgroundColor: colors.white,
           overflow: "hidden",
           position: "relative",
         },
         variant === "default"
           ? {
-              borderBottomColor: swirskiColors.black,
-              borderBottomWidth: 4,
+              borderBottomColor: colors.black,
+              borderBottomWidth: borderWidth,
             }
           : undefined,
         style,

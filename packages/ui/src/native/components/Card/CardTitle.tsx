@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,9 +8,8 @@ import type {
 } from "react-native";
 import { Text as RNText } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
-import { nativeFontFamilies } from "../../system/fonts";
-import { useNativeCardTextTone } from "./CardContext";
+import type { NativeThemeColors } from "../../system/theme";
+import { useNativeCardText } from "./CardContext";
 
 export type NativeCardTitleSize = "sm" | "md" | "lg";
 export type NativeCardTitleTone = "default" | "muted" | "inverted";
@@ -23,7 +23,6 @@ export type NativeCardTitleProps = Omit<RNTextProps, "style"> & {
   style?: StyleProp<TextStyle>;
 };
 
-const mutedInk = "rgba(11, 11, 12, 0.68)";
 
 const sizeStyles: Record<NativeCardTitleSize, TextStyle> = {
   sm: { fontSize: 24, lineHeight: 32 },
@@ -31,11 +30,11 @@ const sizeStyles: Record<NativeCardTitleSize, TextStyle> = {
   lg: { fontSize: 48, lineHeight: 48 },
 };
 
-const toneStyles: Record<NativeCardTitleTone, TextStyle> = {
-  default: { color: swirskiColors.ink },
-  muted: { color: mutedInk },
-  inverted: { color: swirskiColors.white },
-};
+const toneStyles = (colors: NativeThemeColors): Record<NativeCardTitleTone, TextStyle> => ({
+  default: { color: colors.ink },
+  muted: { color: colors.muted },
+  inverted: { color: colors.white },
+});
 
 export const NativeCardTitle = forwardRef<
   ComponentRef<typeof RNText>,
@@ -44,7 +43,8 @@ export const NativeCardTitle = forwardRef<
   { children, variant = "default", size = "md", tone, style, ...props },
   ref,
 ) {
-  const cardTextTone = useNativeCardTextTone();
+  const { colors, fonts, typeScale } = useNativeSwirskiTheme();
+  const { textTone: cardTextTone, textColor } = useNativeCardText();
   const resolvedTone = tone ?? cardTextTone;
 
   return (
@@ -53,12 +53,13 @@ export const NativeCardTitle = forwardRef<
       accessibilityRole="header"
       style={[
         {
-          fontFamily: nativeFontFamilies.heading,
+          fontFamily: fonts.heading,
           marginTop: 12,
           textTransform: "uppercase",
         },
         sizeStyles[size],
-        toneStyles[resolvedTone],
+        { fontSize: Number(sizeStyles[size].fontSize) * typeScale, lineHeight: Number(sizeStyles[size].lineHeight) * typeScale },
+        tone === undefined && textColor ? { color: textColor } : toneStyles(colors)[resolvedTone],
         variant === "plain" ? { textDecorationLine: "none" } : undefined,
         style,
       ]}

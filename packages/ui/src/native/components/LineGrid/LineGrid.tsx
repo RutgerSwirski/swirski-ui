@@ -1,9 +1,9 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useMemo } from "react";
 import type { ComponentRef } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 import { StyleSheet, View } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
 import {
   createPatternRange,
   isAccentIndex,
@@ -50,7 +50,7 @@ export const NativeLineGrid = forwardRef<
     accentColor,
     accentEvery,
     accentThickness = 3,
-    color = swirskiColors.ink,
+    color: colorProp,
     direction = "both",
     horizontalColor,
     horizontalSpacing,
@@ -71,6 +71,8 @@ export const NativeLineGrid = forwardRef<
   },
   ref,
 ) {
+  const { colors } = useNativeSwirskiTheme();
+  const color = colorProp ?? colors.ink;
   const { handleLayout, layout } = usePatternLayout(onLayout);
   const resolvedHorizontalSpacing = horizontalSpacing ?? spacing;
   const resolvedVerticalSpacing = verticalSpacing ?? spacing;

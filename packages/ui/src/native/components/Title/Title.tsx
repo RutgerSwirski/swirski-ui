@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,8 +8,7 @@ import type {
 } from "react-native";
 import { Text as RNText } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
-import { nativeFontFamilies } from "../../system/fonts";
+import type { NativeThemeColors } from "../../system/theme";
 
 export type NativeTitleOrder = 1 | 2 | 3 | 4 | 5 | 6;
 export type NativeTitleSize =
@@ -31,7 +31,6 @@ export type NativeTitleProps = Omit<RNTextProps, "style"> & {
   style?: StyleProp<TextStyle>;
 };
 
-const mutedInk = "rgba(11, 11, 12, 0.68)";
 
 const sizeStyles: Record<NativeTitleSize, TextStyle> = {
   display: { fontSize: 60, lineHeight: 54 },
@@ -43,11 +42,11 @@ const sizeStyles: Record<NativeTitleSize, TextStyle> = {
   h6: { fontSize: 18, lineHeight: 23 },
 };
 
-const toneStyles: Record<NativeTitleTone, TextStyle> = {
-  default: { color: swirskiColors.ink },
-  muted: { color: mutedInk },
-  inverted: { color: swirskiColors.white },
-};
+const toneStyles = (colors: NativeThemeColors): Record<NativeTitleTone, TextStyle> => ({
+  default: { color: colors.ink },
+  muted: { color: colors.muted },
+  inverted: { color: colors.white },
+});
 
 function sizeForOrder(order: NativeTitleOrder): NativeTitleSize {
   return `h${order}` as NativeTitleSize;
@@ -68,6 +67,7 @@ export const NativeTitle = forwardRef<
   },
   ref,
 ) {
+  const { colors, fonts, typeScale } = useNativeSwirskiTheme();
   const resolvedSize = size ?? sizeForOrder(order);
 
   return (
@@ -77,12 +77,13 @@ export const NativeTitle = forwardRef<
       style={[
         variant === "default"
           ? {
-              fontFamily: nativeFontFamilies.heading,
+              fontFamily: fonts.heading,
               textTransform: "uppercase",
             }
-          : { fontFamily: nativeFontFamilies.body },
+          : { fontFamily: fonts.body },
         sizeStyles[resolvedSize],
-        toneStyles[tone],
+        { fontSize: Number(sizeStyles[resolvedSize].fontSize) * typeScale, lineHeight: Number(sizeStyles[resolvedSize].lineHeight) * typeScale },
+        toneStyles(colors)[tone],
         style,
       ]}
       {...props}

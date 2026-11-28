@@ -7,6 +7,7 @@ import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import { verifyMotion } from "./verify-ui-motion.mjs";
+import { verifyThemes } from "./verify-ui-themes.mjs";
 import { verifyForms } from "./verify-ui-forms.mjs";
 import { verifyInteractions } from "./verify-ui-interactions.mjs";
 
@@ -133,6 +134,7 @@ async function verifyBrowsers(names) {
         await verifyInteractions(browser, url, name);
         await verifyMotion(browser, url);
         await verifyForms(browser, url);
+        await verifyThemes(browser, url, name);
         console.log(`${name}: interaction, axe, motion, and form checks passed.`);
       } catch (error) {
         throw new Error(`Packed stylesheet failed in ${name} ${browser.version()}`, { cause: error });
@@ -165,7 +167,7 @@ try {
     },
   }));
   mkdirSync(join(fixture, "app"));
-  for (const name of ["ThemeProbe.tsx", "CoexistenceProbe.tsx", "coexistence.module.css", "InteractionProbe.tsx", "FormProbe.tsx"]) {
+  for (const name of ["ThemeProbe.tsx", "CoexistenceProbe.tsx", "coexistence.module.css", "InteractionProbe.tsx", "FormProbe.tsx", "SemanticThemeProbe.tsx"]) {
     copyFileSync(join(root, "scripts/fixtures/ui-consumer", name), join(fixture, name));
   }
   write("app/layout.tsx", `import "@swirski/ui/styles.css";
@@ -195,9 +197,14 @@ import { createRoot } from "react-dom/client";
 import { CoexistenceProbe } from "./CoexistenceProbe";
 import { InteractionProbe } from "./InteractionProbe";
 import { FormProbe } from "./FormProbe";
+import { SemanticThemeProbe } from "./SemanticThemeProbe";
 import { ConsumerExample } from "./ThemeProbe";
 const root = document.getElementById("root")!;
 async function start() {
+  if (new URLSearchParams(location.search).has("themes")) {
+    createRoot(root).render(<SemanticThemeProbe />);
+    return;
+  }
   if (new URLSearchParams(location.search).has("forms")) {
     createRoot(root).render(<FormProbe />);
     return;

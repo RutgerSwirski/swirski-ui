@@ -123,7 +123,7 @@ export const DropdownMenuSeparator = forwardRef<
   return (
     <div
       ref={ref}
-      className={cn("my-1 border-t-4 border-black", className)}
+      className={cn("my-1 border-t-4 border-[color:var(--sw-color-border,#000)]", className)}
       {...swirskiAttrs("dropdown-menu-separator", { size, tone, variant })}
       {...props}
     />

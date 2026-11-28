@@ -124,7 +124,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
       <Component
         ref={ref}
         className={cn(
-          "flex w-fit flex-wrap gap-2 border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] p-2",
+          "flex w-fit flex-wrap gap-2 border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] p-2",
           variant === "compact" ? "shadow-[var(--sw-shadow-sm)]" : "shadow-[var(--sw-shadow-md)]",
           className,
         )}
@@ -230,7 +230,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         disabled={asChild ? undefined : disabled}
         tabIndex={isSelected && !isDisabled ? 0 : -1}
         className={cn(
-          "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] font-black uppercase outline-none sw-motion-shift transition-transform duration-[var(--sw-motion-fast,150ms)] active:scale-[0.98]",
+          "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] font-black uppercase outline-none sw-motion-shift transition-transform duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] active:scale-[0.98]",
           focusVisibleStyles,
           disabledInteractiveStyles,
           triggerSizeStyles[size],
@@ -305,7 +305,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
       <Component
         ref={ref}
         className={cn(
-          "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)]",
+          "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)]",
           variant === "compact" ? "p-4 shadow-[var(--sw-shadow-sm)]" : "p-5 shadow-[var(--sw-shadow-md)]",
           className,
         )}

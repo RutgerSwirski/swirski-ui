@@ -145,9 +145,9 @@ export const DropdownMenuContent = forwardRef<
     <div
       ref={composeRefs(contentRef, ref)}
       className={cn(
-        "fixed z-[1000] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)] p-1",
+        "fixed z-[1000] rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)] p-[calc(1*var(--sw-spacing-unit,0.25rem))]",
         size === "sm" ? "min-w-40" : size === "lg" ? "min-w-56" : "min-w-48",
-        variant === "compact" ? "shadow-[4px_4px_0_var(--sw-color-shadow)]" : "shadow-[8px_8px_0_var(--sw-color-shadow)]",
+        variant === "compact" ? "shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]" : "shadow-[calc(8px*var(--sw-shadow-scale,1))_calc(8px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         className,
       )}
       id={contentId}

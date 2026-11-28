@@ -4,12 +4,13 @@ export type NativeCardResolvedTextTone = "default" | "inverted";
 
 const NativeCardContext = createContext<{
   textTone: NativeCardResolvedTextTone;
+  textColor?: string;
 }>({
   textTone: "default",
 });
 
 export const NativeCardProvider = NativeCardContext.Provider;
 
-export function useNativeCardTextTone() {
-  return useContext(NativeCardContext).textTone;
+export function useNativeCardText() {
+  return useContext(NativeCardContext);
 }

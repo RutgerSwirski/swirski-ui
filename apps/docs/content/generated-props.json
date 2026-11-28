@@ -206,7 +206,7 @@
           "prop": "tone",
           "component": "Alert",
           "sourceType": "AlertProps",
-          "type": "'blue' | 'yellow' | 'red' | 'white'",
+          "type": "'blue' | 'yellow' | 'red' | 'white' | 'accent' | 'success' | 'warning' | 'information'",
           "required": false,
           "defaultValue": "\"yellow\"",
           "description": "Generated from AlertProps.",
@@ -6977,7 +6977,8 @@
     },
     "swirski-provider": {
       "files": [
-        "packages/ui/src/web/theme/SwirskiProvider.tsx"
+        "packages/ui/src/web/theme/SwirskiProvider.tsx",
+        "packages/ui/src/web/theme/theme-tokens.ts"
       ],
       "props": [
         {
@@ -6997,7 +6998,6 @@
           "sourceType": "SwirskiProviderProps",
           "type": "'light' | 'dark'",
           "required": false,
-          "defaultValue": "\"light\"",
           "description": "Generated from SwirskiProviderProps.",
           "sourceFile": "packages/ui/src/web/theme/SwirskiProvider.tsx"
         },

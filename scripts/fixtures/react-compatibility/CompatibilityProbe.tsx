@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, version } from "react";
 import {
   Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
-  Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip,
+  Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip, swirskiThemePresets,
 } from "@swirski/ui";
 
 export function CompatibilityProbe() {
@@ -50,6 +50,11 @@ export function CompatibilityProbe() {
     <SwirskiProvider colorScheme="light">
       <main data-ready={effectRuns > 0} data-react-version={version} data-effect-runs={effectRuns}>
         <h1>React compatibility</h1>
+        <SwirskiProvider theme={swirskiThemePresets.industrial} colorScheme="dark">
+          <SwirskiProvider theme={{ components: { button: { radius: "7px" } } }}>
+            <Button data-compat-theme>Hydrated theme probe</Button>
+          </SwirskiProvider>
+        </SwirskiProvider>
         <Field required controlId={id}>
           <FieldLabel>Hydration field</FieldLabel>
           <Input name="hydrated" />

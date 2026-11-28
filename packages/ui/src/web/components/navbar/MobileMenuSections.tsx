@@ -47,7 +47,7 @@ export const MobileMenuHeader = forwardRef<
     <Component
       ref={ref}
       className={cn(
-        "flex items-start justify-between gap-4 border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] pb-4",
+        "flex items-start justify-between gap-4 border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] pb-4",
         className,
       )}
       {...swirskiAttrs("mobile-menu-header", { size, tone, variant })}
@@ -183,7 +183,7 @@ export const MobileMenuLink = forwardRef<
     <ResolvedComponent
       ref={ref}
       className={cn(
-        "flex min-h-14 items-center border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] px-4 py-3 text-lg font-black uppercase no-underline outline-none sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] hover:bg-[var(--sw-color-yellow)] hover:text-[color:var(--sw-color-on-yellow)]",
+        "flex min-h-14 items-center border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] px-4 py-3 text-lg font-black uppercase no-underline outline-none sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] hover:bg-[var(--sw-color-yellow)] hover:text-[color:var(--sw-color-on-yellow)]",
         focusVisibleStyles,
         active
           ? "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)] shadow-[var(--sw-shadow-sm)]"

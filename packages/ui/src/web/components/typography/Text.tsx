@@ -23,20 +23,20 @@ export type TextProps = {
 } & HTMLAttributes<HTMLElement>;
 
 const sizeStyles: Record<TextSize, string> = {
-  xs: "text-xs leading-5",
-  sm: "text-sm leading-6",
-  md: "text-base leading-7",
-  lg: "text-lg leading-8",
-  xl: "text-xl leading-9",
+  xs: "text-[length:calc(.75rem*var(--sw-type-scale,1))] leading-5",
+  sm: "text-[length:calc(.875rem*var(--sw-type-scale,1))] leading-6",
+  md: "text-[length:calc(1rem*var(--sw-type-scale,1))] leading-7",
+  lg: "text-[length:calc(1.125rem*var(--sw-type-scale,1))] leading-8",
+  xl: "text-[length:calc(1.25rem*var(--sw-type-scale,1))] leading-9",
 
-  "2xl": "text-2xl leading-10",
+  "2xl": "text-[length:calc(1.5rem*var(--sw-type-scale,1))] leading-10",
 };
 
 const toneStyles: Record<TextTone, string> = {
   default: "text-[var(--sw-color-ink)]",
   muted: "text-[var(--sw-color-muted)]",
   subtle: "text-[var(--sw-color-muted)] opacity-80",
-  inverted: "text-white",
+  inverted: "text-[color:var(--sw-color-white)]",
 };
 
 const weightStyles: Record<TextWeight, string> = {

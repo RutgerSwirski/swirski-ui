@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
@@ -13,12 +14,6 @@ export type NativeCardContentProps = Omit<ViewProps, "style"> & {
   style?: StyleProp<ViewStyle>;
 };
 
-const sizeStyles: Record<NativeCardContentSize, ViewStyle> = {
-  sm: { padding: 16 },
-  md: { padding: 20 },
-  lg: { padding: 24 },
-};
-
 export const NativeCardContent = forwardRef<
   ComponentRef<typeof View>,
   NativeCardContentProps
@@ -26,10 +21,12 @@ export const NativeCardContent = forwardRef<
   { children, size = "md", variant = "default", style, ...props },
   ref,
 ) {
+  const { spacing } = useNativeSwirskiTheme();
+  const padding = size === "sm" ? spacing.sm : size === "lg" ? spacing.md : (spacing.sm + spacing.md) / 2;
   return (
     <View
       ref={ref}
-      style={[{ minWidth: 0 }, variant === "default" && sizeStyles[size], style]}
+      style={[{ minWidth: 0 }, variant === "default" && { padding }, style]}
       {...props}
     >
       {children}

@@ -52,7 +52,7 @@ function navbarLinkStyles({
   size: NavbarSize;
 }) {
   return cn(
-    "inline-flex items-center justify-center border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] font-black uppercase no-underline outline-none sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] hover:-translate-y-0.5 hover:bg-[var(--sw-color-yellow)] hover:text-[color:var(--sw-color-on-yellow)] active:translate-y-0 active:scale-[0.98] disabled:hover:bg-[var(--sw-color-surface)]",
+    "inline-flex items-center justify-center border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] font-black uppercase no-underline outline-none sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] hover:-translate-y-0.5 hover:bg-[var(--sw-color-yellow)] hover:text-[color:var(--sw-color-on-yellow)] active:translate-y-0 active:scale-[0.98] disabled:hover:bg-[var(--sw-color-surface)]",
     focusVisibleStyles,
     disabledInteractiveStyles,
     active
@@ -60,8 +60,8 @@ function navbarLinkStyles({
       : "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
     variant === "compact" ? "min-h-10" : "min-h-11",
     size === "sm" || (size === "md" && variant === "compact")
-      ? "px-3 py-1.5 text-xs"
-      : size === "lg" ? "px-5 py-2.5 text-base" : "px-4 py-2 text-sm",
+      ? "px-[calc(3*var(--sw-spacing-unit,0.25rem))] py-[calc(1.5*var(--sw-spacing-unit,0.25rem))] text-xs"
+      : size === "lg" ? "px-[calc(5*var(--sw-spacing-unit,0.25rem))] py-[calc(2.5*var(--sw-spacing-unit,0.25rem))] text-base" : "px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(2*var(--sw-spacing-unit,0.25rem))] text-sm",
   );
 }
 
@@ -91,8 +91,8 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       <Component
         ref={ref}
         className={cn(
-          "flex min-h-20 items-center justify-between gap-4 border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] px-4 py-4 text-[var(--sw-color-ink)] sm:px-6",
-          variant === "compact" && "min-h-16 py-3",
+          "flex min-h-20 items-center justify-between gap-4 border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] px-[calc(4*var(--sw-spacing-unit,0.25rem))] py-[calc(4*var(--sw-spacing-unit,0.25rem))] text-[var(--sw-color-ink)] sm:px-[calc(6*var(--sw-spacing-unit,0.25rem))]",
+          variant === "compact" && "min-h-16 py-[calc(3*var(--sw-spacing-unit,0.25rem))]",
           className,
         )}
         {...swirskiAttrs("navbar", { size, tone, variant })}

@@ -20,19 +20,19 @@ export type TitleProps = {
 } & HTMLAttributes<HTMLHeadingElement>;
 
 const sizeStyles: Record<TitleSize, string> = {
-  display: "text-6xl leading-[0.9] md:text-8xl",
-  h1: "text-5xl leading-none md:text-7xl",
-  h2: "text-4xl leading-none md:text-6xl",
-  h3: "text-3xl leading-tight md:text-5xl",
-  h4: "text-2xl leading-tight md:text-4xl",
-  h5: "text-xl leading-tight md:text-2xl",
-  h6: "text-lg leading-tight",
+  display: "text-[length:calc(3.75rem*var(--sw-type-scale,1))] leading-[0.9] md:text-[length:calc(6rem*var(--sw-type-scale,1))]",
+  h1: "text-[length:calc(3rem*var(--sw-type-scale,1))] leading-none md:text-[length:calc(4.5rem*var(--sw-type-scale,1))]",
+  h2: "text-[length:calc(2.25rem*var(--sw-type-scale,1))] leading-none md:text-[length:calc(3.75rem*var(--sw-type-scale,1))]",
+  h3: "text-[length:calc(1.875rem*var(--sw-type-scale,1))] leading-tight md:text-[length:calc(3rem*var(--sw-type-scale,1))]",
+  h4: "text-[length:calc(1.5rem*var(--sw-type-scale,1))] leading-tight md:text-[length:calc(2.25rem*var(--sw-type-scale,1))]",
+  h5: "text-[length:calc(1.25rem*var(--sw-type-scale,1))] leading-tight md:text-[length:calc(1.5rem*var(--sw-type-scale,1))]",
+  h6: "text-[length:calc(1.125rem*var(--sw-type-scale,1))] leading-tight",
 };
 
 const toneStyles: Record<TitleTone, string> = {
   default: "text-[var(--sw-color-ink)]",
   muted: "text-[var(--sw-color-muted)]",
-  inverted: "text-white",
+  inverted: "text-[color:var(--sw-color-white)]",
 };
 
 function sizeForOrder(order: TitleOrder): TitleSize {

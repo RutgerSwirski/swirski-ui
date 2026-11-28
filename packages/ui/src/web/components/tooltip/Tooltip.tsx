@@ -35,13 +35,13 @@ export type TooltipProps = {
 } & HTMLAttributes<HTMLSpanElement>;
 
 const sizeStyles: Record<TooltipSize, string> = {
-  sm: "px-2 py-1 text-[0.65rem] leading-4",
-  md: "px-3 py-2 text-xs leading-5",
+  sm: "px-[calc(2*var(--sw-spacing-unit,0.25rem))] py-[calc(1*var(--sw-spacing-unit,0.25rem))] text-[0.65rem] leading-4",
+  md: "px-[calc(3*var(--sw-spacing-unit,0.25rem))] py-[calc(2*var(--sw-spacing-unit,0.25rem))] text-xs leading-5",
 };
 
 const toneStyles: Record<TooltipTone, string> = {
-  black: "bg-[#0B0B0C] text-white shadow-[5px_5px_0_#FFD400]",
-  yellow: "bg-[#FFD400] text-black shadow-[5px_5px_0_#0B0B0C]",
+  black: "bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)] shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-yellow)]",
+  yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-ink)] shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
 };
 
 export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
@@ -111,7 +111,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
         <span
           ref={tooltipRef}
           className={cn(
-            "fixed z-[1000] w-max max-w-[calc(100vw-1.5rem)] border-4 border-black font-black uppercase",
+            "fixed z-[1000] w-max max-w-[calc(100vw-1.5rem)] rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] font-black uppercase",
             sizeStyles[size],
             toneStyles[tone],
           )}

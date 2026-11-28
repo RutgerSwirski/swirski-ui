@@ -239,7 +239,7 @@ export const BreadcrumbSeparator = forwardRef<
   return (
     <Component
       ref={ref}
-      className={cn(tone === "muted" && "text-black/35", className)}
+      className={cn(tone === "muted" && "text-[color:var(--sw-color-on-disabled,rgba(0,0,0,0.35))]", className)}
       aria-hidden="true"
       {...swirskiAttrs("breadcrumb-separator", { size, tone, variant })}
       {...props}

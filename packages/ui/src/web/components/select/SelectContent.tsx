@@ -55,7 +55,7 @@ export default function SelectContent({
       aria-labelledby={ariaLabelledBy}
       ref={contentRef}
       className={cn(
-        "fixed z-[1000] max-h-64 min-w-50 overflow-y-auto border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] p-1 shadow-[7px_7px_0_var(--sw-color-shadow)]",
+        "fixed z-[1000] max-h-64 min-w-50 overflow-y-auto border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] p-1 shadow-[calc(7px*var(--sw-shadow-scale,1))_calc(7px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         contentClassName,
       )}
       id={listboxId}
@@ -73,14 +73,14 @@ export default function SelectContent({
             aria-disabled={option.disabled}
             aria-selected={isSelected}
             className={cn(
-              "flex w-full items-center justify-between gap-3 text-left font-black uppercase sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)]",
+              "flex w-full items-center justify-between gap-3 text-left font-black uppercase sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))]",
               optionSizeStyles[size],
               isHighlighted &&
                 !option.disabled &&
                 "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
               isSelected && "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
               option.disabled
-                ? "cursor-not-allowed text-black/35"
+                ? "cursor-not-allowed text-[color:var(--sw-color-on-disabled,rgba(0,0,0,0.35))]"
                 : "hover:bg-[var(--sw-color-blue)] hover:text-[color:var(--sw-color-on-blue)]",
               optionClassName,
             )}

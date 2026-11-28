@@ -16,9 +16,9 @@ export type CardContentProps = {
 } & HTMLAttributes<HTMLDivElement>;
 
 const sizeStyles: Record<CardContentSize, string> = {
-  sm: "p-4",
-  md: "p-5",
-  lg: "p-6",
+  sm: "p-[var(--sw-card-padding,calc(4*var(--sw-spacing-unit,0.25rem)))]",
+  md: "p-[var(--sw-card-padding,calc(5*var(--sw-spacing-unit,0.25rem)))]",
+  lg: "p-[var(--sw-card-padding,calc(6*var(--sw-spacing-unit,0.25rem)))]",
 };
 
 export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(

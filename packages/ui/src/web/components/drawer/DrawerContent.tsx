@@ -55,7 +55,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
     }
 
     return createPortal(
-      <div className="fixed inset-0 z-50 bg-black/45">
+      <div className="fixed inset-0 z-50 bg-[var(--sw-color-overlay,rgba(0,0,0,0.45))]">
         <div
           aria-hidden="true"
           data-swirski-backdrop=""
@@ -64,12 +64,12 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
         <div
           ref={composeRefs(contentRef, ref)}
           className={cn(
-            "absolute border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
+            "absolute rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]",
             drawerSideStyles[side],
             (side === "left" || side === "right") && drawerWidthStyles[size],
             variant === "compact"
-              ? "p-5 shadow-[8px_8px_0_var(--sw-color-shadow)]"
-              : "p-6 shadow-[12px_12px_0_var(--sw-color-shadow)]",
+              ? "p-[calc(5*var(--sw-spacing-unit,0.25rem))] shadow-[calc(8px*var(--sw-shadow-scale,1))_calc(8px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]"
+              : "p-[calc(6*var(--sw-spacing-unit,0.25rem))] shadow-[calc(12px*var(--sw-shadow-scale,1))_calc(12px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
             className,
           )}
           role="dialog"

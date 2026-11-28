@@ -20,12 +20,12 @@ export type CardProps = {
 } & HTMLAttributes<HTMLElement>;
 
 const base =
-  "group relative min-w-0 border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)]";
+  "group relative min-w-0 rounded-[var(--sw-card-radius,var(--sw-radius-lg,0px))] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))]";
 
 const shadowStyles: Record<CardSize, string> = {
-  sm: "shadow-[4px_4px_0_var(--sw-color-shadow)]",
-  md: "shadow-[8px_8px_0_var(--sw-color-shadow)]",
-  lg: "shadow-[12px_12px_0_var(--sw-color-shadow)]",
+  sm: "shadow-[var(--sw-card-shadow,calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))]",
+  md: "shadow-[var(--sw-card-shadow,calc(8px*var(--sw-shadow-scale,1))_calc(8px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))]",
+  lg: "shadow-[var(--sw-card-shadow,calc(12px*var(--sw-shadow-scale,1))_calc(12px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))]",
 };
 
 const toneStyles: Record<CardTone, string> = {
@@ -48,10 +48,10 @@ const outlineToneStyles: Partial<Record<CardTone, string>> = {
 };
 
 const interactiveStyles =
-  "sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] hover:-translate-y-2 active:translate-y-2";
+  "sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] hover:-translate-y-2 active:translate-y-2";
 
 const interactiveShadowStyles =
-  "hover:shadow-[12px_12px_0_var(--sw-color-shadow)] active:shadow-[4px_4px_0_var(--sw-color-shadow)]";
+  "hover:shadow-[var(--sw-card-shadow,calc(12px*var(--sw-shadow-scale,1))_calc(12px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))] active:shadow-[var(--sw-card-shadow,calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow))]";
 
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   {

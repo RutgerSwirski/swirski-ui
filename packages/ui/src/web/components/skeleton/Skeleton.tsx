@@ -27,7 +27,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       <div
         ref={ref}
         className={cn(
-          "sw-motion-loop animate-pulse border-4 border-black bg-neutral-200 shadow-[4px_4px_0_#0B0B0C]",
+          "sw-motion-loop animate-pulse rounded-[var(--sw-radius-sm,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] bg-[var(--sw-color-disabled,#e5e5e5)] shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           variant === "text" && "h-4",
           sizeStyles[size],
           className,

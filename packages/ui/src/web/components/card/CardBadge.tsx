@@ -21,11 +21,11 @@ export type CardBadgeProps = {
 } & Omit<HTMLAttributes<HTMLSpanElement>, "color">;
 
 const toneStyles: Record<CardBadgeTone, string> = {
-  white: "bg-white text-black",
+  white: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
   yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)]",
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
-  black: "bg-[#0B0B0C] text-white",
+  black: "bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)]",
 };
 
 const sizeStyles: Record<CardBadgeSize, string> = {
@@ -60,7 +60,7 @@ export const CardBadge = forwardRef<HTMLSpanElement, CardBadgeProps>(
       <Component
         ref={ref}
         className={cn(
-          "absolute z-20 inline-flex w-fit max-w-[calc(100%-1.5rem)] -rotate-3 items-center border-2 border-black font-[family-name:var(--sw-font-heading)] uppercase tracking-normal shadow-[2px_2px_0_#0B0B0C]",
+          "absolute z-20 inline-flex w-fit max-w-[calc(100%-1.5rem)] -rotate-3 items-center border-2 border-[color:var(--sw-color-border,#000)] font-[family-name:var(--sw-font-heading)] uppercase tracking-normal shadow-[calc(2px*var(--sw-shadow-scale,1))_calc(2px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           positionStyles[position],
           variant === "solid"
             ? toneStyles[tone]

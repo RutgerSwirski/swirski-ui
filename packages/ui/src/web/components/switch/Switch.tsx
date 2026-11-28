@@ -62,7 +62,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         "group inline-flex w-fit items-center gap-3",
         disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
         variant === "card" &&
-          "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] p-3 shadow-[4px_4px_0_var(--sw-color-shadow)]",
+          "border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] p-3 shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         containerClassName,
         className,
       )}
@@ -70,7 +70,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     >
       <span
         className={cn(
-          "relative inline-flex shrink-0 items-center border-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] bg-[var(--sw-color-surface)] shadow-[4px_4px_0_var(--sw-color-shadow)] sw-motion-shift transition duration-[var(--sw-motion-fast,150ms)] group-active:translate-x-0.5 group-active:translate-y-0.5 group-active:shadow-none",
+          "relative inline-flex shrink-0 items-center border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)] shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)] sw-motion-shift transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] group-active:translate-x-0.5 group-active:translate-y-0.5 group-active:shadow-none",
           trackSizeStyles[size],
         )}
       >
@@ -87,14 +87,14 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         />
         <span
           className={cn(
-            "absolute inset-0 bg-[var(--sw-color-surface)] sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] peer-focus-visible:shadow-[0_0_0_3px_var(--sw-color-focus)]",
+            "absolute inset-0 bg-[var(--sw-color-surface)] sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] peer-focus-visible:shadow-[0_0_0_3px_var(--sw-color-focus)]",
             toneStyles[tone],
             "peer-aria-invalid:outline-2 peer-aria-invalid:outline-[color:var(--sw-color-red)]",
           )}
         />
         <span
           className={cn(
-            "relative ml-1 border-2 border-[color:var(--sw-color-ink)] bg-[var(--sw-color-yellow)] sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] peer-checked:bg-[var(--sw-color-surface)]",
+            "relative ml-1 border-2 border-[color:var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-yellow)] sw-motion-transition transition duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))] peer-checked:bg-[var(--sw-color-surface)]",
             thumbSizeStyles[size],
           )}
         />

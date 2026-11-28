@@ -7,3 +7,4 @@ export * from "./components/LineGrid";
 export * from "./components/Text";
 export * from "./components/Title";
 export * from "./system/fonts";
+export * from "./system/theme";

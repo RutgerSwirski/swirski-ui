@@ -1,9 +1,9 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef, useMemo } from "react";
 import type { ComponentRef } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 import { StyleSheet, View } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
 import {
   createPatternRange,
   isAccentIndex,
@@ -45,7 +45,7 @@ export const NativeDiagonalLines = forwardRef<
     accentEvery,
     accentThickness = 5,
     angle = -45,
-    color = swirskiColors.ink,
+    color: colorProp,
     onLayout,
     opacity = 0.2,
     pointerEvents = "none",
@@ -59,6 +59,8 @@ export const NativeDiagonalLines = forwardRef<
   },
   ref,
 ) {
+  const { colors } = useNativeSwirskiTheme();
+  const color = colorProp ?? colors.ink;
   const { handleLayout, layout } = usePatternLayout(onLayout);
   const diagonalSize = Math.ceil(
     Math.sqrt(layout.width ** 2 + layout.height ** 2) * 2,

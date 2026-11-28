@@ -1,3 +1,4 @@
+import { useNativeSwirskiTheme } from "../../system/theme";
 import { forwardRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import type {
@@ -7,9 +8,8 @@ import type {
 } from "react-native";
 import { Text as RNText } from "react-native";
 
-import { swirskiColors } from "../../../shared/tokens";
-import { nativeFontFamilies } from "../../system/fonts";
-import { useNativeCardTextTone } from "./CardContext";
+import type { NativeThemeColors } from "../../system/theme";
+import { useNativeCardText } from "./CardContext";
 
 export type NativeCardBadgeTone = "white" | "yellow" | "blue" | "red" | "black";
 export type NativeCardBadgeVariant = "solid" | "outline";
@@ -29,13 +29,13 @@ export type NativeCardBadgeProps = Omit<RNTextProps, "style"> & {
   style?: StyleProp<TextStyle>;
 };
 
-const toneStyles: Record<NativeCardBadgeTone, TextStyle> = {
-  white: { backgroundColor: swirskiColors.white, color: swirskiColors.black },
-  yellow: { backgroundColor: swirskiColors.yellow, color: swirskiColors.black },
-  blue: { backgroundColor: swirskiColors.blue, color: swirskiColors.white },
-  red: { backgroundColor: swirskiColors.red, color: swirskiColors.white },
-  black: { backgroundColor: swirskiColors.black, color: swirskiColors.white },
-};
+const toneStyles = (colors: NativeThemeColors): Record<NativeCardBadgeTone, TextStyle> => ({
+  white: { backgroundColor: colors.white, color: colors.black },
+  yellow: { backgroundColor: colors.yellow, color: colors.onYellow },
+  blue: { backgroundColor: colors.blue, color: colors.onBlue },
+  red: { backgroundColor: colors.red, color: colors.onRed },
+  black: { backgroundColor: colors.black, color: colors.white },
+});
 
 const sizeStyles: Record<NativeCardBadgeSize, TextStyle> = {
   sm: { fontSize: 14, lineHeight: 20, paddingHorizontal: 8, paddingVertical: 4 },
@@ -64,24 +64,26 @@ export const NativeCardBadge = forwardRef<
   },
   ref,
 ) {
-  const cardTextTone = useNativeCardTextTone();
+  const { colors, fonts, borderWidth, radii, shadowScale } = useNativeSwirskiTheme();
+  const { textTone: cardTextTone, textColor } = useNativeCardText();
   const outlineColor =
-    cardTextTone === "inverted" ? swirskiColors.white : swirskiColors.ink;
+    textColor ?? (cardTextTone === "inverted" ? colors.white : colors.ink);
 
   return (
     <RNText
       ref={ref}
       style={[
         {
-          borderColor: swirskiColors.black,
-          borderWidth: 2,
+          borderColor: colors.black,
+          borderWidth: borderWidth / 2,
+          borderRadius: radii.sm,
           elevation: 2,
-          fontFamily: nativeFontFamilies.heading,
+          fontFamily: fonts.heading,
           letterSpacing: 0,
           maxWidth: "88%",
           position: "absolute",
-          shadowColor: swirskiColors.shadow,
-          shadowOffset: { width: 2, height: 2 },
+          shadowColor: colors.shadow,
+          shadowOffset: { width: 2 * shadowScale, height: 2 * shadowScale },
           shadowOpacity: 1,
           shadowRadius: 0,
           textTransform: "uppercase",
@@ -90,7 +92,7 @@ export const NativeCardBadge = forwardRef<
         },
         positionStyles[position],
         variant === "solid"
-          ? toneStyles[tone]
+          ? toneStyles(colors)[tone]
           : { backgroundColor: "transparent", color: outlineColor },
         sizeStyles[size],
         style,

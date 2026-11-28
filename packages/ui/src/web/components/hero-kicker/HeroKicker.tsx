@@ -25,7 +25,7 @@ const sizeStyles: Record<HeroKickerSize, string> = {
 
 const toneStyles: Record<HeroKickerTone, string> = {
   yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)]",
-  white: "bg-white text-black",
+  white: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
 };
@@ -49,10 +49,10 @@ export const HeroKicker = forwardRef<HTMLParagraphElement, HeroKickerProps>(
       <Component
         ref={ref}
         className={cn(
-          "mb-5 inline-block w-fit -rotate-3 border-3 border-black font-[family-name:var(--sw-font-display)] uppercase tracking-wide",
+          "mb-5 inline-block w-fit -rotate-3 border-3 border-[color:var(--sw-color-border,#000)] font-[family-name:var(--sw-font-display)] uppercase tracking-wide",
           sizeStyles[size],
           toneStyles[tone],
-          variant === "default" && "shadow-[3px_3px_0_#0B0B0C]",
+          variant === "default" && "shadow-[calc(3px*var(--sw-shadow-scale,1))_calc(3px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           className,
         )}
         {...swirskiAttrs("hero-kicker", { size, tone, variant })}

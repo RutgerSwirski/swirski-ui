@@ -27,7 +27,7 @@ const verticalSizeStyles: Record<SeparatorSize, string> = {
 const toneStyles: Record<SeparatorTone, string> = {
   black: "bg-black",
   muted: "bg-black/25",
-  white: "bg-white",
+  white: "bg-[var(--sw-color-surface)]",
 };
 
 export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
@@ -47,7 +47,7 @@ export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
         ref={ref}
         className={cn(
           toneStyles[tone],
-          variant === "dashed" && "bg-none border-black",
+          variant === "dashed" && "bg-none border-[color:var(--sw-color-border,#000)]",
           orientation === "horizontal"
             ? cn(
                 "w-full",

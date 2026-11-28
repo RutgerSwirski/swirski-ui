@@ -141,7 +141,7 @@ export const AppShellSidebar = forwardRef<HTMLElement, AppShellSidebarProps>(
       <Component
         ref={ref}
         className={cn(
-          "min-h-screen shrink-0 flex-col border-[color:var(--sw-color-ink)]",
+          "min-h-screen shrink-0 flex-col border-[color:var(--sw-color-border,var(--sw-color-ink))]",
           regionToneStyles[tone],
           sidebarCollapseStyles[collapseBelow],
           sidebarWidthStyles[widthProp ?? size],
@@ -230,7 +230,7 @@ export const AppShellNavbar = forwardRef<HTMLElement, AppShellNavbarProps>(
       <Component
         ref={ref}
         className={cn(
-          "z-20 flex min-h-[var(--sw-app-shell-navbar-height)] shrink-0 items-center gap-4 border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-ink)] px-[var(--sw-app-shell-content-padding)]",
+          "z-20 flex min-h-[var(--sw-app-shell-navbar-height)] shrink-0 items-center gap-4 border-b-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,var(--sw-color-ink))] px-[var(--sw-app-shell-content-padding)]",
           regionToneStyles[tone],
           ownsSpacing && shellSizeStyles[size],
           sticky && "sticky top-0",

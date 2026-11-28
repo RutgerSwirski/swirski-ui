@@ -40,7 +40,7 @@ export const CursorPicker = forwardRef<HTMLDivElement, CursorPickerProps>(
         ref={ref}
         aria-label={label}
         className={cn(
-          "inline-flex flex-wrap gap-2 border-4 border-black bg-[#F5F5F3] p-2 shadow-[6px_6px_0_#0B0B0C]",
+          "inline-flex flex-wrap gap-2 border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] bg-[var(--sw-color-paper)] p-2 shadow-[calc(6px*var(--sw-shadow-scale,1))_calc(6px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           className,
         )}
         role="radiogroup"
@@ -69,12 +69,12 @@ export const CursorPicker = forwardRef<HTMLDivElement, CursorPickerProps>(
               aria-checked={isSelected}
               aria-label={cursor.name}
               className={cn(
-                "group relative flex min-h-14 min-w-14 items-center gap-2 border-4 border-black bg-white px-3 py-2 text-left sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)]",
-                "hover:-translate-y-1 hover:shadow-[5px_5px_0_#0B0B0C]",
-                "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#0057FF]",
+                "group relative flex min-h-14 min-w-14 items-center gap-2 border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] bg-[var(--sw-color-surface)] px-3 py-2 text-left sw-motion-shift transition-all duration-[var(--sw-motion-fast,150ms)] ease-[var(--sw-motion-ease,cubic-bezier(0.4,0,0.2,1))]",
+                "hover:-translate-y-1 hover:shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
+                "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-color-focus)]",
                 isSelected
                   ? "translate-x-1 translate-y-1 shadow-none"
-                  : "shadow-[4px_4px_0_#0B0B0C]",
+                  : "shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
               )}
               key={cursor.id}
               onClick={() => setCursor(cursor.id)}
@@ -95,9 +95,9 @@ export const CursorPicker = forwardRef<HTMLDivElement, CursorPickerProps>(
               {showLabels ? (
                 <span
                   className={cn(
-                    "pr-1 font-black uppercase leading-none tracking-normal text-black",
+                    "pr-1 font-black uppercase leading-none tracking-normal text-[color:var(--sw-color-ink)]",
                     isSelected && getSwirskiCursor(cursor.id)?.swatch !== cursor.swatch &&
-                      "bg-white px-1",
+                      "bg-[var(--sw-color-surface)] px-1",
                   )}
                 >
                   {cursor.name}

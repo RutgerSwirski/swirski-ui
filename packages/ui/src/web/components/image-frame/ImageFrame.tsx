@@ -17,9 +17,9 @@ export type ImageFrameProps = {
 } & HTMLAttributes<HTMLDivElement>;
 
 const toneStyles: Record<ImageFrameTone, string> = {
-  paper: "bg-[#F5F5F3]",
-  white: "bg-white",
-  black: "bg-[#0B0B0C] text-white",
+  paper: "bg-[var(--sw-color-paper)]",
+  white: "bg-[var(--sw-color-surface)]",
+  black: "bg-[var(--sw-color-ink)] text-[color:var(--sw-color-surface)]",
 };
 
 export const ImageFrame = forwardRef<HTMLDivElement, ImageFrameProps>(
@@ -44,7 +44,7 @@ export const ImageFrame = forwardRef<HTMLDivElement, ImageFrameProps>(
         className={cn(
           "relative overflow-hidden",
           variant === "default" &&
-            "border-2 border-black shadow-[5px_5px_0_#0B0B0C]",
+            "border-2 border-[color:var(--sw-color-border,#000)] shadow-[calc(5px*var(--sw-shadow-scale,1))_calc(5px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           toneStyles[tone],
           className,
         )}
@@ -55,7 +55,7 @@ export const ImageFrame = forwardRef<HTMLDivElement, ImageFrameProps>(
 
         {caption && (
           <p
-            className="absolute bottom-2 left-2 right-2 w-fit border-2 border-black bg-[#F5F5F3] p-2 text-center text-xs font-black uppercase"
+            className="absolute bottom-2 left-2 right-2 w-fit border-2 border-[color:var(--sw-color-border,#000)] bg-[var(--sw-color-paper)] p-2 text-center text-xs font-black uppercase"
             {...swirskiAttrs("image-frame-caption", { size, tone, variant })}
           >
             {caption}

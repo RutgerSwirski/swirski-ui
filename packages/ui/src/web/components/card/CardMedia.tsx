@@ -34,8 +34,8 @@ export const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(
       <Component
         ref={ref}
         className={cn(
-          "relative overflow-hidden bg-white",
-          variant === "default" && "border-b-4 border-black",
+          "relative overflow-hidden bg-[var(--sw-color-surface)]",
+          variant === "default" && "border-b-4 border-[color:var(--sw-color-border,#000)]",
           className,
         )}
         style={{ aspectRatio: aspect, ...(style as CSSProperties | undefined) }}

@@ -22,7 +22,7 @@ const sizeStyles: Record<SectionLabelSize, string> = {
 
 const toneStyles: Record<SectionLabelTone, string> = {
   yellow: "bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)]",
-  white: "bg-white text-black",
+  white: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
   red: "bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]",
 };
@@ -46,10 +46,10 @@ export const SectionLabel = forwardRef<HTMLHeadingElement, SectionLabelProps>(
       <Component
         ref={ref}
         className={cn(
-          "w-fit -rotate-2 border-4 border-black font-[family-name:var(--sw-font-display)] uppercase tracking-wide",
+          "w-fit -rotate-2 border-4 border-[color:var(--sw-color-border,#000)] font-[family-name:var(--sw-font-display)] uppercase tracking-wide",
           sizeStyles[size],
           toneStyles[tone],
-          variant === "default" && "shadow-[4px_4px_0_#0B0B0C]",
+          variant === "default" && "shadow-[calc(4px*var(--sw-shadow-scale,1))_calc(4px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
           className,
         )}
         {...swirskiAttrs("section-label", { size, tone, variant })}
