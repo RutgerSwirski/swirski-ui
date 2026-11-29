@@ -158,7 +158,7 @@ export default function ComponentsPage() {
         <Grid
           as="section"
           gap="xl"
-          className="lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
+          className="lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]"
         >
           <aside className="min-w-0 lg:sticky lg:top-8 lg:self-start">
             <Card interactive={false} className="min-w-0 bg-docs-surface">
@@ -171,9 +171,10 @@ export default function ComponentsPage() {
                     <Button
                       key={category}
                       href={`#${slugify(category)}`}
+                      size="sm"
                       tone="white"
                       withShadow={false}
-                      className="justify-start text-xs"
+                      className="justify-start text-left"
                     >
                       {category}
                     </Button>
