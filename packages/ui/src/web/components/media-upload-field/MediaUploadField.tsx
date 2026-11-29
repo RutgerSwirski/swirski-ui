@@ -1,0 +1,96 @@
+"use client";
+
+import { ChangeEvent, DragEvent, HTMLAttributes, ReactNode, forwardRef, useEffect, useId, useRef, useState } from "react";
+import { Button } from "../button";
+import { Field, FieldError, FieldHint, Label } from "../field";
+import { Progress } from "../progress";
+import { cn, swirskiAttrs } from "../../system";
+
+export type MediaUploadStatus = "idle" | "uploading" | "success" | "error";
+export type MediaUploadItem = {
+  id: string;
+  file?: File;
+  url?: string;
+  previewUrl?: string;
+  name: string;
+  status: MediaUploadStatus;
+  progress?: number;
+  error?: string;
+};
+export type MediaUploadResult = { url: string };
+export type MediaUploadCallback = (file: File, context: { signal: AbortSignal; onProgress: (progress: number) => void }) => Promise<MediaUploadResult>;
+export type MediaUploadFieldProps = Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> & {
+  label: string;
+  hint?: string;
+  name?: string;
+  accept?: string;
+  multiple?: boolean;
+  maxFiles?: number;
+  maxSize?: number;
+  value?: MediaUploadItem[];
+  defaultValue?: MediaUploadItem[];
+  onValueChange?: (items: MediaUploadItem[]) => void;
+  onUpload?: MediaUploadCallback;
+  renderPreview?: (item: MediaUploadItem, index: number) => ReactNode;
+  disabled?: boolean;
+};
+
+const makeId = () => globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
+
+export const MediaUploadField = forwardRef<HTMLDivElement, MediaUploadFieldProps>(function MediaUploadField(
+  { accept = "image/*", className, defaultValue = [], disabled, hint, label, maxFiles = Number.POSITIVE_INFINITY, maxSize, multiple = true, name, onUpload, onValueChange, renderPreview, value, ...props }, ref,
+) {
+  const controlled = value !== undefined;
+  const [internalItems, setInternalItems] = useState(defaultValue);
+  const items = value ?? internalItems;
+  const itemsRef = useRef(items);
+  const inputId = useId();
+  const [dropActive, setDropActive] = useState(false);
+  const [fieldError, setFieldError] = useState("");
+  const controllers = useRef(new Map<string, AbortController>());
+  useEffect(() => { itemsRef.current = items; }, [items]);
+  useEffect(() => () => { controllers.current.forEach((controller) => controller.abort()); itemsRef.current.forEach((item) => item.previewUrl && URL.revokeObjectURL(item.previewUrl)); }, []);
+  const commit = (next: MediaUploadItem[]) => { itemsRef.current = next; if (!controlled) setInternalItems(next); onValueChange?.(next); };
+  const update = (id: string, patch: Partial<MediaUploadItem>) => commit(itemsRef.current.map((item) => item.id === id ? { ...item, ...patch } : item));
+  const upload = async (item: MediaUploadItem) => {
+    if (!item.file || !onUpload) return;
+    controllers.current.get(item.id)?.abort();
+    const controller = new AbortController(); controllers.current.set(item.id, controller);
+    update(item.id, { status: "uploading", progress: 0, error: undefined });
+    try {
+      const result = await onUpload(item.file, { signal: controller.signal, onProgress: (progress) => update(item.id, { progress: Math.max(0, Math.min(100, progress)) }) });
+      if (!controller.signal.aborted) update(item.id, { status: "success", progress: 100, url: result.url });
+    } catch (error) {
+      if (!controller.signal.aborted) update(item.id, { status: "error", error: error instanceof Error ? error.message : "Upload failed" });
+    } finally { controllers.current.delete(item.id); }
+  };
+  const addFiles = (files: File[]) => {
+    const available = Math.max(0, maxFiles - itemsRef.current.length);
+    const accepted = files.filter((file) => !maxSize || file.size <= maxSize).slice(0, multiple ? available : 1);
+    if (!accepted.length) { setFieldError(maxSize ? "The selected files are too large or exceed the file limit." : "No supported files selected."); return; }
+    setFieldError("");
+    const next = accepted.map<MediaUploadItem>((file) => ({ id: makeId(), file, name: file.name, previewUrl: URL.createObjectURL(file), status: onUpload ? "idle" : "success" }));
+    commit(multiple ? [...itemsRef.current, ...next] : next);
+    if (onUpload) next.forEach((item) => void upload(item));
+  };
+  const onInput = (event: ChangeEvent<HTMLInputElement>) => { addFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = ""; };
+  const remove = (id: string) => { const item = itemsRef.current.find((entry) => entry.id === id); controllers.current.get(id)?.abort(); if (item?.previewUrl) URL.revokeObjectURL(item.previewUrl); commit(itemsRef.current.filter((entry) => entry.id !== id)); };
+  const move = (id: string, offset: number) => { const from = itemsRef.current.findIndex((item) => item.id === id); const to = from + offset; if (from < 0 || to < 0 || to >= itemsRef.current.length) return; const next = [...itemsRef.current]; [next[from], next[to]] = [next[to], next[from]]; commit(next); };
+  const drop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDropActive(false); addFiles(Array.from(event.dataTransfer.files)); };
+  return <Field ref={ref} className={className} disabled={disabled} invalid={Boolean(fieldError)} {...swirskiAttrs("media-upload-field", { variant: multiple ? "multiple" : "single" })} {...props}>
+    <Label htmlFor={inputId}>{label}</Label>
+    <input id={inputId} className="sr-only" type="file" accept={accept} multiple={multiple} disabled={disabled} onChange={onInput} />
+    {name && items.map((item) => item.url && <input key={`input-${item.id}`} type="hidden" name={name} value={item.url} />)}
+    <div className={cn("border-2 border-dashed border-[var(--sw-color-ink)] p-5 text-center", dropActive && "bg-[var(--sw-color-accent,var(--sw-color-yellow))]")} onDragEnter={() => setDropActive(true)} onDragLeave={() => setDropActive(false)} onDragOver={(event) => event.preventDefault()} onDrop={drop}>
+      <p className="font-black uppercase">{dropActive ? "Drop files here" : "Drag files here"}</p>
+      <label htmlFor={inputId} className="mt-3 inline-flex min-h-10 cursor-pointer items-center border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-accent,var(--sw-color-yellow))] px-4 py-2 text-sm font-black uppercase shadow-[var(--sw-shadow-sm)]">Choose files</label>
+    </div>
+    {hint && <FieldHint>{hint}</FieldHint>}{fieldError && <FieldError>{fieldError}</FieldError>}
+    {items.length > 0 && <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{items.map((item, index) => <li key={item.id} className="min-w-0 border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-surface)]">
+      <div className="aspect-square overflow-hidden border-b-2 border-[var(--sw-color-ink)]">{renderPreview ? renderPreview(item, index) : item.previewUrl || item.url ? <img src={item.previewUrl ?? item.url} alt="" className="h-full w-full object-cover" /> : null}</div>
+      <div className="grid gap-2 p-2"><p className="truncate text-xs font-bold">{item.name}</p>{item.status === "uploading" && <Progress value={item.progress ?? 0} aria-label={`Uploading ${item.name}`} />}{item.error && <p className="text-xs font-bold text-red-700">{item.error}</p>}
+      <div className="grid grid-cols-2 gap-2"><Button type="button" size="sm" variant="outline" disabled={disabled || index === 0} aria-label={`Move ${item.name} earlier`} onClick={() => move(item.id, -1)}>←</Button><Button type="button" size="sm" variant="outline" disabled={disabled || index === items.length - 1} aria-label={`Move ${item.name} later`} onClick={() => move(item.id, 1)}>→</Button></div>
+      {item.status === "error" && onUpload && <Button type="button" size="sm" onClick={() => void upload(item)}>Retry</Button>}<Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => remove(item.id)}>Remove</Button></div>
+    </li>)}</ul>}
+  </Field>;
+});

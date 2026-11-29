@@ -3600,6 +3600,87 @@
         }
       ]
     },
+    "filter-bar": {
+      "files": [
+        "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+      ],
+      "props": [
+        {
+          "name": "activeCount",
+          "prop": "activeCount",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "children",
+          "prop": "children",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "defaultExpanded",
+          "prop": "defaultExpanded",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "filtersLabel",
+          "prop": "filtersLabel",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Filters\"",
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "onReset",
+          "prop": "onReset",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "(React.ReactEventHandler<HTMLDivElement> & (() => void))",
+          "required": false,
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "resetLabel",
+          "prop": "resetLabel",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Reset\"",
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "search",
+          "prop": "search",
+          "component": "FilterBar",
+          "sourceType": "FilterBarProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from FilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        }
+      ]
+    },
     "grid": {
       "files": [
         "packages/ui/src/web/components/grid/Grid.tsx"
@@ -3790,6 +3871,193 @@
           "defaultValue": "\"default\"",
           "description": "Generated from ImageFrameProps.",
           "sourceFile": "packages/ui/src/web/components/image-frame/ImageFrame.tsx"
+        }
+      ]
+    },
+    "image-gallery": {
+      "files": [
+        "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+      ],
+      "props": [
+        {
+          "name": "defaultIndex",
+          "prop": "defaultIndex",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "defaultOpen",
+          "prop": "defaultOpen",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "getKey",
+          "prop": "getKey",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "((item: T, index: number) => string)",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "index",
+          "prop": "index",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "items",
+          "prop": "items",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "T[]",
+          "required": true,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "label",
+          "prop": "label",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "onIndexChange",
+          "prop": "onIndexChange",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "((index: number) => void)",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "onOpenChange",
+          "prop": "onOpenChange",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "open",
+          "prop": "open",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "renderImage",
+          "prop": "renderImage",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "(args: ImageGalleryRenderArgs<T>) => ReactNode",
+          "required": true,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "thumbnails",
+          "prop": "thumbnails",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        },
+        {
+          "name": "zoom",
+          "prop": "zoom",
+          "component": "ImageGallery",
+          "sourceType": "ImageGalleryProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from ImageGalleryProps.",
+          "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
+        }
+      ]
+    },
+    "key-value-list": {
+      "files": [
+        "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+      ],
+      "props": [
+        {
+          "name": "KeyValueList.layout",
+          "prop": "layout",
+          "component": "KeyValueList",
+          "sourceType": "KeyValueListProps",
+          "type": "'stacked' | 'aligned'",
+          "required": false,
+          "defaultValue": "\"stacked\"",
+          "description": "Generated from KeyValueListProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
+          "name": "KeyValueList.size",
+          "prop": "size",
+          "component": "KeyValueList",
+          "sourceType": "KeyValueListProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from KeyValueListProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
+          "name": "KeyValueList.tone",
+          "prop": "tone",
+          "component": "KeyValueList",
+          "sourceType": "KeyValueListProps",
+          "type": "'default' | 'muted'",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Generated from KeyValueListProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
+          "name": "KeyValueItem.label",
+          "prop": "label",
+          "component": "KeyValueItem",
+          "sourceType": "KeyValueItemProps",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Generated from KeyValueItemProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
+          "name": "KeyValueItem.value",
+          "prop": "value",
+          "component": "KeyValueItem",
+          "sourceType": "KeyValueItemProps",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Generated from KeyValueItemProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
         }
       ]
     },
@@ -4027,6 +4295,147 @@
           "defaultValue": "\"pixel-dots\"",
           "description": "Generated from LoaderProps.",
           "sourceFile": "packages/ui/src/web/components/loader/Loader.tsx"
+        }
+      ]
+    },
+    "media-upload-field": {
+      "files": [
+        "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+      ],
+      "props": [
+        {
+          "name": "accept",
+          "prop": "accept",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"image/*\"",
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "defaultValue",
+          "prop": "defaultValue",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "MediaUploadItem[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "disabled",
+          "prop": "disabled",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "hint",
+          "prop": "hint",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "label",
+          "prop": "label",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "maxFiles",
+          "prop": "maxFiles",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "Number.POSITIVE_INFINITY",
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "maxSize",
+          "prop": "maxSize",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "multiple",
+          "prop": "multiple",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "name",
+          "prop": "name",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "onUpload",
+          "prop": "onUpload",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "MediaUploadCallback",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "onValueChange",
+          "prop": "onValueChange",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "((items: MediaUploadItem[]) => void)",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "renderPreview",
+          "prop": "renderPreview",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "((item: MediaUploadItem, index: number) => ReactNode)",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
+        },
+        {
+          "name": "value",
+          "prop": "value",
+          "component": "MediaUploadField",
+          "sourceType": "MediaUploadFieldProps",
+          "type": "MediaUploadItem[]",
+          "required": false,
+          "description": "Generated from MediaUploadFieldProps.",
+          "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
         }
       ]
     },
@@ -6522,6 +6931,117 @@
         }
       ]
     },
+    "tag-picker": {
+      "files": [
+        "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+      ],
+      "props": [
+        {
+          "name": "defaultValue",
+          "prop": "defaultValue",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "disabled",
+          "prop": "disabled",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "hint",
+          "prop": "hint",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "label",
+          "prop": "label",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "maxSuggestions",
+          "prop": "maxSuggestions",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "5",
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "name",
+          "prop": "name",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "onValueChange",
+          "prop": "onValueChange",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "((tags: string[]) => void)",
+          "required": false,
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "placeholder",
+          "prop": "placeholder",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Search or add a tag\"",
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "suggestions",
+          "prop": "suggestions",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        },
+        {
+          "name": "value",
+          "prop": "value",
+          "component": "TagPicker",
+          "sourceType": "TagPickerProps",
+          "type": "string[]",
+          "required": false,
+          "description": "Generated from TagPickerProps.",
+          "sourceFile": "packages/ui/src/web/components/tag-picker/TagPicker.tsx"
+        }
+      ]
+    },
     "toast": {
       "files": [
         "packages/ui/src/web/components/toast/Toast.tsx"
@@ -6973,6 +7493,56 @@
           "defaultValue": "\"default\"",
           "description": "Generated from TitleProps.",
           "sourceFile": "packages/ui/src/web/components/typography/Title.tsx"
+        }
+      ]
+    },
+    "deferred-video": {
+      "files": [
+        "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+      ],
+      "props": [
+        {
+          "name": "autoplay",
+          "prop": "autoplay",
+          "component": "DeferredVideo",
+          "sourceType": "DeferredVideoProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from DeferredVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+        },
+        {
+          "name": "rootMargin",
+          "prop": "rootMargin",
+          "component": "DeferredVideo",
+          "sourceType": "DeferredVideoProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"200px 0px\"",
+          "description": "Generated from DeferredVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+        },
+        {
+          "name": "showControlsOnAutoplayFailure",
+          "prop": "showControlsOnAutoplayFailure",
+          "component": "DeferredVideo",
+          "sourceType": "DeferredVideoProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from DeferredVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+        },
+        {
+          "name": "src",
+          "prop": "src",
+          "component": "DeferredVideo",
+          "sourceType": "DeferredVideoProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from DeferredVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
         }
       ]
     },

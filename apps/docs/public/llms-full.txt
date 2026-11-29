@@ -614,6 +614,58 @@ Props:
 - `FieldHint.className`: `string` - Adds classes to helper text.
 - `FieldError.className`: `string` - Adds classes to validation text.
 
+### FilterBar
+
+Responsive search and filter layout with an active count and reset action; filtering and URL state remain app-owned.
+
+Category: Forms
+Docs: https://ui.swirski.dev/components/filter-bar
+Registry: https://ui.swirski.dev/r/filter-bar.json
+Source: `packages/ui/src/components/filter-bar`
+Copy dependencies: `button`
+
+Import:
+```tsx
+import { FilterBar } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<FilterBar search={<SearchField />} activeCount={activeCount} onReset={reset}><StatusFilter /><SortControl /></FilterBar>
+```
+
+Props:
+- `search`: `ReactNode` - App-owned search control.
+- `activeCount`: `number` default 0 - Number shown on the mobile filters trigger.
+- `onReset`: `() => void` - Resets app-owned filter values.
+
+### MediaUploadField
+
+A dropzone with previews, removal, ordering, progress, errors, and retry; the app supplies upload behavior.
+
+Category: Forms
+Docs: https://ui.swirski.dev/components/media-upload-field
+Registry: https://ui.swirski.dev/r/media-upload-field.json
+Source: `packages/ui/src/components/media-upload-field`
+Copy dependencies: `button`, `field`, `progress`
+
+Import:
+```tsx
+import { MediaUploadField } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<MediaUploadField label="Photos" onUpload={async (file, { signal, onProgress }) => upload(file, { signal, onProgress })} />
+```
+
+Props:
+- `label`: `string` required - Accessible field label.
+- `onUpload`: `MediaUploadCallback` - Uploads a file and resolves to its URL.
+- `renderPreview`: `(item, index) => ReactNode` - Overrides preview rendering.
+- `value / defaultValue`: `MediaUploadItem[]` - Controlled or initial media items.
+- `maxFiles / maxSize`: `number` - Client-side selection limits.
+
 ### RadioGroup
 
 A native radio group for choosing one option from a set.
@@ -757,6 +809,32 @@ Props:
 - `className`: `string` - Adds classes to the hidden native checkbox input.
 - `disabled`: `boolean` default false - Disables interaction and dims the wrapper.
 - `...inputProps`: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` - Forwarded to the native switch input.
+
+### TagPicker
+
+A searchable multi-value field that prevents duplicates and submits one native input per tag.
+
+Category: Forms
+Docs: https://ui.swirski.dev/components/tag-picker
+Registry: https://ui.swirski.dev/r/tag-picker.json
+Source: `packages/ui/src/components/tag-picker`
+Copy dependencies: `button`, `field`, `use-controllable-state`
+
+Import:
+```tsx
+import { TagPicker } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<TagPicker name="materials" label="Materials" suggestions={["Denim", "Canvas"]} />
+```
+
+Props:
+- `name`: `string` required - Native form field name repeated for each tag.
+- `label`: `string` required - Accessible label.
+- `suggestions`: `string[]` - Searchable suggested values.
+- `value / defaultValue`: `string[]` - Controlled or initial tags.
 
 ## Interaction
 
@@ -1230,6 +1308,29 @@ Props:
 - `className`: `string` - Adds classes to the root grid.
 - `...elementProps`: `HTMLAttributes<HTMLElement>` - Forwarded to the root element.
 
+### KeyValueList
+
+A semantic description list for stacked or aligned labeled values.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/key-value-list
+Registry: https://ui.swirski.dev/r/key-value-list.json
+Source: `packages/ui/src/components/key-value-list`
+
+Import:
+```tsx
+import { KeyValueItem, KeyValueList } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<KeyValueList layout="aligned"><KeyValueItem label="Year" value="2026" /></KeyValueList>
+```
+
+Props:
+- `layout`: `"stacked" | "aligned"` default "stacked" - Controls label and value alignment.
+- `label / value`: `ReactNode` required - KeyValueItem content.
+
 ### Navbar
 
 Composable header primitives with a reusable hamburger menu for mobile navigation.
@@ -1416,6 +1517,32 @@ Props:
 
 ## Media
 
+### DeferredVideo
+
+Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/deferred-video
+Registry: https://ui.swirski.dev/r/deferred-video.json
+Source: `packages/ui/src/components/deferred-video`
+Copy dependencies: `use-reduced-motion`
+
+Import:
+```tsx
+import { DeferredVideo } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<DeferredVideo src="/studio-loop.mp4" poster="/studio-loop.jpg" loop />
+```
+
+Props:
+- `src`: `string` required - Deferred video URL.
+- `autoplay`: `boolean` default true - Attempts muted playback only when motion preferences allow it.
+- `rootMargin`: `string` default "200px 0px" - Distance from the viewport at which the source loads.
+- `...videoProps`: `VideoHTMLAttributes<HTMLVideoElement>` - Forwarded native video attributes.
+
 ### ImageFrame
 
 A framed media primitive for screenshots, product shots, visual examples and editorial layouts.
@@ -1445,6 +1572,33 @@ Props:
 - `variant`: `"default" | "plain"` default "default" - Toggles the border and offset shadow treatment.
 - `asChild`: `boolean` default false - Renders the child as the root element.
 - `...divProps`: `HTMLAttributes<HTMLDivElement>` - Forwarded to the rendered frame.
+
+### ImageGallery
+
+A controlled or uncontrolled thumbnail gallery with a keyboard lightbox and optional zoom.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/image-gallery
+Registry: https://ui.swirski.dev/r/image-gallery.json
+Source: `packages/ui/src/components/image-gallery`
+Copy dependencies: `button`, `dialog`, `use-controllable-state`
+
+Import:
+```tsx
+import { ImageGallery } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<ImageGallery items={images} renderImage={({ item }) => <Image src={item.src} alt={item.alt} fill />} />
+```
+
+Props:
+- `items`: `T[]` required - Application-owned image records.
+- `renderImage`: `(args) => ReactNode` required - Renders each image using img, Next Image, or another renderer.
+- `index / defaultIndex`: `number` - Controlled or initial active image.
+- `open / defaultOpen`: `boolean` - Controlled or initial lightbox state.
+- `zoom`: `boolean` default false - Enables fullscreen zoom controls.
 
 ## Theming
 

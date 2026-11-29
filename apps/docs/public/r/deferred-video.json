@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "deferred-video",
+  "type": "registry:ui",
+  "title": "Deferred Video",
+  "description": "Viewport-aware video with reduced-motion-safe autoplay.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/use-reduced-motion.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx",
+      "content": "\"use client\";\n\nimport { VideoHTMLAttributes, forwardRef, useEffect, useRef, useState } from \"react\";\nimport { useReducedMotion } from \"../../hooks\";\nimport { cn, swirskiAttrs } from \"../../system\";\n\nexport type DeferredVideoProps = Omit<VideoHTMLAttributes<HTMLVideoElement>, \"src\"> & {\n  src: string;\n  rootMargin?: string;\n  autoplay?: boolean;\n  showControlsOnAutoplayFailure?: boolean;\n};\n\nexport const DeferredVideo = forwardRef<HTMLVideoElement, DeferredVideoProps>(function DeferredVideo(\n  { autoplay = true, className, controls, muted = true, playsInline = true, preload = \"none\", rootMargin = \"200px 0px\", showControlsOnAutoplayFailure = true, src, ...props }, forwardedRef,\n) {\n  const localRef = useRef<HTMLVideoElement | null>(null);\n  const [fallbackControls, setFallbackControls] = useState(false);\n  const reduceMotion = useReducedMotion();\n  const setRef = (node: HTMLVideoElement | null) => {\n    localRef.current = node;\n    if (typeof forwardedRef === \"function\") forwardedRef(node);\n    else if (forwardedRef) forwardedRef.current = node;\n  };\n  useEffect(() => {\n    const video = localRef.current;\n    if (!video) return;\n    const load = () => { if (video.getAttribute(\"src\") !== src) { video.src = src; video.load(); } };\n    const play = () => {\n      load();\n      if (!autoplay || reduceMotion) return;\n      void video.play().catch(() => { if (showControlsOnAutoplayFailure) setFallbackControls(true); });\n    };\n    if (!(\"IntersectionObserver\" in window)) { play(); return () => video.pause(); }\n    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting ? play() : video.pause(), { rootMargin });\n    observer.observe(video);\n    return () => { observer.disconnect(); video.pause(); };\n  }, [autoplay, reduceMotion, rootMargin, showControlsOnAutoplayFailure, src]);\n  return <video ref={setRef} className={cn(\"h-full w-full object-cover\", className)} controls={controls || fallbackControls || reduceMotion || !autoplay} muted={muted} playsInline={playsInline} preload={preload} {...swirskiAttrs(\"deferred-video\", { variant: autoplay ? \"autoplay\" : \"manual\" })} {...props} />;\n});\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/deferred-video/DeferredVideo.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/deferred-video/index.ts",
+      "content": "export * from \"./DeferredVideo\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/deferred-video/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "media"
+  ],
+  "meta": {
+    "swirskiCategory": "media",
+    "swirskiSource": "packages/ui/src/components/deferred-video"
+  }
+}

@@ -38,6 +38,12 @@ import { drawerComponentDoc } from "./drawer/component";
 import { dotGridComponentDoc } from "./dot-grid/component";
 import { lineGridComponentDoc } from "./line-grid/component";
 import { diagonalLinesComponentDoc } from "./diagonal-lines/component";
+import { deferredVideoComponentDoc } from "./deferred-video/component";
+import { filterBarComponentDoc } from "./filter-bar/component";
+import { imageGalleryComponentDoc } from "./image-gallery/component";
+import { keyValueListComponentDoc } from "./key-value-list/component";
+import { mediaUploadFieldComponentDoc } from "./media-upload-field/component";
+import { tagPickerComponentDoc } from "./tag-picker/component";
 
 export type { ComponentDoc, PropDoc } from "../types";
 
@@ -81,4 +87,10 @@ export const componentDocs: ComponentDoc[] = [
   dotGridComponentDoc,
   lineGridComponentDoc,
   diagonalLinesComponentDoc,
+  deferredVideoComponentDoc,
+  filterBarComponentDoc,
+  imageGalleryComponentDoc,
+  keyValueListComponentDoc,
+  mediaUploadFieldComponentDoc,
+  tagPickerComponentDoc,
 ];
