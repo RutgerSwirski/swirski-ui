@@ -5,7 +5,7 @@ export const sliderComponentDoc: ComponentDoc = {
   slug: "slider",
   title: "Slider",
   description: "A native range input for numeric controls.",
-  category: "Forms",
+  category: "Forms & Controls",
   importCode: `import { Slider } from "@swirski/ui";`,
   usageCode: `<Slider defaultValue={64} min={0} max={100} />`,
   preview: <Slider defaultValue={64} min={0} max={100} />,

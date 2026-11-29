@@ -13,7 +13,7 @@ export const selectComponentDoc: ComponentDoc = {
   title: "Select",
   description:
     "A custom dropdown picker for option sets, playground controls and compact forms.",
-  category: "Forms",
+  category: "Forms & Controls",
   importCode: `import { Select } from "@swirski/ui";`,
   usageCode: `<Select
   aria-label="Tone"

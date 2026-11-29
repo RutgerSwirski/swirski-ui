@@ -6,7 +6,7 @@ export const buttonComponentDoc: ComponentDoc = {
   title: "Button",
   description:
     "A bold Swirski UI button used for links, actions and call-to-actions.",
-  category: "Buttons",
+  category: "Forms & Controls",
   importCode: `import { Button } from "@swirski/ui";`,
   usageCode: `<Button href="/pieces">View pieces</Button>`,
   preview: (

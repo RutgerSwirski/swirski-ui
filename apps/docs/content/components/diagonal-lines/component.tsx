@@ -6,7 +6,7 @@ export const diagonalLinesComponentDoc: ComponentDoc = {
   title: "DiagonalLines",
   description:
     "A configurable diagonal stripe background for punchy poster and pop-art compositions.",
-  category: "Backgrounds",
+  category: "Visual Effects",
   importCode: `import { DiagonalLines } from "@swirski/ui";`,
   usageCode: `<div className="relative h-64 overflow-hidden bg-[#FFD400]">
   <DiagonalLines

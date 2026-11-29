@@ -12,7 +12,7 @@ export const breadcrumbComponentDoc: ComponentDoc = {
   slug: "breadcrumb",
   title: "Breadcrumb",
   description: "Navigation trail primitives for docs and app pages.",
-  category: "Layout",
+  category: "Navigation",
   importCode: `import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from "@swirski/ui";`,
   usageCode: `<Breadcrumb>
   <BreadcrumbList>

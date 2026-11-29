@@ -24,7 +24,7 @@ export const navbarComponentDoc: ComponentDoc = {
   title: "Navbar",
   description:
     "Composable header primitives with a reusable hamburger menu for mobile navigation.",
-  category: "Layout",
+  category: "Navigation",
   importCode: `import {
   MobileMenu,
   MobileMenuContent,

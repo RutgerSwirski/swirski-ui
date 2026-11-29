@@ -5,7 +5,7 @@ export const radioGroupComponentDoc: ComponentDoc = {
   slug: "radio-group",
   title: "RadioGroup",
   description: "A native radio group for choosing one option from a set.",
-  category: "Forms",
+  category: "Forms & Controls",
   importCode: `import { RadioGroup } from "@swirski/ui";`,
   usageCode: `<RadioGroup
   name="tone"

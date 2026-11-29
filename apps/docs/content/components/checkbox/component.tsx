@@ -6,7 +6,7 @@ export const checkboxComponentDoc: ComponentDoc = {
   title: "Checkbox",
   description:
     "A native checkbox with a chunky Swirski mark, label and optional description.",
-  category: "Forms",
+  category: "Forms & Controls",
   importCode: `import { Checkbox } from "@swirski/ui";`,
   usageCode: `<Checkbox
   label="Send launch updates"

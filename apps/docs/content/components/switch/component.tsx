@@ -6,7 +6,7 @@ export const switchComponentDoc: ComponentDoc = {
   title: "Switch",
   description:
     "A native checkbox presented as a switch for binary preferences and settings.",
-  category: "Forms",
+  category: "Forms & Controls",
   importCode: `import { Switch } from "@swirski/ui";`,
   usageCode: `<Switch label="Studio mode" defaultChecked />`,
   preview: (

@@ -5,7 +5,7 @@ export const paginationComponentDoc: ComponentDoc = {
   slug: "pagination",
   title: "Pagination",
   description: "Page controls for tables, lists and archives.",
-  category: "Layout",
+  category: "Navigation",
   importCode: `import { Pagination } from "@swirski/ui";`,
   usageCode: `<Pagination page={2} total={5} />`,
   preview: <Pagination page={2} total={5} />,

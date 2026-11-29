@@ -2,7 +2,7 @@ import { FilterBar, Input } from "@swirski/ui";
 import type { ComponentDoc } from "../../types";
 
 export const filterBarComponentDoc: ComponentDoc = {
-  slug: "filter-bar", title: "FilterBar", category: "Forms",
+  slug: "filter-bar", title: "FilterBar", category: "Data Display",
   description: "Responsive search and filter layout with an active count and reset action; filtering and URL state remain app-owned.",
   importCode: `import { FilterBar } from "@swirski/ui";`,
   usageCode: `<FilterBar search={<SearchField />} activeCount={activeCount} onReset={reset}><StatusFilter /><SortControl /></FilterBar>`,

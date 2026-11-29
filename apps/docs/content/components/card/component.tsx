@@ -12,7 +12,7 @@ export const cardComponentDoc: ComponentDoc = {
   title: "Card",
   description:
     "A bordered content block for projects, pieces, links and previews.",
-  category: "Cards",
+  category: "Layout",
   importCode: `import { Card, CardContent, CardTitle, Text } from "@swirski/ui";`,
   usageCode: `<Card>
   <CardContent>

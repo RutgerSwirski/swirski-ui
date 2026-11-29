@@ -1,5 +1,6 @@
 import NavBar from "@/components/NavBar";
-import { componentDocs, type ComponentDoc } from "@/content/components";
+import { componentDocs } from "@/content/components";
+import { componentCategories } from "@/content/types";
 import {
   Badge,
   Button,
@@ -23,27 +24,15 @@ const componentsWithIndex = componentOnlyDocs.map((component, index) => ({
   index,
 }));
 
-const categories = ["Foundations", "Forms", "Navigation", "Overlays", "Feedback", "Swirski patterns"] as const;
-const navigation = new Set(["navbar", "breadcrumb", "pagination", "tabs"]);
-const patterns = new Set(["cursor", "image-frame", "section-label"]);
-
-function usageGroup(component: ComponentDoc) {
-  if (navigation.has(component.slug)) return "Navigation";
-  if (patterns.has(component.slug) || component.category === "Backgrounds") return "Swirski patterns";
-  if (component.category === "Interaction") return "Overlays";
-  if (component.category === "Forms" || component.category === "Feedback") return component.category;
-  return "Foundations";
-}
-
-const componentsByCategory = categories.map((category) => ({
+const componentsByCategory = componentCategories.map((category) => ({
   category,
   components: componentsWithIndex.filter(
-    (component) => usageGroup(component) === category,
+    (component) => component.category === category,
   ),
 }));
 
 function slugify(value: string) {
-  return value.toLowerCase().replace(/\s+/g, "-");
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 export default function ComponentsPage() {
   return (
@@ -123,7 +112,7 @@ export default function ComponentsPage() {
                     Groups
                   </Text>
                   <Title className="mt-1 text-current" order={2} size="h2">
-                    {categories.length}
+                    {componentCategories.length}
                   </Title>
                 </CardContent>
               </Card>
@@ -178,7 +167,7 @@ export default function ComponentsPage() {
                   Categories
                 </Text>
                 <Grid gap="sm">
-                  {categories.map((category) => (
+                  {componentCategories.map((category) => (
                     <Button
                       key={category}
                       href={`#${slugify(category)}`}

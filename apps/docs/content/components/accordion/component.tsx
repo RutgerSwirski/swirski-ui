@@ -11,7 +11,7 @@ export const accordionComponentDoc: ComponentDoc = {
   title: "Accordion",
   description:
     "A disclosure component built on details and summary, with no client JavaScript required.",
-  category: "Disclosure",
+  category: "Disclosure & Overlays",
   importCode: `import {
   Accordion,
   AccordionContent,

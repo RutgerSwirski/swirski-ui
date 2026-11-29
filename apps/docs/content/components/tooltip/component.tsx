@@ -8,7 +8,7 @@ export const tooltipComponentDoc: ComponentDoc = {
   slug: "tooltip",
   title: "Tooltip",
   description: "A compact hover/focus label for icon buttons and dense UI.",
-  category: "Interaction",
+  category: "Disclosure & Overlays",
   importCode: `import { Tooltip } from "@swirski/ui";`,
   usageCode: `<Tooltip content="Save changes">
   <Button>Save</Button>

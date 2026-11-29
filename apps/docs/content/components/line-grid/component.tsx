@@ -6,7 +6,7 @@ export const lineGridComponentDoc: ComponentDoc = {
   title: "LineGrid",
   description:
     "A configurable line grid background with optional heavier accent lines for pop-art surfaces.",
-  category: "Backgrounds",
+  category: "Visual Effects",
   importCode: `import { LineGrid } from "@swirski/ui";`,
   usageCode: `<div className="relative h-64 overflow-hidden bg-[#FFD400]">
   <LineGrid
