@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CodeBlock from "@/components/CodeBlock";
 import NavBar from "@/components/NavBar";
 import {
@@ -55,7 +56,7 @@ import { Button, Card, Title } from "@swirski/ui";`,
     body: "Use the native entrypoint and run the setup helper once so bundled fonts match the web package.",
     code: `pnpm exec swirski-native setup
 
-import { Button, Card, Title } from "@swirski/ui/native";`,
+import { NativeButton, NativeCard, NativeTitle } from "@swirski/ui/native";`,
     tone: "blue" as const,
   },
 ];
@@ -63,8 +64,8 @@ import { Button, Card, Title } from "@swirski/ui/native";`,
 const packageSteps = [
   {
     title: "Install the package",
-    body: "This gives you the complete component library from the @swirski/ui package.",
-    code: "pnpm add @swirski/ui",
+    body: "These examples use the 2.0 beta. Use an untagged npm install for stable 1.3.0.",
+    code: "npm install @swirski/ui@beta\nnpm install @swirski/ui@2.0.0-beta.1",
   },
   {
     title: "Import the styles once",
@@ -337,6 +338,18 @@ export default function GetStartedPage() {
                 ))}
               </Grid>
             </Grid>
+          </section>
+
+          <section id="browser-support" aria-label="Release channels and browser support" className="grid gap-3">
+            <Text>
+              For stable 1.3.0, run <code>npm install @swirski/ui</code>.
+              For beta features and migration, see <Link className="underline" href="/beta">the 2.0 Beta guide</Link>.
+            </Text>
+            <Text>
+              The npm component stylesheet follows Chrome 111+, Firefox 128+ and Safari 16.4+.
+              Source-registry styles require native CSS scope. Use Chrome or Edge 118+,
+              Firefox 146+, or Safari 26.4+ for the registry path.
+            </Text>
           </section>
 
           <WorkflowSection

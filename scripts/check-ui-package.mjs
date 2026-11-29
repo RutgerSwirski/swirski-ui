@@ -18,6 +18,7 @@ const contractDirectory = join(repoRoot, "scripts/fixtures/package-contract");
 const snapshotPath = join(contractDirectory, "baseline.json");
 const baseline = JSON.parse(readFileSync(snapshotPath, "utf8"));
 const updateAdditions = process.argv.includes("--update-additions");
+const packTo = process.argv.find((arg) => arg.startsWith("--pack-to="))?.slice("--pack-to=".length);
 const temporary = mkdtempSync(join(tmpdir(), "swirski-package-check-"));
 const unpacked = join(temporary, "node_modules/@swirski/ui");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -136,6 +137,10 @@ try {
         (_, entries) => `[${entries.split("\n").map((line) => line.trim()).join(" ")}]`);
     writeFileSync(snapshotPath, snapshot + "\n");
     console.log(`Recorded ${additions} additive runtime and declaration entries in the package snapshot.`);
+  }
+  if (packTo) {
+    mkdirSync(packTo, { recursive: true });
+    copyFileSync(archive, join(packTo, pack.filename));
   }
 } finally {
   rmSync(temporary, { recursive: true, force: true });

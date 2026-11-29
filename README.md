@@ -36,6 +36,18 @@ registry         Component registry manifest
 
 ## Install as a component library
 
+This checkout documents [Swirski UI 2.0 Beta 1](docs/release-2.0.0-beta.1.md).
+Use the beta channel or exact version once published. Use untagged npm
+installs for the stable release.
+
+```bash
+npm install @swirski/ui@beta
+npm install @swirski/ui@2.0.0-beta.1
+```
+
+See the [2.0 migration guide](docs/migration-2.0.md) before upgrading.
+
+
 Use Swirski UI like a normal React component package.
 
 ```bash
@@ -341,41 +353,17 @@ registry/swirski.registry.json
 
 ## Release `@swirski/ui`
 
-After a feature branch has been merged into `main`, prepare a release PR from a clean `main` checkout:
+Prepare a release PR from updated `main`. Stable releases accept `patch`,
+`minor` or `major`. Use an exact version for prereleases.
 
 ```bash
 pnpm release:ui patch
+pnpm release:ui 2.0.0-beta.2 --tag beta --dry-run
 ```
 
-Use `minor` for new backwards-compatible features and `major` for breaking changes:
-
-```bash
-pnpm release:ui minor
-pnpm release:ui major
-```
-
-The release script creates a `release/swirski-ui-x.y.z` branch, bumps `packages/ui/package.json`, regenerates docs and registry artifacts, builds `packages/ui`, pushes the branch, and opens a PR.
-
-After the release PR is merged, publish and tag the package from an updated `main` checkout:
-
-```bash
-git checkout main
-git pull --ff-only
-pnpm release:ui --publish
-```
-
-To preview either step without changing files:
-
-```bash
-pnpm release:ui patch --dry-run
-pnpm release:ui --publish --dry-run
-```
-
-If npm asks for two-factor auth:
-
-```bash
-pnpm release:ui --publish --otp 123456
-```
+Publishing uses a manually dispatched GitHub Actions workflow, a protected
+environment and npm trusted publishing. See the [release runbook](docs/publishing.md)
+for setup, approval, exact tarball verification and tag recovery.
 
 ## Development
 

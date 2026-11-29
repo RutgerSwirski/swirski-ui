@@ -4,17 +4,18 @@
 
 Generated from `packages/ui/package.json`, `registry/swirski.registry.json`, and docs metadata in `apps/docs/content`.
 
-Current package version: `@swirski/ui@1.3.0`.
+Package version documented here: `@swirski/ui@2.0.0-beta.1`. Untagged installs use npm's stable channel.
 
 Primary install paths:
 
-- Package: `pnpm add @swirski/ui`
+- Package: `npm install @swirski/ui@beta`
 - Swirski CLI: `pnpm add -D @swirski/cli`
 - shadcn registry: `pnpm dlx shadcn@latest add https://ui.swirski.dev/r/button.json`
 
 ## Start Here
 
 - [Home](https://ui.swirski.dev): Product overview and primary workflow choices.
+- [Beta notes and migration](https://ui.swirski.dev/beta): Install the beta and see the tested compatibility and limitations.
 - [Get Started](https://ui.swirski.dev/get-started): Package, Swirski CLI, and shadcn registry setup.
 - [CLI and Registry](https://ui.swirski.dev/cli): Details for `@swirski/cli`, hosted registry URLs, and namespace setup.
 - [System](https://ui.swirski.dev/system): Theme tokens, `SwirskiProvider`, component anatomy, and `asChild` conventions.

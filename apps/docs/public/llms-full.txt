@@ -2,7 +2,7 @@
 
 Generated from `packages/ui/package.json`, `registry/swirski.registry.json`, and docs metadata in `apps/docs/content`.
 
-Current package version: `@swirski/ui@1.3.0`.
+Package version documented here: `@swirski/ui@2.0.0-beta.1`. Untagged installs use npm's stable channel.
 
 Docs site: https://ui.swirski.dev
 
@@ -19,7 +19,7 @@ The visual language is loud but practical: strong borders, hard offset shadows, 
 ### Package
 
 ```bash
-pnpm add @swirski/ui
+npm install @swirski/ui@beta
 ```
 
 Import styles once in the app entry:

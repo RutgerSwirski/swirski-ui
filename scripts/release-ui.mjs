@@ -1,436 +1,165 @@
 #!/usr/bin/env node
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { assertUnpublished, npmRegistry, releaseDetails } from "./ui-release-policy.mjs";
 
-const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const packageJsonPath = join(rootDir, "packages/ui/package.json");
-const packageJsonRelPath = "packages/ui/package.json";
-const allowedBumps = new Set(["patch", "minor", "major"]);
-const flagsWithValues = new Set(["--base", "--branch", "--otp"]);
-const windowsCommandShims = new Set(["npm", "pnpm", "npx", "yarn"]);
-const generatedArtifactPaths = [
-  "apps/docs/content/generated-props.json",
-  "apps/docs/public/llms.txt",
-  "apps/docs/public/llms-full.txt",
-  "apps/docs/public/registry.json",
-  "apps/docs/public/r",
+const root = fileURLToPath(new URL("../", import.meta.url));
+const packagePath = "packages/ui/package.json";
+const packageJsonPath = join(root, packagePath);
+const generatedArtifacts = [
+  "apps/docs/content/generated-props.json", "apps/docs/public/llms.txt",
+  "apps/docs/public/llms-full.txt", "apps/docs/public/registry.json", "apps/docs/public/r",
 ];
 
-const args = process.argv.slice(2);
-const positionals = getPositionals();
-const bump = positionals[0];
-const dryRun = args.includes("--dry-run");
-const noPublish = args.includes("--no-publish");
-const noPush = args.includes("--no-push");
-const noPr = args.includes("--no-pr");
-const publish = args.includes("--publish");
-const allowBranch = args.includes("--allow-branch");
-const help = args.includes("--help") || args.includes("-h");
-const baseBranchArg = getFlagValue("--base");
-const releaseBranchArg = getFlagValue("--branch");
-const otp = getFlagValue("--otp");
+const string = { type: "string" };
+const boolean = { type: "boolean" };
+const { values: options, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    base: string, branch: string, tag: string, otp: string, publish: boolean,
+    "dry-run": boolean, "no-publish": boolean, "no-push": boolean, "no-pr": boolean,
+    "allow-branch": boolean, help: { ...boolean, short: "h" },
+  },
+});
 
-if (help) {
-  printUsage();
-  process.exit(0);
-}
+try {
+  if (options.help) {
+    console.log(`Usage:
+  pnpm release:ui <patch|minor|major|version> [--tag <tag>] [--dry-run] [--no-push|--no-pr]
+  pnpm release:ui --publish [--tag <tag>] [--dry-run] [--no-push] [--otp <code>]
 
-for (const flag of flagsWithValues) {
-  if (args.includes(flag) && getFlagValue(flag) === undefined) {
-    console.error(`${flag} requires a value.`);
-    process.exit(1);
-  }
-}
-
-if (positionals.length > 1) {
-  console.error(`Unexpected arguments: ${positionals.slice(1).join(" ")}`);
-  process.exit(1);
-}
-
-if (publish && bump) {
-  console.error("Do not pass a version bump with --publish. Publish uses the current package version.");
-  process.exit(1);
-}
-
-if (publish && noPublish) {
-  console.error("--publish and --no-publish cannot be used together.");
-  process.exit(1);
-}
-
-if (publish && noPr) {
-  console.error("--no-pr only applies when preparing a release PR.");
-  process.exit(1);
-}
-
-if (publish) {
-  publishCurrentVersion();
-  process.exit(0);
-}
-
-if (!bump) {
-  printUsage();
-  process.exit(1);
-}
-
-if (!allowedBumps.has(bump) && !isExactVersion(bump)) {
-  console.error(`Unknown version bump "${bump}". Use patch, minor, major, or an exact x.y.z version.`);
-  process.exit(1);
-}
-
-prepareReleasePr();
-
-function prepareReleasePr() {
-  const packageJson = readPackageJson();
-  const currentVersion = packageJson.version;
-  const nextVersion = allowedBumps.has(bump) ? bumpVersion(currentVersion, bump) : bump;
-  const currentBranch = gitOutput(["branch", "--show-current"]);
-  const baseBranch = baseBranchArg ?? currentBranch;
-  const releaseBranch = releaseBranchArg ?? `release/swirski-ui-${nextVersion}`;
-
-  console.log(`Preparing @swirski/ui ${currentVersion} -> ${nextVersion}`);
-
-  assertMainBranch(currentBranch, "Release PRs");
-  assertMainBranch(baseBranch, "Release PR target");
-
-  if (!dryRun) {
-    assertCleanGit();
-    assertLocalBranchDoesNotExist(releaseBranch);
-    run("git", ["switch", "-c", releaseBranch]);
-    writePackageVersion(nextVersion);
-    run("pnpm", ["artifacts:update"]);
-  }
-
-  run("pnpm", ["--filter", "@swirski/ui", "build"]);
-  run("pnpm", ["check:ui-package"]);
-
-  if (dryRun) {
-    console.log(`Dry run complete. Real release would create ${releaseBranch} and open a PR into ${baseBranch}.`);
-    return;
-  }
-
-  run("git", ["add", packageJsonRelPath, ...generatedArtifactPaths]);
-  run("git", ["commit", "-m", `Release @swirski/ui v${nextVersion}`]);
-
-  if (noPush) {
-    console.log(`Release branch ${releaseBranch} is ready locally. Push it and open a PR when ready.`);
-    return;
-  }
-
-  run("git", ["push", "-u", "origin", releaseBranch]);
-
-  if (!noPr) {
-    openReleasePr({
-      baseBranch,
-      releaseBranch,
-      currentVersion,
-      nextVersion,
-    });
-  }
-
-  console.log(`Release PR prepared for @swirski/ui@${nextVersion}. Publish after the PR is merged with:`);
-  console.log("  pnpm release:ui --publish");
-}
-
-function publishCurrentVersion() {
-  const packageJson = readPackageJson();
-  const currentVersion = packageJson.version;
-  const tagName = `swirski-ui@${currentVersion}`;
-  const currentBranch = gitOutput(["branch", "--show-current"]);
-
-  console.log(`Publishing @swirski/ui@${currentVersion}`);
-
-  assertMainBranch(currentBranch, "Publishing");
-
-  if (!dryRun) {
-    assertCleanGit();
-  }
-
-  if (!dryRun && npmPackageVersionExists(currentVersion)) {
-    console.error(`@swirski/ui@${currentVersion} already exists on npm.`);
-    process.exit(1);
-  }
-
-  if (!dryRun) {
-    run("npm", ["whoami"]);
-  }
-
-  run("pnpm", ["--filter", "@swirski/ui", "build"]);
-  run("pnpm", ["check:ui-package"]);
-
-  run("pnpm", [
-    "--filter",
-    "@swirski/ui",
-    "publish",
-    ...(dryRun ? ["--dry-run"] : []),
-    "--access",
-    "public",
-    "--no-git-checks",
-    ...otpArgs(),
-  ]);
-
-  if (dryRun) {
-    console.log(`Dry run complete. Real publish would publish @swirski/ui@${currentVersion}.`);
-    return;
-  }
-
-  ensureLocalTag(tagName);
-
-  if (!noPush) {
-    run("git", ["push", "origin", tagName]);
-  }
-
-  console.log(`Released @swirski/ui@${currentVersion}.`);
-}
-
-function printUsage() {
-  console.log(`
-Usage:
-  pnpm release:ui <patch|minor|major|x.y.z> [options]
-  pnpm release:ui --publish [options]
-
-Examples:
-  pnpm release:ui patch
-  pnpm release:ui minor --dry-run
-  pnpm release:ui --publish
-  pnpm release:ui --publish --otp 123456
-
-Options:
-  --publish        Publish the current package version and push its tag.
-  --dry-run        Build and preview the selected release step.
-  --branch <name>  Release branch name. Defaults to release/swirski-ui-x.y.z.
-  --base <name>    PR target branch. Defaults to the current branch.
-  --no-pr          Push the release branch without opening a PR.
-  --no-push        Leave the release branch or tag local.
-  --allow-branch   Allow preparing or publishing from a branch other than main/master.
-  --otp <code>     Pass an npm two-factor auth code when publishing.
-`);
-}
-
-function run(command, commandArgs) {
-  console.log(`$ ${[command, ...commandArgs].join(" ")}`);
-
-  try {
-    execCommand(command, commandArgs, {
-      cwd: rootDir,
-      stdio: "inherit",
-    });
-  } catch (error) {
-    if (typeof error.status === "number") {
-      process.exit(error.status);
+Exact versions support prereleases such as 2.0.0-beta.1 and 2.0.0-rc.1.
+Beta uses beta, other prereleases use next, and stable uses latest.
+Use the approved Publish Swirski UI workflow for real prerelease publication.
+--allow-branch permits preparation and publish dry runs from a non-main branch.
+--base and --branch override the release PR base and branch for preparation.`);
+  } else {
+    if (positionals.length > 1 || (options.publish ? positionals.length !== 0 : positionals.length !== 1)) {
+      throw new Error("Specify one release version or bump, or use --publish by itself.");
     }
-
-    throw error;
+    if (options.publish && (options["no-publish"] || options["no-pr"] || options.base || options.branch)) {
+      throw new Error("--publish cannot be combined with release PR options.");
+    }
+    if (!options.publish && options.otp) throw new Error("--otp is only used with --publish.");
+    const manifest = JSON.parse(readFileSync(packageJsonPath, "utf8"));
+    const branch = output("git", ["branch", "--show-current"]).trim();
+    if (options.publish) publishCurrent(manifest.version, branch);
+    else prepare(manifest, branch);
   }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
 }
 
-function gitOutput(commandArgs) {
-  return execCommand("git", commandArgs, {
-    cwd: rootDir,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  }).trim();
-}
-
-function assertCleanGit() {
-  const status = gitOutput(["status", "--porcelain"]);
-
-  if (status) {
-    console.error("Release requires a clean git worktree.");
-    console.error(status);
-    process.exit(1);
-  }
-}
-
-function assertMainBranch(branchName, action) {
-  if (!branchName) {
-    console.error(`${action} requires a named git branch.`);
-    process.exit(1);
-  }
-
-  if (!allowBranch && !["main", "master"].includes(branchName)) {
-    console.error(`${action} should run from main/master after merge. Current branch: ${branchName}.`);
-    console.error("Use --allow-branch if this is intentional.");
-    process.exit(1);
-  }
-}
-
-function assertLocalBranchDoesNotExist(branchName) {
-  if (gitSucceeds(["show-ref", "--verify", "--quiet", `refs/heads/${branchName}`])) {
-    console.error(`Local branch ${branchName} already exists.`);
-    process.exit(1);
-  }
-}
-
-function ensureLocalTag(tagName) {
-  if (!gitSucceeds(["show-ref", "--verify", "--quiet", `refs/tags/${tagName}`])) {
-    run("git", ["tag", tagName]);
-    return;
-  }
-
-  const tagSha = gitOutput(["rev-parse", `${tagName}^{}`]);
-  const headSha = gitOutput(["rev-parse", "HEAD"]);
-
-  if (tagSha !== headSha) {
-    console.error(`Tag ${tagName} already exists and does not point at HEAD.`);
-    process.exit(1);
-  }
-
-  console.log(`Tag ${tagName} already exists at HEAD.`);
-}
-
-function openReleasePr({ baseBranch, releaseBranch, currentVersion, nextVersion }) {
-  if (!commandSucceeds("gh", ["--version"])) {
-    console.error("GitHub CLI is required to open the release PR. Install gh or rerun with --no-pr.");
-    process.exit(1);
-  }
-
-  const title = `Release @swirski/ui v${nextVersion}`;
-  const body = [
-    `Release @swirski/ui ${currentVersion} -> ${nextVersion}.`,
-    "",
-    "After this PR merges, publish and tag the package from main:",
-    "",
-    "```bash",
-    "pnpm release:ui --publish",
-    "```",
-  ].join("\n");
-
-  run("gh", ["pr", "create", "--base", baseBranch, "--head", releaseBranch, "--title", title, "--body", body]);
-}
-
-function npmPackageVersionExists(version) {
-  return commandSucceeds("npm", [
-    "view",
-    `@swirski/ui@${version}`,
-    "version",
-    "--registry=https://registry.npmjs.org/",
-  ]);
-}
-
-function gitSucceeds(commandArgs) {
-  return commandSucceeds("git", commandArgs);
-}
-
-function commandSucceeds(command, commandArgs) {
-  try {
-    execCommand(command, commandArgs, {
-      cwd: rootDir,
-      stdio: "ignore",
-    });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function execCommand(command, commandArgs, options) {
-  const executable = windowsCommand(command);
-
-  return execFileSync(executable, commandArgs, {
-    ...options,
-    shell: process.platform === "win32" && executable.endsWith(".cmd"),
+function execute(command, args, capture = false) {
+  const windows = process.platform === "win32" && ["npm", "pnpm"].includes(command);
+  return execFileSync(windows ? `${command}.cmd` : command, args, {
+    cwd: root, encoding: "utf8", stdio: capture ? "pipe" : "inherit", shell: windows,
   });
 }
 
-function windowsCommand(command) {
-  if (process.platform === "win32" && windowsCommandShims.has(command)) {
-    return `${command}.cmd`;
-  }
-
-  return command;
+function output(command, args) {
+  return execute(command, args, true);
 }
 
-function readPackageJson() {
-  return JSON.parse(readFileSync(packageJsonPath, "utf8"));
+function verifyCleanMain() {
+  if (output("git", ["status", "--porcelain"]).trim()) throw new Error("Release requires a clean working tree.");
+  execute("git", ["fetch", "origin", "main"]);
+  if (output("git", ["rev-parse", "HEAD"]).trim() !== output("git", ["rev-parse", "origin/main"]).trim()) {
+    throw new Error("Update your checkout to origin/main before preparing or publishing the release.");
+  }
 }
 
-function writePackageVersion(version) {
-  const nextPackageJson = {
-    ...readPackageJson(),
-    version,
-  };
-
-  writeFileSync(packageJsonPath, `${JSON.stringify(nextPackageJson, null, 2)}\n`);
+function prepare(manifest, currentBranch) {
+  const version = bump(manifest.version, positionals[0]);
+  const release = releaseDetails(version, options.tag);
+  const branch = options.branch ?? release.branch;
+  const base = options.base ?? "main";
+  if (!currentBranch || (!options["allow-branch"] && (currentBranch !== "main" || base !== "main"))) {
+    throw new Error("Prepare the release from main into main.");
+  }
+  if (release.prerelease && (branch !== release.branch || base !== "main")) {
+    throw new Error(`Prerelease PRs must use ${release.branch} and target main.`);
+  }
+  assertUnpublished(version);
+  if (options["dry-run"]) {
+    console.log(`Dry run: prepare ${branch} into ${base} for @swirski/ui@${version} with npm tag ${release.tag}.`);
+    return;
+  }
+  if (currentBranch === "main") verifyCleanMain();
+  else if (output("git", ["status", "--porcelain"]).trim()) throw new Error("Release requires a clean working tree.");
+  execute("git", ["check-ref-format", "--branch", branch]);
+  execute("git", ["switch", "-c", branch]);
+  writeFileSync(packageJsonPath, JSON.stringify({ ...manifest, version }, null, 2) + "\n");
+  execute("pnpm", ["artifacts:update"]);
+  execute("pnpm", ["build:ui"]);
+  execute("pnpm", ["check:ui-package", "--skip-build"]);
+  execute("git", ["add", packagePath, ...generatedArtifacts]);
+  execute("git", ["commit", "-m", `Release @swirski/ui v${version}`]);
+  if (!options["no-push"]) {
+    execute("git", ["push", "-u", "origin", branch]);
+    if (!options["no-pr"]) {
+      const directory = mkdtempSync(join(tmpdir(), "swirski-release-"));
+      const body = join(directory, "body.md");
+      try {
+        writeFileSync(body, `Prepare @swirski/ui@${version} for the \`${release.tag}\` dist-tag. Follow the [release runbook](docs/publishing.md) after merge.\n`);
+        execute("gh", ["pr", "create", "--base", base, "--head", branch, "--title", `Release @swirski/ui v${version}`, "--body-file", body]);
+      } finally {
+        rmSync(directory, { recursive: true, force: true });
+      }
+    }
+  }
 }
 
-function bumpVersion(version, releaseType) {
-  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
-
-  if (!match) {
-    throw new Error(`Cannot bump non-standard version "${version}". Use an exact x.y.z version.`);
-  }
-
-  let [, major, minor, patch] = match.map(Number);
-
-  if (releaseType === "major") {
-    major += 1;
-    minor = 0;
-    patch = 0;
-  }
-
-  if (releaseType === "minor") {
-    minor += 1;
-    patch = 0;
-  }
-
-  if (releaseType === "patch") {
-    patch += 1;
-  }
-
+function bump(currentVersion, requested) {
+  if (!["patch", "minor", "major"].includes(requested)) return requested;
+  if (!/^\d+\.\d+\.\d+$/.test(currentVersion)) throw new Error("Promote a prerelease by specifying the exact stable version.");
+  let [major, minor, patch] = currentVersion.split(".").map(Number);
+  if (requested === "major") [major, minor, patch] = [major + 1, 0, 0];
+  if (requested === "minor") [minor, patch] = [minor + 1, 0];
+  if (requested === "patch") patch++;
   return `${major}.${minor}.${patch}`;
 }
 
-function isExactVersion(version) {
-  return /^\d+\.\d+\.\d+$/.test(version);
-}
-
-function getPositionals() {
-  const positionals = [];
-
-  for (let index = 0; index < args.length; index += 1) {
-    const arg = args[index];
-
-    if (arg.startsWith("-")) {
-      const flag = arg.includes("=") ? arg.slice(0, arg.indexOf("=")) : arg;
-
-      if (flagsWithValues.has(flag) && !arg.includes("=")) {
-        index += 1;
-      }
-
-      continue;
+function publishCurrent(version, branch) {
+  const release = releaseDetails(version, options.tag);
+  const dryRun = options["dry-run"];
+  if (dryRun) {
+    if (branch !== "main" && branch !== release.branch && !options["allow-branch"]) {
+      throw new Error(`Run the dry run on main or ${release.branch}.`);
     }
-
-    positionals.push(arg);
+  } else {
+    if (release.prerelease) throw new Error("Publish prereleases using the approved Publish Swirski UI workflow.");
+    if (branch !== "main") throw new Error("Publish from main.");
+    verifyCleanMain();
+    assertUnpublished(version);
+    const tag = `refs/tags/${release.gitTag}`;
+    if (output("git", ["tag", "--list", release.gitTag]).trim() ||
+        output("git", ["ls-remote", "--tags", "origin", tag]).trim()) {
+      throw new Error(`The release tag ${release.gitTag} already exists.`);
+    }
   }
-
-  return positionals;
-}
-
-function getFlagValue(flag) {
-  const equalsArg = args.find((arg) => arg.startsWith(`${flag}=`));
-
-  if (equalsArg) {
-    return equalsArg.slice(flag.length + 1);
+  const directory = mkdtempSync(join(tmpdir(), "swirski-release-"));
+  try {
+    execute("pnpm", ["build:ui"]);
+    execute("pnpm", ["check:ui-package", "--skip-build", `--pack-to=${directory}`]);
+    execute("npm", [
+      "publish", join(directory, release.filename), "--access=public", `--registry=${npmRegistry}`,
+      `--tag=${release.tag}`, "--ignore-scripts",
+      ...(dryRun ? ["--dry-run"] : options.otp ? ["--otp", options.otp] : []),
+    ]);
+    if (dryRun) {
+      console.log(`Dry run passed for @swirski/ui@${version} under ${release.tag}.`);
+      return;
+    }
+    execute("git", ["tag", release.gitTag]);
+    if (!options["no-push"]) execute("git", ["push", "origin", `refs/tags/${release.gitTag}`]);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
   }
-
-  const flagIndex = args.indexOf(flag);
-
-  if (flagIndex === -1) {
-    return undefined;
-  }
-
-  const value = args[flagIndex + 1];
-
-  if (!value || value.startsWith("-")) {
-    return undefined;
-  }
-
-  return value;
-}
-
-function otpArgs() {
-  return otp ? ["--otp", otp] : [];
 }
