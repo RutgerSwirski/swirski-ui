@@ -1517,32 +1517,6 @@ Props:
 
 ## Media
 
-### DeferredVideo
-
-Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred.
-
-Category: Media
-Docs: https://ui.swirski.dev/components/deferred-video
-Registry: https://ui.swirski.dev/r/deferred-video.json
-Source: `packages/ui/src/components/deferred-video`
-Copy dependencies: `use-reduced-motion`
-
-Import:
-```tsx
-import { DeferredVideo } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<DeferredVideo src="/studio-loop.mp4" poster="/studio-loop.jpg" loop />
-```
-
-Props:
-- `src`: `string` required - Deferred video URL.
-- `autoplay`: `boolean` default true - Attempts muted playback only when motion preferences allow it.
-- `rootMargin`: `string` default "200px 0px" - Distance from the viewport at which the source loads.
-- `...videoProps`: `VideoHTMLAttributes<HTMLVideoElement>` - Forwarded native video attributes.
-
 ### ImageFrame
 
 A framed media primitive for screenshots, product shots, visual examples and editorial layouts.
@@ -1599,6 +1573,32 @@ Props:
 - `index / defaultIndex`: `number` - Controlled or initial active image.
 - `open / defaultOpen`: `boolean` - Controlled or initial lightbox state.
 - `zoom`: `boolean` default false - Enables fullscreen zoom controls.
+
+### ViewportVideo
+
+Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/viewport-video
+Registry: https://ui.swirski.dev/r/viewport-video.json
+Source: `packages/ui/src/components/viewport-video`
+Copy dependencies: `use-reduced-motion`
+
+Import:
+```tsx
+import { ViewportVideo } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<ViewportVideo src="/studio-loop.mp4" poster="/studio-loop.jpg" loop />
+```
+
+Props:
+- `src`: `string` required - Deferred video URL.
+- `autoplay`: `boolean` default true - Attempts muted playback only when motion preferences allow it.
+- `rootMargin`: `string` default "200px 0px" - Distance from the viewport at which the source loads.
+- `...videoProps`: `VideoHTMLAttributes<HTMLVideoElement>` - Forwarded native video attributes.
 
 ## Theming
 

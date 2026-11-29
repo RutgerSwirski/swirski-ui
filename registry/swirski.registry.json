@@ -45,7 +45,7 @@
     { "name": "toast", "category": "feedback", "description": "Toast provider and status messages.", "source": "packages/ui/src/components/toast", "dependencies": ["use-portal-root"] },
     { "name": "tooltip", "category": "interaction", "description": "Hover/focus label.", "source": "packages/ui/src/components/tooltip", "dependencies": ["use-portal-root"] },
     { "name": "typography", "category": "typography", "description": "Title and Text primitives.", "source": "packages/ui/src/components/typography" },
-    { "name": "deferred-video", "category": "media", "description": "Viewport-aware video with reduced-motion-safe autoplay.", "source": "packages/ui/src/components/deferred-video", "dependencies": ["use-reduced-motion"] },
+    { "name": "viewport-video", "category": "media", "description": "Viewport-aware video with reduced-motion-safe autoplay.", "source": "packages/ui/src/components/viewport-video", "dependencies": ["use-reduced-motion"] },
     { "name": "swirski-provider", "category": "theming", "description": "Theme provider and token helpers.", "source": "packages/ui/src/theme", "dependencies": ["use-portal-root"] },
     { "name": "theme-toggle", "category": "theming", "description": "Controlled light and dark mode switch.", "source": "packages/ui/src/components/theme-toggle", "dependencies": ["switch", "swirski-provider"] },
     { "name": "use-click-outside", "category": "hooks", "description": "Run a callback when pointer events happen outside an element.", "source": "packages/ui/src/hooks/use-click-outside" },

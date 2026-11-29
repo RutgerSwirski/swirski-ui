@@ -4,14 +4,14 @@ import { VideoHTMLAttributes, forwardRef, useEffect, useRef, useState } from "re
 import { useReducedMotion } from "../../hooks";
 import { cn, swirskiAttrs } from "../../system";
 
-export type DeferredVideoProps = Omit<VideoHTMLAttributes<HTMLVideoElement>, "src"> & {
+export type ViewportVideoProps = Omit<VideoHTMLAttributes<HTMLVideoElement>, "src"> & {
   src: string;
   rootMargin?: string;
   autoplay?: boolean;
   showControlsOnAutoplayFailure?: boolean;
 };
 
-export const DeferredVideo = forwardRef<HTMLVideoElement, DeferredVideoProps>(function DeferredVideo(
+export const ViewportVideo = forwardRef<HTMLVideoElement, ViewportVideoProps>(function ViewportVideo(
   { autoplay = true, className, controls, muted = true, playsInline = true, preload = "none", rootMargin = "200px 0px", showControlsOnAutoplayFailure = true, src, ...props }, forwardedRef,
 ) {
   const localRef = useRef<HTMLVideoElement | null>(null);
@@ -36,5 +36,5 @@ export const DeferredVideo = forwardRef<HTMLVideoElement, DeferredVideoProps>(fu
     observer.observe(video);
     return () => { observer.disconnect(); video.pause(); };
   }, [autoplay, reduceMotion, rootMargin, showControlsOnAutoplayFailure, src]);
-  return <video ref={setRef} className={cn("h-full w-full object-cover", className)} controls={controls || fallbackControls || reduceMotion || !autoplay} muted={muted} playsInline={playsInline} preload={preload} {...swirskiAttrs("deferred-video", { variant: autoplay ? "autoplay" : "manual" })} {...props} />;
+  return <video ref={setRef} className={cn("h-full w-full object-cover", className)} controls={controls || fallbackControls || reduceMotion || !autoplay} muted={muted} playsInline={playsInline} preload={preload} {...swirskiAttrs("viewport-video", { variant: autoplay ? "autoplay" : "manual" })} {...props} />;
 });

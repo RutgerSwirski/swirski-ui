@@ -46,7 +46,7 @@ import { keyValueListPlayground } from "./key-value-list/playground";
 import { tagPickerPlayground } from "./tag-picker/playground";
 import { mediaUploadFieldPlayground } from "./media-upload-field/playground";
 import { imageGalleryPlayground } from "./image-gallery/playground";
-import { deferredVideoPlayground } from "./deferred-video/playground";
+import { viewportVideoPlayground } from "./viewport-video/playground";
 import { filterBarPlayground } from "./filter-bar/playground";
 
 export type {
@@ -102,6 +102,6 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   "tag-picker": tagPickerPlayground,
   "media-upload-field": mediaUploadFieldPlayground,
   "image-gallery": imageGalleryPlayground,
-  "deferred-video": deferredVideoPlayground,
+  "viewport-video": viewportVideoPlayground,
   "filter-bar": filterBarPlayground,
 };

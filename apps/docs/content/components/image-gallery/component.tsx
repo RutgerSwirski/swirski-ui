@@ -6,7 +6,7 @@ export const imageGalleryComponentDoc: ComponentDoc = {
   description: "A controlled or uncontrolled thumbnail gallery with a keyboard lightbox and optional zoom.",
   importCode: `import { ImageGallery } from "@swirski/ui";`,
   usageCode: `<ImageGallery items={images} renderImage={({ item }) => <Image src={item.src} alt={item.alt} fill />} />`,
-  preview: <ImageGallery items={["Front", "Back", "Detail"]} renderImage={({ item }) => <span className="flex h-full min-h-32 items-center justify-center bg-[var(--sw-color-yellow)] font-black uppercase">{item}</span>} />,
+  preview: <ImageGallery items={["Front", "Back", "Detail"]} renderImage={({ item }) => <span className="flex h-full min-h-32 items-center justify-center bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)] font-black uppercase">{item}</span>} />,
   props: [
     { name: "items", type: "T[]", required: true, description: "Application-owned image records." },
     { name: "renderImage", type: "(args) => ReactNode", required: true, description: "Renders each image using img, Next Image, or another renderer." },

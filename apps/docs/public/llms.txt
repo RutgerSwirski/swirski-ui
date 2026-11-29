@@ -44,7 +44,6 @@ Primary install paths:
 - [Checkbox](https://ui.swirski.dev/components/checkbox): A native checkbox with a chunky Swirski mark, label and optional description. Import: `import { Checkbox } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/checkbox.json.
 - [Container](https://ui.swirski.dev/components/container): A responsive page-width wrapper for sections, shells and documentation layouts. Import: `import { Container } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/container.json.
 - [Cursor](https://ui.swirski.dev/components/cursor): A playful pixel-art cursor provider with arrow, hover, click, text, zoom, panning and status states. Import: `import { Button, CursorProvider, CursorDock } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/cursor.json.
-- [DeferredVideo](https://ui.swirski.dev/components/deferred-video): Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred. Import: `import { DeferredVideo } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/deferred-video.json.
 - [DiagonalLines](https://ui.swirski.dev/components/diagonal-lines): A configurable diagonal stripe background for punchy poster and pop-art compositions. Import: `import { DiagonalLines } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/diagonal-lines.json.
 - [Dialog](https://ui.swirski.dev/components/dialog): A modal overlay for confirmations, details and focused forms. Import: `import { Dialog, DialogContent, DialogTrigger } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/dialog.json.
 - [DotGrid](https://ui.swirski.dev/components/dot-grid): A configurable dot-grid background for subtle texture, halftone fields and pop-art surfaces. Import: `import { DotGrid } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/dot-grid.json.
@@ -78,6 +77,7 @@ Primary install paths:
 - [Toast](https://ui.swirski.dev/components/toast): Status messages for save states, confirmations and errors. Import: `import { Toast, ToastDescription, ToastTitle } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/toast.json.
 - [Tooltip](https://ui.swirski.dev/components/tooltip): A compact hover/focus label for icon buttons and dense UI. Import: `import { Tooltip } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/tooltip.json.
 - [Typography](https://ui.swirski.dev/components/typography): Heading and body text primitives with semantic controls, reusable scales and Swirski tone presets. Import: `import { Text, Title } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/typography.json.
+- [ViewportVideo](https://ui.swirski.dev/components/viewport-video): Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred. Import: `import { ViewportVideo } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/viewport-video.json.
 
 ## Hook Docs
 

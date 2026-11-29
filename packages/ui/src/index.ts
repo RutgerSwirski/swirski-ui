@@ -93,7 +93,7 @@ export * from "./web/components/tooltip/index";
 
 export * from "./web/components/typography/index";
 
-export * from "./web/components/deferred-video/index";
+export * from "./web/components/viewport-video/index";
 
 export * from "./web/hooks/index";
 

@@ -7496,53 +7496,53 @@
         }
       ]
     },
-    "deferred-video": {
+    "viewport-video": {
       "files": [
-        "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+        "packages/ui/src/web/components/viewport-video/ViewportVideo.tsx"
       ],
       "props": [
         {
           "name": "autoplay",
           "prop": "autoplay",
-          "component": "DeferredVideo",
-          "sourceType": "DeferredVideoProps",
+          "component": "ViewportVideo",
+          "sourceType": "ViewportVideoProps",
           "type": "boolean",
           "required": false,
           "defaultValue": "true",
-          "description": "Generated from DeferredVideoProps.",
-          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+          "description": "Generated from ViewportVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/viewport-video/ViewportVideo.tsx"
         },
         {
           "name": "rootMargin",
           "prop": "rootMargin",
-          "component": "DeferredVideo",
-          "sourceType": "DeferredVideoProps",
+          "component": "ViewportVideo",
+          "sourceType": "ViewportVideoProps",
           "type": "string",
           "required": false,
           "defaultValue": "\"200px 0px\"",
-          "description": "Generated from DeferredVideoProps.",
-          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+          "description": "Generated from ViewportVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/viewport-video/ViewportVideo.tsx"
         },
         {
           "name": "showControlsOnAutoplayFailure",
           "prop": "showControlsOnAutoplayFailure",
-          "component": "DeferredVideo",
-          "sourceType": "DeferredVideoProps",
+          "component": "ViewportVideo",
+          "sourceType": "ViewportVideoProps",
           "type": "boolean",
           "required": false,
           "defaultValue": "true",
-          "description": "Generated from DeferredVideoProps.",
-          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+          "description": "Generated from ViewportVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/viewport-video/ViewportVideo.tsx"
         },
         {
           "name": "src",
           "prop": "src",
-          "component": "DeferredVideo",
-          "sourceType": "DeferredVideoProps",
+          "component": "ViewportVideo",
+          "sourceType": "ViewportVideoProps",
           "type": "string",
           "required": true,
-          "description": "Generated from DeferredVideoProps.",
-          "sourceFile": "packages/ui/src/web/components/deferred-video/DeferredVideo.tsx"
+          "description": "Generated from ViewportVideoProps.",
+          "sourceFile": "packages/ui/src/web/components/viewport-video/ViewportVideo.tsx"
         }
       ]
     },

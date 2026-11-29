@@ -38,7 +38,7 @@ import { drawerComponentDoc } from "./drawer/component";
 import { dotGridComponentDoc } from "./dot-grid/component";
 import { lineGridComponentDoc } from "./line-grid/component";
 import { diagonalLinesComponentDoc } from "./diagonal-lines/component";
-import { deferredVideoComponentDoc } from "./deferred-video/component";
+import { viewportVideoComponentDoc } from "./viewport-video/component";
 import { filterBarComponentDoc } from "./filter-bar/component";
 import { imageGalleryComponentDoc } from "./image-gallery/component";
 import { keyValueListComponentDoc } from "./key-value-list/component";
@@ -87,7 +87,7 @@ export const componentDocs: ComponentDoc[] = [
   dotGridComponentDoc,
   lineGridComponentDoc,
   diagonalLinesComponentDoc,
-  deferredVideoComponentDoc,
+  viewportVideoComponentDoc,
   filterBarComponentDoc,
   imageGalleryComponentDoc,
   keyValueListComponentDoc,

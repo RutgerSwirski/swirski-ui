@@ -40,7 +40,7 @@ export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(function Tag
       <Label htmlFor={inputId}>{label}</Label>
       {hint && <FieldHint>{hint}</FieldHint>}
       {tags.length > 0 && <ul className="flex flex-wrap gap-2" aria-label={`${label} selected tags`}>
-        {tags.map((tag, index) => <li key={`${tag}-${index}`} className="inline-flex items-center gap-1 border-[length:var(--sw-border-width)] border-[var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-accent,var(--sw-color-yellow))] pl-2 text-sm font-bold">
+        {tags.map((tag, index) => <li key={`${tag}-${index}`} className="inline-flex items-center gap-1 border-[length:var(--sw-border-width)] border-[var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-accent,var(--sw-color-yellow))] text-[color:var(--sw-color-on-accent,var(--sw-color-on-yellow))] pl-2 text-sm font-bold">
           <input type="hidden" name={name} value={tag} />
           <span>{tag}</span><button type="button" disabled={disabled} className="min-h-8 min-w-8 font-black" aria-label={`Remove ${tag}`} onClick={() => setTags((current) => current.filter((_, position) => position !== index))}>×</button>
         </li>)}
