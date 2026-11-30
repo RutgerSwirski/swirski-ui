@@ -52,7 +52,9 @@ export async function verifyStudioComponents(browser, url, engine) {
           }));
           assert.equal(dimensions.length, 3);
           for (const [index, [width, height, padding]] of dimensions.entries()) {
-            assert.ok(Math.abs(width - expected[index]) < 0.1 && width === height, `${preset} ${kind}: expected square ${expected[index]}px, got ${width} × ${height}`);
+            // Browser layout engines round fractional CSS pixels differently on each axis.
+            assert.ok(Math.abs(width - expected[index]) < 0.1 && Math.abs(height - expected[index]) < 0.1,
+              `${preset} ${kind}: expected square ${expected[index]}px, got ${width} × ${height}`);
             assert.equal(padding, "0px");
           }
         }
