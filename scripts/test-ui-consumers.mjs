@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,6 +11,7 @@ import { verifyThemes } from "./verify-ui-themes.mjs";
 import { verifyForms } from "./verify-ui-forms.mjs";
 import { verifyInteractions } from "./verify-ui-interactions.mjs";
 import { verifyStudioComponents } from "./verify-ui-studio-components.mjs";
+import { verifyCatalogue } from "./verify-ui-catalogue.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const ui = join(root, "packages/ui");
@@ -64,7 +65,7 @@ function buildHostStyles() {
   ], { cwd: fixture, stdio: "inherit" });
 }
 
-async function verifyBrowsers(names) {
+async function verifyBrowsers(names, catalogueUrl) {
   const engines = { chromium, firefox, webkit };
   const contentTypes = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" };
   const server = createServer((request, response) => {
@@ -137,6 +138,7 @@ async function verifyBrowsers(names) {
         await verifyForms(browser, url);
         await verifyThemes(browser, url, name);
         await verifyStudioComponents(browser, url, name);
+        await verifyCatalogue(browser, catalogueUrl, name);
         console.log(`${name}: interaction, axe, motion, and form checks passed.`);
       } catch (error) {
         throw new Error(`Packed stylesheet failed in ${name} ${browser.version()}`, { cause: error });
@@ -169,6 +171,8 @@ try {
     },
   }));
   mkdirSync(join(fixture, "app"));
+  mkdirSync(join(fixture, "app/catalogue"));
+  copyFileSync(join(root, "apps/docs/app/examples/catalogue/page.tsx"), join(fixture, "app/catalogue/page.tsx"));
   for (const name of ["ThemeProbe.tsx", "CoexistenceProbe.tsx", "coexistence.module.css", "InteractionProbe.tsx", "FormProbe.tsx", "SemanticThemeProbe.tsx", "StudioComponentsProbe.tsx"]) {
     copyFileSync(join(root, "scripts/fixtures/ui-consumer", name), join(fixture, name));
   }
@@ -270,7 +274,23 @@ void start();
   const browsers = process.env.UI_BROWSERS ?? (process.env.CHROMIUM_BIN ? "chromium" : "");
   if (browsers) {
     buildHostStyles();
-    await verifyBrowsers(browsers.split(",").map((name) => name.trim()));
+    const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "0"], { cwd: fixture });
+    try {
+      const url = await new Promise((resolve, reject) => {
+        let output = "";
+        next.stdout.on("data", (chunk) => {
+          output += chunk;
+          const address = output.match(/http:\/\/127\.0\.0\.1:\d+/);
+          if (address) resolve(`${address[0]}/catalogue`);
+        });
+        next.stderr.pipe(process.stderr);
+        next.once("error", reject);
+        next.once("exit", (code) => reject(new Error(`Next.js exited with ${code}`)));
+      });
+      await verifyBrowsers(browsers.split(",").map((name) => name.trim()), url);
+    } finally {
+      next.kill();
+    }
   }
 } finally {
   rmSync(fixture, { recursive: true, force: true });

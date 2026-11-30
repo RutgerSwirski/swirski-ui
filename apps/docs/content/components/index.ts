@@ -41,6 +41,7 @@ import { avatarComponentDoc } from "./avatar/component";
 import { navbarComponentDoc } from "./navbar/component";
 import { breadcrumbComponentDoc } from "./breadcrumb/component";
 import { paginationComponentDoc } from "./pagination/component";
+import { navigationGroupComponentDoc } from "./navigation-group/component";
 import { separatorComponentDoc } from "./separator/component";
 import { drawerComponentDoc } from "./drawer/component";
 import { dotGridComponentDoc } from "./dot-grid/component";
@@ -98,6 +99,7 @@ export const componentDocs: ComponentDoc[] = [
   navbarComponentDoc,
   breadcrumbComponentDoc,
   paginationComponentDoc,
+  navigationGroupComponentDoc,
   separatorComponentDoc,
   drawerComponentDoc,
   dotGridComponentDoc,

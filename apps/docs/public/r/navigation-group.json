@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-group",
+  "type": "registry:ui",
+  "title": "Navigation Group",
+  "description": "Semantic route navigation with current-link styling.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/pagination.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx",
+      "content": "import { forwardRef, type AnchorHTMLAttributes, type HTMLAttributes, type ReactElement, type RefAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system\";\nimport { paginationControlClass } from \"../pagination/pagination-presentation\";\nimport type { PaginationSize, PaginationTone } from \"../pagination/Pagination\";\n\nexport type NavigationGroupProps = HTMLAttributes<HTMLElement> & { orientation?: \"horizontal\" | \"vertical\" };\nexport const NavigationGroup = /* @__PURE__ */ forwardRef<HTMLElement, NavigationGroupProps>(\n  function NavigationGroup({ orientation = \"horizontal\", className, ...props }, ref) {\n    return <nav ref={ref} className={cn(\"flex gap-2\", orientation === \"vertical\" ? \"flex-col items-start\" : \"flex-wrap items-center\", className)}\n      {...swirskiAttrs(\"navigation-group\", { variant: orientation })} {...props} />;\n  },\n);\n\nexport type NavigationItemProps = AnchorHTMLAttributes<HTMLAnchorElement> & {\n  active?: boolean;\n  href: string;\n  renderLink?: (link: AnchorHTMLAttributes<HTMLAnchorElement> & RefAttributes<HTMLAnchorElement> & { href: string }) => ReactElement;\n  size?: PaginationSize;\n  tone?: PaginationTone;\n};\nexport const NavigationItem = /* @__PURE__ */ forwardRef<HTMLAnchorElement, NavigationItemProps>(\n  function NavigationItem({ active, renderLink, size = \"md\", tone = \"yellow\", className, \"aria-current\": current, ...props }, ref) {\n    const link = {\n      ...props,\n      ref: ref ?? undefined,\n      \"aria-current\": current ?? (active ? \"page\" as const : undefined),\n      className: paginationControlClass(size, tone, \"compact\", active ?? (Boolean(current) && current !== \"false\"), cn(\"inline-flex items-center\", className)),\n      ...swirskiAttrs(\"navigation-item\", { size, tone }),\n    };\n    return renderLink ? renderLink(link) : <a {...link} />;\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/navigation-group/NavigationGroup.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/navigation-group/index.ts",
+      "content": "export * from \"./NavigationGroup\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/navigation-group/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/navigation-group"
+  }
+}

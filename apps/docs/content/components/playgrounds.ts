@@ -44,6 +44,7 @@ import { avatarPlayground } from "./avatar/playground";
 import { navbarPlayground } from "./navbar/playground";
 import { breadcrumbPlayground } from "./breadcrumb/playground";
 import { paginationPlayground } from "./pagination/playground";
+import { navigationGroupPlayground } from "./navigation-group/playground";
 import { separatorPlayground } from "./separator/playground";
 import { drawerPlayground } from "./drawer/playground";
 import { containerPlayground } from "./container/playground";
@@ -65,6 +66,7 @@ export type {
 } from "../types";
 
 export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
+  "navigation-group": navigationGroupPlayground,
   "stack": stackPlayground,
   "inline": inlinePlayground,
   "flex": flexPlayground,

@@ -12,7 +12,7 @@ export const selectComponentDoc: ComponentDoc = {
   slug: "select",
   title: "Select",
   description:
-    "A custom dropdown picker for option sets, playground controls and compact forms.",
+    "A custom dropdown picker and a styled native control for forms that submit without JavaScript.",
   category: "Forms & Controls",
   importCode: `import { Select } from "@swirski/ui";`,
   usageCode: `<Select
@@ -24,13 +24,11 @@ export const selectComponentDoc: ComponentDoc = {
     { value: "red", label: "Red" },
   ]}
 />`,
-  compositionCode: `Field
-|-- Label
-|-- Select
-|   \`-- options[]
-|       |-- value
-|       \`-- label
-\`-- FieldHint | FieldError`,
+  compositionCode: `<label htmlFor="category">Category</label>
+<NativeSelect id="category" name="category" defaultValue="" variant="filled">
+  <option value="">All categories</option>
+  <option value="jackets">Jackets</option>
+</NativeSelect>`,
   preview: (
     <div className="max-w-sm">
       <Select

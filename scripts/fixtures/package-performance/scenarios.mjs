@@ -22,6 +22,10 @@ export const scenarios = {
     imports: 'import { ToastProvider, ToastViewport } from "@swirski/ui";',
     content: '<main><ToastProvider maxVisible={2}><p>Notifications</p><ToastViewport position="top-center" /></ToastProvider></main>',
   },
+  catalogue: {
+    imports: 'import { NativeSelect, NativeFilterBar, NavigationGroup, NavigationItem, LinkPagination } from "@swirski/ui";',
+    content: '<main><NavigationGroup aria-label="Views"><NavigationItem href="/pieces" active>All pieces</NavigationItem></NavigationGroup><form><NativeFilterBar defaultExpanded><NativeSelect name="category" aria-label="Category"><option value="">All categories</option></NativeSelect></NativeFilterBar></form><LinkPagination page={1} links={{ pages: [{ href: "/pieces", page: 1 }] }} /></main>',
+  },
   complete: {
     imports: 'import * as ui from "@swirski/ui";',
     content: '<main><ui.SwirskiProvider><ui.Button>Save</ui.Button><output>{Object.keys(ui).sort().join(", ")}</output></ui.SwirskiProvider></main>',

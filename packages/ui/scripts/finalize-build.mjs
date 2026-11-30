@@ -33,7 +33,7 @@ const webFacade = [
   'export * from "./web-client.js";',
   'export { Button, Card, CardBadge, CardContent, CardMedia, CardMeta, CardTitle, Field, FieldDescription, FieldError, FieldHint, FieldLabel, Input, InputField, Label, Textarea, SwirskiProvider, useSwirskiTheme } from "./web-primitives.js";',
   'export { Separator, Skeleton, Progress, Loader } from "./web-static.js";',
-  'export { AspectRatio, Box, EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle, Flex, Inline, Spacer, Stack } from "./web-layout.js";',
+  'export { AspectRatio, Box, EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle, Flex, Inline, LinkPagination, NativeFilterBar, NativeSelect, NavigationGroup, NavigationItem, Spacer, Stack } from "./web-layout.js";',
   'export { createSwirskiTheme, resolveSwirskiTheme, swirskiDefaultTheme, swirskiDarkTheme, swirskiThemePresets } from "./web-theme.js";',
 ].join("\n") + "\n";
 writeFileSync(join(distDir, "index.js"), webFacade);
