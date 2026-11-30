@@ -236,6 +236,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     write("next.config.mjs", "export default { experimental: { cpus: 2 } };");
     write("app/layout.tsx", 'import type { ReactNode } from "react"; export default function Layout({children}: {children: ReactNode}) { return <html lang="en"><body>{children}</body></html>; }');
     for (const [name, { imports, content }] of Object.entries(cases)) {
+      if (name === "complete") continue;
       mkdirSync(join(fixture, "app", name));
       const cssImport = name === "react" ? "" : 'import "@swirski/ui/styles.css";';
       const routeImports = name === "themed" && process.argv.includes("--legacy-theme")
@@ -244,18 +245,13 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       const routeContent = name === "themed" && process.argv.includes("--legacy-theme")
         ? content.replace('createSwirskiTheme({ semantic: { primary: "#254d80" } })', '{ semantic: { primary: "#254d80" } }')
         : content;
-      if (name === "complete") {
-        write(`app/${name}/catalogue.tsx`, `"use client";\n${routeImports}\nexport default function Catalogue() { return ${routeContent}; }`);
-        write(`app/${name}/page.tsx`, `${cssImport}\nexport { default } from "./catalogue";`);
-      } else {
-        write(`app/${name}/page.tsx`, `${cssImport}\n${routeImports}\nexport default function Page() { return ${routeContent}; }`);
-      }
+      write(`app/${name}/page.tsx`, `${cssImport}\n${routeImports}\nexport default function Page() { return ${routeContent}; }`);
     }
-    result.next = { ms: timed(() => run("npm", ["exec", "--", "next", "build"])).ms, routes: {} };
-    for (const name of Object.keys(cases)) {
+    result.next = { ms: 0, routes: {} };
+    function readNextRoute(name) {
       const html = readFileSync(join(fixture, ".next/server/app", `${name}.html`), "utf8");
       const chunks = [...new Set([...html.matchAll(/(?:src|href)="\/_next\/([^"]+\.(?:js|css))"/g)].map((match) => join(fixture, ".next", match[1])))];
-      result.next.routes[name] = {
+      return {
         javascript: sizes(js(chunks)),
         css: sizes(chunks.filter((path) => path.endsWith(".css"))),
         serverMarkup: html.includes("<main"),
@@ -263,9 +259,26 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         themeMarkup: name === "themed" && html.includes("--sw-color-blue:#254d80"),
       };
     }
+    // Keep the namespace import out of the focused build. Turbopack can share
+    // its broader client chunks with unrelated routes in the same project.
+    result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
+    for (const name of Object.keys(cases).filter((name) => name !== "complete")) {
+      result.next.routes[name] = readNextRoute(name);
+    }
     result.next.serverJavascript = sizes(js(files(join(fixture, ".next/server"))));
+
+    for (const name of Object.keys(cases).filter((name) => name !== "react" && name !== "complete")) {
+      rmSync(join(fixture, "app", name), { recursive: true });
+    }
+    mkdirSync(join(fixture, "app", "complete"));
+    write("app/complete/page.tsx", 'import "@swirski/ui/styles.css";\nexport { default } from "./catalogue";');
+    write("app/complete/catalogue.tsx", `"use client";\n${cases.complete.imports}\nexport default function Catalogue() { return ${cases.complete.content}; }`);
+    result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
+    result.next.routes.complete = readNextRoute("complete");
+    result.next.completeControl = readNextRoute("react").javascript;
   }
   if (process.argv.includes("--metro")) result.metro = measureMetro(pack.filename);
+  console.log(JSON.stringify(result, null, 2));
   if (process.argv.includes("--check")) {
     const { button, basics, complete, interactions } = result.vite;
     for (const small of [button, basics]) {
@@ -299,13 +312,14 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
       assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
       assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
-      checkJavaScriptBudgets("Next.js", routes, nextBudgets);
+      const { complete: completeLimit, ...focusedBudgets } = nextBudgets;
+      checkJavaScriptBudgets("Next.js", routes, focusedBudgets);
+      checkBudget("Next.js complete incremental gzip", routes.complete.javascript.gzip - result.next.completeControl.gzip, completeLimit);
       for (const name of Object.keys(nextBudgets)) {
         checkCssBudget(`Next.js ${name} CSS`, routes[name].css, cssBudgets.styles);
       }
     }
   }
-  console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(error.stdout?.toString() ?? "", error.stderr?.toString() ?? "", error.message);
   process.exitCode = 1;
