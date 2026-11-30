@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export function useToastTimer(duration: number, version: string, dismiss: () => void) {
+export function useToastTimer(owner: Document, duration: number, version: string, dismiss: () => void) {
   const interaction = useRef({ hover: false, focus: false });
   const sync = useRef<() => void>(() => {});
 
@@ -11,7 +11,7 @@ export function useToastTimer(duration: number, version: string, dismiss: () => 
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const update = () => {
-      if (interaction.current.hover || interaction.current.focus || document.hidden) {
+      if (interaction.current.hover || interaction.current.focus || owner.hidden) {
         if (timer !== undefined) {
           clearTimeout(timer);
           timer = undefined;
@@ -29,14 +29,14 @@ export function useToastTimer(duration: number, version: string, dismiss: () => 
       }
     };
     sync.current = update;
-    document.addEventListener("visibilitychange", update);
+    owner.addEventListener("visibilitychange", update);
     update();
     return () => {
       clearTimeout(timer);
-      document.removeEventListener("visibilitychange", update);
+      owner.removeEventListener("visibilitychange", update);
       sync.current = () => {};
     };
-  }, [duration, version, dismiss]);
+  }, [owner, duration, version, dismiss]);
 
   return (reason: "hover" | "focus", paused: boolean) => {
     interaction.current[reason] = paused;

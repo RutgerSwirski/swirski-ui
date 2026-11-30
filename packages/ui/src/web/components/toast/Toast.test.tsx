@@ -1,12 +1,141 @@
-import { act, cleanup, fireEvent, renderHook, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
 import { StrictMode, type ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
+import { PortalRootContext } from "../../hooks/use-portal-root/usePortalRoot";
+import { Dialog, DialogContent, DialogTitle } from "../dialog";
 import { ToastProvider, ToastViewport, useToast, useToastActions, type ToastProviderProps } from "./Toast";
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+});
+
+it("keeps queued errors in FIFO order behind persistent notifications", () => {
+  vi.useFakeTimers();
+  const { result } = setup({ maxVisible: 3 });
+  act(() => {
+    result.current.loading({ id: "loading", title: "Uploading" });
+    result.current.addToast({ id: "legacy", title: "Legacy" });
+    result.current.info({ title: "Action", action: { label: "Undo", onClick() {} } });
+    result.current.info("Earlier notice");
+    result.current.error("Queued failure");
+  });
+  tick(10000);
+  expect(result.current.toasts).toHaveLength(5);
+  expect(screen.queryByText("Queued failure")).toBeNull();
+  act(() => result.current.removeToast("legacy"));
+  expect(screen.getByRole("heading", { name: "Earlier notice" })).toBeVisible();
+  tick(5000);
+  expect(document.querySelector('[aria-live="assertive"]')).toHaveTextContent("Queued failure");
+});
+
+it.each(["action", "content"] as const)("expires after an update removes focused %s", (surface) => {
+  vi.useFakeTimers();
+  const { result } = setup();
+  act(() => {
+    result.current.info({
+      id: "notice", title: "Notice", duration: 100,
+      ...(surface === "action"
+        ? { action: { label: "Interactive", onClick() {} } }
+        : { content: <button>Interactive</button> }),
+    });
+  });
+  act(() => screen.getByRole("button", { name: "Interactive" }).focus());
+  tick(500);
+  expect(result.current.toasts).toHaveLength(1);
+  act(() => result.current.update("notice", { [surface]: undefined }));
+  tick(100);
+  expect(result.current.toasts).toHaveLength(0);
+});
+
+it.each([true, false])("settles the loading row when a formatter throws (task resolves: %s)", async (resolves) => {
+  const { result } = setup();
+  const taskError = new Error("offline");
+  const formatError = new Error("formatter");
+  const format = () => { throw formatError; };
+  await act(async () => {
+    const task = resolves ? Promise.resolve("saved") : Promise.reject(taskError);
+    await expect(result.current.promise(task, {
+      loading: "Saving", success: format, error: format,
+    })).rejects.toBe(resolves ? formatError : taskError);
+  });
+  expect(result.current.toasts[0]).toMatchObject({
+    type: "error", title: "Could not display the operation result",
+  });
+});
+
+it("uses the portal document for visibility and cleans up on unmount", () => {
+  vi.useFakeTimers();
+  const frame = document.body.appendChild(document.createElement("iframe"));
+  const owner = frame.contentDocument!;
+  const hidden = vi.spyOn(owner, "hidden", "get").mockReturnValue(true);
+  const { result, unmount } = renderHook(useToast, {
+    wrapper: ({ children }) => (
+      <PortalRootContext.Provider value={owner.body}>
+        <ToastProvider duration={100}>{children}<ToastViewport /></ToastProvider>
+      </PortalRootContext.Provider>
+    ),
+  });
+  try {
+    act(() => { result.current.success("Embedded"); });
+    tick(500);
+    expect(result.current.toasts).toHaveLength(1);
+    hidden.mockReturnValue(false);
+    fireEvent(document, new Event("visibilitychange"));
+    tick(500);
+    expect(result.current.toasts).toHaveLength(1);
+    fireEvent(owner, new Event("visibilitychange"));
+    tick(100);
+    expect(result.current.toasts).toHaveLength(0);
+    act(() => { result.current.success("Unmount"); });
+  } finally {
+    unmount();
+    frame.remove();
+  }
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it.each(["removed", "disabled", "inert"])("skips a %s focus restoration target", (state) => {
+  const { result } = setup();
+  const origin = document.body.appendChild(document.createElement("button"));
+  try {
+    origin.focus();
+    act(() => { result.current.info({ title: "Notice", duration: 0 }); });
+    act(() => screen.getByRole("button", { name: "Dismiss notification" }).focus());
+    const restore = vi.spyOn(origin, "focus");
+    if (state === "removed") origin.remove();
+    if (state === "disabled") origin.disabled = true;
+    if (state === "inert") origin.setAttribute("inert", "");
+    act(() => result.current.dismissAll());
+    expect(restore).not.toHaveBeenCalled();
+  } finally {
+    origin.remove();
+  }
+});
+
+it("leaves focus with an active modal when a background toast is dismissed", () => {
+  const dialog = (open: boolean) => (
+    <Dialog open={open}>
+      <DialogContent><DialogTitle>Confirm change</DialogTitle><button>Confirm</button></DialogContent>
+    </Dialog>
+  );
+  const modal = render(dialog(false));
+  const origin = document.body.appendChild(document.createElement("button"));
+  const notifications = setup();
+  try {
+    origin.focus();
+    act(() => { notifications.result.current.info({ title: "Background", duration: 0 }); });
+    act(() => screen.getByRole("button", { name: "Dismiss notification" }).focus());
+    modal.rerender(dialog(true));
+    const confirm = screen.getByRole("button", { name: "Confirm" });
+    confirm.focus();
+    expect(origin).toHaveAttribute("inert");
+    act(() => notifications.result.current.dismissAll());
+    expect(confirm).toHaveFocus();
+  } finally {
+    origin.remove();
+  }
 });
 
 it("keeps toast actions stable across queued additions and removals", () => {
@@ -69,6 +198,22 @@ it("resumes remaining time only after pointer, focus and document pauses all cle
   expect(result.current.toasts).toHaveLength(1);
   hidden.mockReturnValue(false);
   fireEvent(document, new Event("visibilitychange"));
+  tick(59);
+  expect(result.current.toasts).toHaveLength(1);
+  tick(1);
+  expect(result.current.toasts).toHaveLength(0);
+});
+
+it("clears a canceled pointer pause without waiting for pointer leave", () => {
+  vi.useFakeTimers();
+  const { result } = setup({ duration: 100 });
+  act(() => { result.current.success("Saved"); });
+  const row = screen.getByRole("group", { name: "Notification" });
+  tick(40);
+  fireEvent.pointerEnter(row, { pointerType: "mouse" });
+  tick(500);
+  expect(result.current.toasts).toHaveLength(1);
+  fireEvent.pointerCancel(row);
   tick(59);
   expect(result.current.toasts).toHaveLength(1);
   tick(1);

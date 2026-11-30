@@ -95,6 +95,7 @@ export function ToastProvider({ children, duration = 5000, maxVisible = 3, order
       info: show("info"), loading: show("loading"), neutral: show("neutral"),
       async promise<T>(task: PromiseLike<T>, messages: ToastPromiseMessages<T>) {
         const { id, sequence } = insert({ ...messageInput(messages.loading), type: "loading" }, true);
+        const fail = () => update(id, { ...settled, title: "Could not display the operation result", type: "error" }, sequence);
         let value: T;
         try {
           value = await task;
@@ -102,12 +103,18 @@ export function ToastProvider({ children, duration = 5000, maxVisible = 3, order
           try {
             const message = typeof messages.error === "function" ? messages.error(error) : messages.error;
             update(id, { ...settled, ...messageInput(message), type: "error" }, sequence);
-          } finally {
-            throw error;
+          } catch {
+            fail();
           }
+          throw error;
         }
-        const message = typeof messages.success === "function" ? messages.success(value) : messages.success;
-        update(id, { ...settled, ...messageInput(message), type: "success" }, sequence);
+        try {
+          const message = typeof messages.success === "function" ? messages.success(value) : messages.success;
+          update(id, { ...settled, ...messageInput(message), type: "success" }, sequence);
+        } catch (error) {
+          fail();
+          throw error;
+        }
         return value;
       },
     };

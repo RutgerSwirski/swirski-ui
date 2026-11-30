@@ -158,12 +158,13 @@ const safeRight = "max(1rem, env(safe-area-inset-right))";
 const safeTop = "max(1rem, env(safe-area-inset-top))";
 const safeBottom = "max(1rem, env(safe-area-inset-bottom))";
 
-function ToastRow({ entry, fallback, variant, size, tone }: {
+function ToastRow({ entry, fallback, variant, size, tone, owner }: {
   entry: ReturnType<typeof useToastState>["visible"][number];
   fallback: number;
   variant: ToastVariant;
   size: ToastSize;
   tone?: ToastTone;
+  owner: Document;
 }) {
   const { expire } = useToastState();
   const { id, sequence, revision } = entry;
@@ -172,22 +173,31 @@ function ToastRow({ entry, fallback, variant, size, tone }: {
   const previous = useRef<HTMLElement | null>(null);
   const dismiss = useCallback(() => expire(id, sequence, revision), [expire, id, revision, sequence]);
   const duration = entry.duration ?? (entry.timed && entry.type !== "loading" && !entry.action ? fallback : 0);
-  const pause = useToastTimer(duration, `${sequence}:${revision}`, dismiss);
+  const pause = useToastTimer(owner, duration, `${sequence}:${revision}`, dismiss);
+
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node?.matches(":focus-within")) pause("focus", false);
+    if (owner.elementFromPoint && !node?.matches(":hover")) pause("hover", false);
+  });
 
   useLayoutEffect(() => {
     const node = ref.current;
     return () => {
       const target = previous.current;
-      if (node?.contains(node.ownerDocument.activeElement) && target?.isConnected && !target.closest("[inert]")) {
+      if (node?.matches(":focus-within") && target?.isConnected &&
+          target.ownerDocument === owner && typeof target.focus === "function" &&
+          !target.matches(":disabled") && !target.closest("[inert]")) {
         target.focus({ preventScroll: true });
       }
     };
-  }, []);
+  }, [owner]);
 
   return <Toast ref={ref} role="group" aria-label="Notification" className="pointer-events-auto min-w-0 wrap-anywhere"
     type={entry.type} tone={entry.tone ?? (entry.type ? undefined : tone)} variant={variant} size={size}
     onPointerEnter={(event) => { if (event.pointerType !== "touch") pause("hover", true); }}
     onPointerLeave={() => pause("hover", false)}
+    onPointerCancel={() => pause("hover", false)}
     onFocus={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) previous.current = event.relatedTarget as HTMLElement | null;
       pause("focus", true);
@@ -248,7 +258,7 @@ export const ToastViewport = /* @__PURE__ */ namedComponent("ToastViewport", () 
         <div className="sr-only" aria-live="assertive" aria-relevant="additions text">
           {visible.filter((entry) => entry.type === "error").map((entry) => <div key={`${entry.sequence}:${entry.revision}`}>{announcement(entry)}</div>)}
         </div>
-        {visible.map((entry) => <ToastRow key={entry.id} entry={entry} fallback={duration} variant={variant} size={size} tone={tone} />)}
+        {visible.map((entry) => <ToastRow key={entry.id} entry={entry} fallback={duration} variant={variant} size={size} tone={tone} owner={portalRoot.ownerDocument} />)}
       </div>,
       portalRoot,
     );

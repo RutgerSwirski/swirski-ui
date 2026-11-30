@@ -38,7 +38,7 @@ toast.dismissAll();
 
 Untyped legacy `addToast({ title, description, tone })` remains persistent unless given a duration. Managed semantic toasts default to 5 seconds. Loading and action toasts persist by default. Use `duration: 0` or `Infinity` to persist any toast. An explicit duplicate ID replaces the notification in the same queue slot. An update resets its lifetime while retaining active pause reasons.
 
-The provider admits queued items in first-in, first-out order. `order="newest-first"` reverses only the visible order. Queued notifications start timing after promotion. Hover, focus within the toast, and a hidden document pause the timer. It resumes only after all pause reasons end.
+The provider admits queued items in first-in, first-out order, including errors. `order="newest-first"` reverses only the visible order. If all visible slots are persistent, queued items stay pending until a slot opens. Errors never evict a visible item and are announced when promoted. For failures that require immediate attention, show feedback in the active form or dialog. Queued notifications start timing after promotion. Hover, focus within the toast, and a hidden viewport document pause the timer. It resumes only after all pause reasons end.
 
 The viewport supports top and bottom positions with left, center, and right alignment. It uses safe-area insets and fits narrow screens. Notifications sit below modal overlays. The modal owns focus, and its inert background prevents interaction with existing viewport controls. Timers continue while a modal is open.
 
@@ -67,7 +67,7 @@ toast.error({
 });
 ```
 
-`toast.promise` returns the operation's value or rejects with its error. Await or catch the returned promise. Settlement updates the original notification if it is still present. A dismissed or replaced notification stays dismissed or replaced. An action dismisses its toast after returning unless `dismiss: false` was supplied. Use ordinary field errors alongside a form summary.
+`toast.promise` returns the operation's value or rejects with its error. Await or catch the returned promise. If a message formatter throws, the loading toast becomes a generic error. The returned promise rejects with the operation error if the operation failed, or with the formatter error if the operation succeeded. Settlement updates the original notification if it is still present. A dismissed or replaced notification stays dismissed or replaced. An action dismisses its toast after returning unless `dismiss: false` was supplied. Use ordinary field errors alongside a form summary.
 
 ## Themes and accessibility
 
