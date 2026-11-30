@@ -58,12 +58,12 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
   const itemsRef = useRef(items);
   const inputId = useId();
   const [dropActive, setDropActive] = useState(false);
-  const [fieldError, setFieldError] = useState("");
+  const [fieldError, setFieldError] = useState(false);
   const attempts = useRef(new Map<string, { controller: AbortController; file: File }>());
   const ownedUrls = useRef(new Set<string>());
   const owner = useRef({ controlled, onValueChange });
-  useLayoutEffect(() => { owner.current = { controlled, onValueChange }; }, [controlled, onValueChange]);
   useLayoutEffect(() => {
+    owner.current = { controlled, onValueChange };
     itemsRef.current = items;
     for (const [id, attempt] of attempts.current) {
       if (!items.some((item) => item.id === id && item.file === attempt.file)) {
@@ -77,7 +77,7 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
         URL.revokeObjectURL(url);
       }
     }
-  }, [items]);
+  }, [items, controlled, onValueChange]);
   useEffect(() => {
     const uploads = attempts.current;
     const urls = ownedUrls.current;
@@ -121,7 +121,7 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
     const available = Math.max(0, multiple ? maxFiles - itemsRef.current.length : Math.min(maxFiles, 1));
     const specifiers = accept.toLowerCase().split(",").map((part) => part.trim()).filter(Boolean);
     const accepted = files.filter((file) => accepts(file, specifiers) && (maxSize === undefined || file.size <= maxSize)).slice(0, available);
-    setFieldError(accepted.length < files.length ? "Check file types and limits." : "");
+    setFieldError(accepted.length < files.length);
     if (!accepted.length) return;
     const next = accepted.map<MediaUploadItem>((file) => {
       const previewUrl = URL.createObjectURL(file);
@@ -142,7 +142,7 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
   };
   const move = (id: string, offset: number) => { if (disabled) return; const from = itemsRef.current.findIndex((item) => item.id === id); const to = from + offset; if (from < 0 || to < 0 || to >= itemsRef.current.length) return; const next = [...itemsRef.current]; [next[from], next[to]] = [next[to], next[from]]; commit(next); };
   const drop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDropActive(false); addFiles(Array.from(event.dataTransfer.files)); };
-  return <Field ref={ref} className={className} disabled={disabled} invalid={Boolean(fieldError)} {...swirskiAttrs("media-upload-field", { variant: multiple ? "multiple" : "single" })} {...props}>
+  return <Field ref={ref} className={className} disabled={disabled} invalid={fieldError} {...swirskiAttrs("media-upload-field", { variant: multiple ? "multiple" : "single" })} {...props}>
     <Label htmlFor={inputId}>{label}</Label>
     <input id={inputId} className="sr-only" type="file" accept={accept} multiple={multiple} disabled={disabled} onChange={onInput} />
     {name && items.map((item) => item.url && <input key={`input-${item.id}`} type="hidden" name={name} value={item.url} disabled={disabled} />)}
@@ -150,7 +150,7 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
       <p className="font-black uppercase">{dropActive ? "Drop files here" : "Drag files here"}</p>
       <label htmlFor={disabled ? undefined : inputId} aria-disabled={disabled} className="mt-3 inline-flex min-h-10 cursor-pointer aria-disabled:cursor-not-allowed aria-disabled:opacity-60 items-center border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-accent,var(--sw-color-yellow))] text-[color:var(--sw-color-on-accent,var(--sw-color-on-yellow))] px-4 py-2 text-sm font-black uppercase shadow-[var(--sw-shadow-sm)]">Choose files</label>
     </div>
-    {hint && <FieldHint>{hint}</FieldHint>}{fieldError && <FieldError>{fieldError}</FieldError>}
+    {hint && <FieldHint>{hint}</FieldHint>}{fieldError && <FieldError>Check file types and limits.</FieldError>}
     {items.length > 0 && <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{items.map((item, index) => <li key={item.id} className="min-w-0 border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-surface)]">
       <div className="aspect-square overflow-hidden border-b-2 border-[var(--sw-color-ink)]">{renderPreview ? renderPreview(item, index) : item.previewUrl || item.url ? <img src={item.previewUrl ?? item.url} alt="" className="h-full w-full object-cover" /> : null}</div>
       <div className="grid gap-2 p-2"><p className="truncate text-xs font-bold">{item.name}</p>{item.status === "uploading" && <Progress value={item.progress ?? 0} aria-label={`Uploading ${item.name}`} />}{item.error && <p className="text-xs font-bold text-[color:var(--sw-color-red-text)]">{item.error}</p>}

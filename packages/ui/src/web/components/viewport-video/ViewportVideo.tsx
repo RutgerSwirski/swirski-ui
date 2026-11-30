@@ -2,7 +2,7 @@
 
 import { VideoHTMLAttributes, forwardRef, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../hooks";
-import { cn, swirskiAttrs } from "../../system";
+import { cn, composeRefs, swirskiAttrs } from "../../system";
 
 export type ViewportVideoProps = Omit<VideoHTMLAttributes<HTMLVideoElement>, "src" | "autoPlay"> & {
   src: string;
@@ -17,18 +17,13 @@ export const ViewportVideo = /* @__PURE__ */ forwardRef<HTMLVideoElement, Viewpo
   const localRef = useRef<HTMLVideoElement | null>(null);
   const [rejected, setRejected] = useState(false);
   const reduceMotion = useReducedMotion();
-  useEffect(() => setRejected(false), [src]);
-  const setRef = (node: HTMLVideoElement | null) => {
-    localRef.current = node;
-    if (typeof forwardedRef === "function") forwardedRef(node);
-    else if (forwardedRef) forwardedRef.current = node;
-  };
   useEffect(() => {
     const video = localRef.current;
     if (!video) return;
     let current = true;
     let visible = true;
     if (video.hasAttribute("src") && video.getAttribute("src") !== src) {
+      setRejected(false);
       video.removeAttribute("src");
       video.load();
     }
@@ -49,5 +44,5 @@ export const ViewportVideo = /* @__PURE__ */ forwardRef<HTMLVideoElement, Viewpo
     else play();
     return () => { current = false; observer?.disconnect(); video.pause(); };
   }, [autoplay, reduceMotion, rootMargin, src]);
-  return <video ref={setRef} className={cn("h-full w-full object-cover", className)} controls={controls || (showControlsOnAutoplayFailure && rejected) || reduceMotion || !autoplay} muted={muted} playsInline={playsInline} preload={preload} {...swirskiAttrs("viewport-video", { variant: autoplay ? "autoplay" : "manual" })} {...props} autoPlay={false} />;
+  return <video ref={composeRefs(localRef, forwardedRef)} className={cn("h-full w-full object-cover", className)} controls={controls || (showControlsOnAutoplayFailure && rejected) || reduceMotion || !autoplay} muted={muted} playsInline={playsInline} preload={preload} {...swirskiAttrs("viewport-video", { variant: autoplay ? "autoplay" : "manual" })} {...props} autoPlay={false} />;
 });

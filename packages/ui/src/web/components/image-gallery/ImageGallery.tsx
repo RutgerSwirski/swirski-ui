@@ -28,18 +28,19 @@ function ImageGalleryInner<T>(
 ) {
   const [index, setIndex] = useControllableState({ value: controlledIndex, defaultValue: defaultIndex, onChange: onIndexChange });
   const [open, setOpen] = useControllableState({ value: controlledOpen, defaultValue: defaultOpen, onChange: onOpenChange });
-  const [zoomed, setZoomed] = useState(false);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [pan, setPan] = useState<{ x: number; y: number } | null>(null);
   const drag = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
   const last = Math.max(0, items.length - 1);
-  const resetZoom = useCallback(() => {
+  const toggleZoom = () => {
     drag.current = undefined;
-    setZoomed(false);
-    setPan({ x: 0, y: 0 });
-  }, []);
+    setPan((position) => position ? null : { x: 0, y: 0 });
+  };
   const go = useCallback((next: number) => { setIndex(Math.max(0, Math.min(last, next))); }, [last, setIndex]);
   useEffect(() => { if (index > last) go(last); }, [go, index, last]);
-  useEffect(resetZoom, [open, index, zoom, resetZoom]);
+  useEffect(() => {
+    drag.current = undefined;
+    setPan(null);
+  }, [open, index, zoom]);
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (drag.current?.id === event.pointerId) drag.current = undefined;
   };
@@ -48,7 +49,7 @@ function ImageGalleryInner<T>(
     <Button type="button" size="sm" variant="outline" disabled={index <= 0} aria-label="Previous image" onClick={() => go(index - 1)}>←</Button>
     <span aria-live="polite" className="text-xs font-black uppercase">{items.length ? index + 1 : 0} / {items.length}</span>
     <Button type="button" size="sm" variant="outline" disabled={index >= last} aria-label="Next image" onClick={() => go(index + 1)}>→</Button>
-    {fullscreen && zoom && <Button type="button" size="sm" onClick={() => zoomed ? resetZoom() : setZoomed(true)} aria-pressed={zoomed}>{zoomed ? "Reset zoom" : "Zoom"}</Button>}
+    {fullscreen && zoom && <Button type="button" size="sm" onClick={toggleZoom} aria-pressed={Boolean(pan)}>{pan ? "Reset zoom" : "Zoom"}</Button>}
   </>;
   return <Dialog open={open} onOpenChange={setOpen}>
     <div ref={ref} className={cn("grid gap-3", className)} aria-label={label} {...swirskiAttrs("image-gallery", { variant: thumbnails ? "thumbnails" : "default" })} {...props}>
@@ -73,22 +74,22 @@ function ImageGalleryInner<T>(
         <DialogClose className="shrink-0" aria-label="Close fullscreen image">Close</DialogClose>
       </div>
       <div
-        className={cn("flex min-h-0 flex-1 items-center justify-center overflow-hidden", zoomed && "touch-none cursor-grab active:cursor-grabbing")}
-        onDoubleClick={() => zoom && (zoomed ? resetZoom() : setZoomed(true))}
+        className={cn("flex min-h-0 flex-1 items-center justify-center overflow-hidden", pan && "touch-none cursor-grab active:cursor-grabbing")}
+        onDoubleClick={zoom ? toggleZoom : undefined}
         onPointerDown={(event) => {
-          if (!zoomed || drag.current || event.button !== 0) return;
+          if (!pan || drag.current || event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
         }}
         onPointerMove={(event) => {
-          if (!zoomed || drag.current?.id !== event.pointerId) return;
+          if (drag.current?.id !== event.pointerId) return;
           const dx = event.clientX - drag.current.x;
           const dy = event.clientY - drag.current.y;
           drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
           const image = event.currentTarget.firstElementChild as HTMLDivElement;
-          setPan(({ x, y }) => ({
-            x: Math.max(-25, Math.min(25, x + 100 * dx / (image.offsetWidth || 1))),
-            y: Math.max(-25, Math.min(25, y + 100 * dy / (image.offsetHeight || 1))),
+          setPan((position) => position && ({
+            x: Math.max(-25, Math.min(25, position.x + 100 * dx / (image.offsetWidth || 1))),
+            y: Math.max(-25, Math.min(25, position.y + 100 * dy / (image.offsetHeight || 1))),
           }));
         }}
         onPointerUp={endDrag}
@@ -96,7 +97,7 @@ function ImageGalleryInner<T>(
         onLostPointerCapture={endDrag}
       ><div
         className="max-h-full max-w-full"
-        style={{ transform: zoomed ? `translate(${pan.x}%, ${pan.y}%) scale(1.5)` : undefined }}
+        style={{ transform: pan ? `translate(${pan.x}%, ${pan.y}%) scale(1.5)` : undefined }}
       >{renderImage({ item: active, index, active: true, fullscreen: true })}</div></div>
       <div className="flex flex-wrap items-center justify-center gap-3">{controls(true)}</div>
     </DialogContent>}
