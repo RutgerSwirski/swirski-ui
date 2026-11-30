@@ -47,7 +47,7 @@ export const Flex = /* @__PURE__ */ forwardRef<HTMLElement, FlexProps>(function 
   responsive("row", rowGap, resolveSpace, vars, "var(--sw-flex-gap)");
   responsive("column", columnGap, resolveSpace, vars, "var(--sw-flex-gap)");
   return <Component ref={ref} className={cn(
-    "flex [flex-direction:var(--sw-flex-direction)] items-[var(--sw-flex-align)] justify-[var(--sw-flex-justify)]",
+    "flex [flex-direction:var(--sw-flex-direction)] [align-items:var(--sw-flex-align)] [justify-content:var(--sw-flex-justify)]",
     "[flex-wrap:var(--sw-flex-wrap)] [row-gap:var(--sw-flex-row,var(--sw-flex-gap,0px))] [column-gap:var(--sw-flex-column,var(--sw-flex-gap,0px))]",
     "[--sw-flex-direction:var(--sw-flex-direction-base)] [--sw-flex-align:var(--sw-flex-align-base)] [--sw-flex-justify:var(--sw-flex-justify-base)] [--sw-flex-wrap:var(--sw-flex-wrap-base)] [--sw-flex-gap:var(--sw-flex-gap-base)] [--sw-flex-row:var(--sw-flex-row-base)] [--sw-flex-column:var(--sw-flex-column-base)]",
     "sm:[--sw-flex-direction:var(--sw-flex-direction-sm)] sm:[--sw-flex-align:var(--sw-flex-align-sm)] sm:[--sw-flex-justify:var(--sw-flex-justify-sm)] sm:[--sw-flex-wrap:var(--sw-flex-wrap-sm)] sm:[--sw-flex-gap:var(--sw-flex-gap-sm)] sm:[--sw-flex-row:var(--sw-flex-row-sm)] sm:[--sw-flex-column:var(--sw-flex-column-sm)]",
