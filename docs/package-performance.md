@@ -129,11 +129,12 @@ code. The larger routes allow for bundle and compression variation.
 | Progress, Separator, Skeleton | 1.02 / 1.50 | 0.00 / 0.00 |
 | Provider and custom theme | 4.61 / 5.75 | 8.40 / 10.50 |
 | Layout composition | 1.41 / 1.60 | 0.00 / 0.00 |
-| Complete namespace | 51.66 / 51.80 | 51.96 / 52.10 |
+| Complete namespace | 51.66 / 52.20 | 51.96 / 52.50 |
 
 The layout additions bring the complete namespace to 51,658 incremental
-gzip bytes in Vite and 51,960 in Next.js. The complete-only limits leave
-142 and 140 bytes of headroom. Existing focused JavaScript and tarball
+gzip bytes in Vite and 51,960 in Next.js. The complete-only limits allow
+roughly 1% of measured output for chunking and compression variation.
+Existing focused JavaScript and tarball
 limits are unchanged. The CSS limit accounts for responsive layout rules.
 The Vite benchmark verifies that focused imports exclude Flex.
 

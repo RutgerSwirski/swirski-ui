@@ -29,12 +29,43 @@ export async function verifyStudioComponents(browser, url, engine) {
         const layout = page.locator("[data-responsive-layout]");
         assert.equal(await page.locator("[data-provider-free-layout]").evaluate((node) => getComputedStyle(node).gap), "16px");
         assert.equal(await page.locator("[data-nested-layout]").evaluate((node) => getComputedStyle(node).gap), "20px");
-        assert.equal(await layout.evaluate((node) => getComputedStyle(node).flexDirection), "column");
-        const spacing = await layout.evaluate((node) => Number.parseFloat(getComputedStyle(node).columnGap));
+        const layoutStyles = (locator) => locator.evaluate((node) => {
+          const css = getComputedStyle(node);
+          return [css.flexDirection, css.alignItems, css.justifyContent, css.flexWrap, css.rowGap, css.columnGap];
+        });
+        const base = await layoutStyles(layout);
+        assert.deepEqual(base.slice(0, 5), ["column", "start", "center", "nowrap", "7px"]);
+        const step = { classic: 4, minimal: 3.52, industrial: 3.84 }[preset];
+        assert.ok(Math.abs(Number.parseFloat(base[5]) - step * 3) < 0.1);
         await page.setViewportSize({ width: 800, height: 800 });
-        assert.equal(await layout.evaluate((node) => getComputedStyle(node).flexDirection), "row");
-        assert.ok(await layout.evaluate((node) => Number.parseFloat(getComputedStyle(node).columnGap)) > spacing);
+        assert.deepEqual(await layoutStyles(layout), ["row", "center", "center", "wrap", "7px", "13px"]);
+        await page.setViewportSize({ width: 1100, height: 800 });
+        assert.deepEqual(await layoutStyles(layout), ["row", "center", "space-between", "wrap", "11px", "13px"]);
+        const nested = await layoutStyles(page.locator("[data-isolated-layout]"));
+        assert.deepEqual(nested.slice(0, 4), ["row", "center", "flex-start", "wrap"]);
+        for (const gap of nested.slice(4)) assert.ok(Math.abs(Number.parseFloat(gap) - step * 4) < 0.1);
         await page.setViewportSize({ width: 420, height: 800 });
+        for (const [kind, expected] of [["preset", [10, 12, 14].map((size) => Math.max(40, size * step))], ["custom", [40, 53, 79]]]) {
+          const dimensions = await page.locator(`[data-icon-sizes="${kind}"] button`).evaluateAll((buttons) => buttons.map((button) => {
+            const rect = button.getBoundingClientRect();
+            return [rect.width, rect.height, getComputedStyle(button).paddingTop];
+          }));
+          assert.equal(dimensions.length, 3);
+          for (const [index, [width, height, padding]] of dimensions.entries()) {
+            assert.ok(Math.abs(width - expected[index]) < 0.1 && width === height, `${preset} ${kind}: expected square ${expected[index]}px, got ${width} × ${height}`);
+            assert.equal(padding, "0px");
+          }
+        }
+        for (const kind of ["portrait", "landscape", "video", "iframe", "content"]) {
+          const frame = page.locator(`[data-ratio-probe="${kind}"]`);
+          const dimensions = await frame.evaluate((node) => {
+            const frame = node.getBoundingClientRect();
+            const child = node.firstElementChild.firstElementChild.getBoundingClientRect();
+            return [frame.width, frame.height, child.width, child.height];
+          });
+          assert.deepEqual(dimensions.slice(0, 2), [200, 150], `${kind} frame`);
+          if (kind !== "content") assert.deepEqual(dimensions.slice(2), [200, 150], `${kind} media fills frame`);
+        }
         await page.addScriptTag({ content: axe.source });
         const violations = await page.evaluate(async () => (await window.axe.run("main", {
           runOnly: ["color-contrast", "label", "button-name", "aria-valid-attr-value"],
@@ -82,19 +113,20 @@ export async function verifyStudioComponents(browser, url, engine) {
     await modal.waitFor({ state: "hidden" });
     assert.equal(await opener.evaluate((node) => document.activeElement === node), true);
 
-    const video = page.locator("video");
+    const video = page.locator('video[aria-label="Project video"]');
     await video.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector("video")?.hasAttribute("src"), undefined, { timeout: 8000 });
+    const selector = 'video[aria-label="Project video"]';
+    await page.waitForFunction((selector) => document.querySelector(selector)?.hasAttribute("src"), selector, { timeout: 8000 });
     assert.equal(await video.evaluate((node) => node.controls && node.paused), true);
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.reload();
     await video.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector("video")?.paused === false, undefined, { timeout: 8000 });
+    await page.waitForFunction((selector) => document.querySelector(selector)?.paused === false, selector, { timeout: 8000 });
     assert.equal(await video.evaluate((node) => node.controls), true);
     await video.evaluate((node) => node.pause());
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForFunction(() => document.querySelector("video").getBoundingClientRect().top > innerHeight);
+    await page.waitForFunction((selector) => document.querySelector(selector).getBoundingClientRect().top > innerHeight, selector);
     const settleIntersection = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await settleIntersection();
     await video.scrollIntoViewIfNeeded();

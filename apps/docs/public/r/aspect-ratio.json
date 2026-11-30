@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "packages/ui/src/web/components/aspect-ratio/AspectRatio.tsx",
-      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type AspectRatioProps = HTMLAttributes<HTMLDivElement> & { ratio?: number | string };\n\nexport const AspectRatio = /* @__PURE__ */ forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio({ ratio = 1, className, style, ...props }, ref) {\n  return <div ref={ref} className={cn(\n    \"relative min-w-0 overflow-hidden [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover [&>iframe]:size-full\",\n    className,\n  )} style={{ aspectRatio: ratio, ...style }} {...swirskiAttrs(\"aspect-ratio\")} {...props} />;\n});\n",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type AspectRatioProps = HTMLAttributes<HTMLDivElement> & { ratio?: number | string };\n\nexport const AspectRatio = /* @__PURE__ */ forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio({ ratio = 1, className, style, children, ...props }, ref) {\n  return <div ref={ref} className={cn(\n    \"relative min-w-0 overflow-hidden\",\n    className,\n  )} style={{ aspectRatio: ratio, ...style }} {...swirskiAttrs(\"aspect-ratio\")} {...props}>\n    <div className=\"absolute inset-0 [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover [&>iframe]:size-full\">\n      {children}\n    </div>\n  </div>;\n});\n",
       "type": "registry:ui",
       "target": "@ui/swirski/components/aspect-ratio/AspectRatio.tsx"
     },

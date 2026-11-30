@@ -4,6 +4,9 @@ import {
   Box, EmptyState, EmptyStateTitle, Flex, IconButton, Inline, Spacer, AspectRatio, Stack,
 } from "@swirski/ui";
 
+const sampleImage = (width: number, height: number) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="navy"/></svg>`)}`;
+
 export function StudioComponentsProbe() {
   const params = new URLSearchParams(location.search);
   const preset = params.get("studio");
@@ -33,14 +36,29 @@ export function StudioComponentsProbe() {
         <ViewportVideo src="/studio-media.wav" rootMargin="0px" aria-label="Project video" loop className="h-40 w-full bg-black" />
         <Box data-layout-probe="" padding="md">
           <Stack gap="md">
-            <Flex data-responsive-layout="" direction={{ base: "column", sm: "row" }} gap={{ base: "sm", sm: "lg" }}>
-              <Inline><span>Projects</span><IconButton aria-label="Project settings">⚙</IconButton></Inline>
+            <Flex data-responsive-layout="" direction={{ base: "column", sm: "row" }} gap="sm"
+              align={{ base: "start", sm: "center" }} justify={{ base: "center", lg: "space-between" }}
+              wrap={{ sm: true }} rowGap={{ base: 7, lg: 11 }} columnGap={{ sm: 13 }}>
+              <Inline data-isolated-layout=""><span>Projects</span><IconButton aria-label="Project settings">⚙</IconButton></Inline>
               <Spacer /><AspectRatio ratio="16 / 9">Preview</AspectRatio>
             </Flex>
             <EmptyState><EmptyStateTitle>No archived projects</EmptyStateTitle></EmptyState>
             <SwirskiProvider theme={{ primitive: { spacingUnit: "5px" } }}>
               <Stack data-nested-layout="" gap="md"><span>Custom spacing</span></Stack>
             </SwirskiProvider>
+            <Inline data-icon-sizes="preset">
+              {(["sm", "md", "lg"] as const).map((size) => <IconButton key={size} size={size} aria-label={`Preset ${size}`}>★</IconButton>)}
+            </Inline>
+            <SwirskiProvider theme={{ components: { button: { heightSm: "30px", heightMd: "53px", heightLg: "79px" } } }}>
+              <Inline data-icon-sizes="custom" style={{ width: 30 }}>
+                {(["sm", "md", "lg"] as const).map((size) => <IconButton key={size} size={size} aria-label={`Custom ${size}`}>★</IconButton>)}
+              </Inline>
+            </SwirskiProvider>
+            <AspectRatio data-ratio-probe="portrait" ratio={4 / 3} style={{ width: 200 }}><img src={sampleImage(400, 900)} width="400" height="900" alt="Portrait sample" /></AspectRatio>
+            <AspectRatio data-ratio-probe="landscape" ratio={4 / 3} style={{ width: 200 }}><img src={sampleImage(900, 400)} width="900" height="400" alt="Landscape sample" /></AspectRatio>
+            <AspectRatio data-ratio-probe="video" ratio={4 / 3} style={{ width: 200 }}><video width="900" height="700" aria-label="Video sample" /></AspectRatio>
+            <AspectRatio data-ratio-probe="iframe" ratio={4 / 3} style={{ width: 200 }}><iframe width="900" height="700" title="Embed sample" srcDoc="<p>Embedded</p>" /></AspectRatio>
+            <AspectRatio data-ratio-probe="content" ratio={4 / 3} style={{ width: 200 }}><div style={{ height: 900 }}>Tall content</div></AspectRatio>
           </Stack>
         </Box>
         <div style={{ height: "110vh" }} />

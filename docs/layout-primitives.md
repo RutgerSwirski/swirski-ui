@@ -4,9 +4,9 @@ Stack and Inline share Flex's responsive layout implementation. Stack defaults t
 
 Flex spacing accepts `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `2xl` relative to the theme spacing unit, with the same default steps as Grid. A number is a pixel value. CSS lengths and functions such as `clamp()` also work. Responsive objects accept `base`, `sm` (40rem), and `lg` (64rem). Omitted larger values inherit from the preceding breakpoint. Inline styles take precedence. Class names can add ordinary CSS rules or override layout through the usual CSS cascade.
 
-Box supports padding and margin tokens alongside ordinary CSS values for dimensions, background, border, radius, and display. Spacer is hidden from accessibility APIs and operates on the parent's flex axis. AspectRatio uses native CSS. Give media appropriate alternative text or an accessible name.
+Box supports padding and margin tokens alongside ordinary CSS values for dimensions, background, border, radius, and display. Spacer is hidden from accessibility APIs and operates on the parent's flex axis. AspectRatio uses native CSS. Children fill a separate positioning layer, so their intrinsic size cannot resize the frame. Oversized content is clipped. Give media appropriate alternative text or an accessible name.
 
-The layout primitives and EmptyState can render in Server Components. IconButton follows Button's client boundary and requires an accessible name from `aria-label` or `aria-labelledby`. When using `asChild`, mark decorative icon content hidden inside the slotted element.
+The layout primitives and EmptyState can render in Server Components. IconButton follows Button's client boundary and requires an accessible name from `aria-label` or `aria-labelledby`. Its default square uses the Button height token for both dimensions, with a 40px minimum on each axis. Allow room for that square in narrow layouts. When using `asChild`, mark decorative icon content hidden inside the slotted element.
 
 ## Project archive
 

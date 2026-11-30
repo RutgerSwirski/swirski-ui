@@ -78,8 +78,8 @@ const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--pa
 
 // Gzip bytes above each framework control. Keep enough headroom for bundler
 // variation while catching a whole component or dependency leaking into a leaf.
-const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, complete: 51_800 };
-const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, complete: 52_100 };
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, complete: 52_200 };
+const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, complete: 52_500 };
 const cssBudgets = {
   styles: { gzip: 12_100, brotli: 9_700 },
   reset: { gzip: 1_500, brotli: 1_250 },

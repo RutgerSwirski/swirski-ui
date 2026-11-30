@@ -96,7 +96,7 @@ async function verify(browser, url, { major, expectedVersion, hydrated, strictRe
 
     const field = page.getByRole("textbox", { name: "Hydration field" });
     const id = await field.getAttribute("id");
-    if (hydrated) assert.equal(id, serverId);
+    if (hydrated) assert.equal(id, serverId, warnings.join("\n") || "Hydration changed the server field ID");
     assert.ok(id);
     await page.waitForFunction(() => {
       const field = document.querySelector('input[name="hydrated"]');
@@ -209,7 +209,7 @@ async function testRelease(major, packPath, browser) {
     const server = createServer((request, response) => {
       const path = new URL(request.url, "http://localhost").pathname;
       if (path === "/" || path === "/csr") {
-        response.setHeader("Content-Type", "text/html");
+        response.setHeader("Content-Type", "text/html; charset=utf-8");
         response.end(path === "/csr" ? clientHtml : clientHtml.replace('<div id="root"></div>', () => `<div id="root">${ssr.stdout}</div>`));
         return;
       }
