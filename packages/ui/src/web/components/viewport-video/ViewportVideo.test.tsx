@@ -35,6 +35,7 @@ it("defers the source until entry and pauses on exit", () => {
   expect(play).not.toHaveBeenCalled();
   act(() => enter(true));
   expect(video).toHaveAttribute("src", "/first.mp4");
+  expect(video).toHaveAttribute("controls");
   expect(play).toHaveBeenCalledOnce();
   act(() => enter(false));
   expect(pause).toHaveBeenCalledOnce();
@@ -62,7 +63,7 @@ it("offers controls after rejection and clears the stale source on replacement",
   rerender(<ViewportVideo src="/second.mp4" />);
   expect(disconnect).toHaveBeenCalledOnce();
   expect(video).not.toHaveAttribute("src");
-  expect(video).not.toHaveAttribute("controls");
+  expect(video).toHaveAttribute("controls");
   act(() => oldObserver(true));
   expect(video).not.toHaveAttribute("src");
   act(() => enter(true));
@@ -72,9 +73,25 @@ it("offers controls after rejection and clears the stale source on replacement",
 it("ignores a delayed playback rejection from the previous source", async () => {
   let reject!: (reason: Error) => void;
   play.mockImplementationOnce(() => new Promise((_, fail) => { reject = fail; }));
-  const { container, rerender } = render(<ViewportVideo src="/first.mp4" />);
+  const { container, rerender } = render(<ViewportVideo src="/first.mp4" showControlsOnAutoplayFailure={false} />);
   act(() => enter(true));
-  rerender(<ViewportVideo src="/second.mp4" />);
+  rerender(<ViewportVideo src="/second.mp4" showControlsOnAutoplayFailure={false} />);
   await act(async () => reject(new Error("Stale playback")));
-  expect(container.querySelector("video")).not.toHaveAttribute("controls");
+  expect(container.querySelector("video")).toHaveAttribute("controls");
+});
+
+it("resumes an intersection pause but preserves an intentional pause", () => {
+  const { container } = render(<ViewportVideo src="/first.mp4" controls={false} loop />);
+  const video = container.querySelector("video")!;
+  const paused = vi.spyOn(video, "paused", "get").mockReturnValue(false);
+  act(() => enter(true));
+  expect(video.controls).toBe(true);
+  act(() => enter(false));
+  act(() => enter(true));
+  expect(play).toHaveBeenCalledTimes(2);
+  paused.mockReturnValue(true);
+  act(() => video.dispatchEvent(new Event("pause")));
+  act(() => enter(false));
+  act(() => enter(true));
+  expect(play).toHaveBeenCalledTimes(2);
 });

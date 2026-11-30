@@ -10,6 +10,7 @@ import { verifyMotion } from "./verify-ui-motion.mjs";
 import { verifyThemes } from "./verify-ui-themes.mjs";
 import { verifyForms } from "./verify-ui-forms.mjs";
 import { verifyInteractions } from "./verify-ui-interactions.mjs";
+import { verifyStudioComponents } from "./verify-ui-studio-components.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const ui = join(root, "packages/ui");
@@ -135,6 +136,7 @@ async function verifyBrowsers(names) {
         await verifyMotion(browser, url);
         await verifyForms(browser, url);
         await verifyThemes(browser, url, name);
+        await verifyStudioComponents(browser, url, name);
         console.log(`${name}: interaction, axe, motion, and form checks passed.`);
       } catch (error) {
         throw new Error(`Packed stylesheet failed in ${name} ${browser.version()}`, { cause: error });
@@ -167,7 +169,7 @@ try {
     },
   }));
   mkdirSync(join(fixture, "app"));
-  for (const name of ["ThemeProbe.tsx", "CoexistenceProbe.tsx", "coexistence.module.css", "InteractionProbe.tsx", "FormProbe.tsx", "SemanticThemeProbe.tsx"]) {
+  for (const name of ["ThemeProbe.tsx", "CoexistenceProbe.tsx", "coexistence.module.css", "InteractionProbe.tsx", "FormProbe.tsx", "SemanticThemeProbe.tsx", "StudioComponentsProbe.tsx"]) {
     copyFileSync(join(root, "scripts/fixtures/ui-consumer", name), join(fixture, name));
   }
   write("app/layout.tsx", `import "@swirski/ui/styles.css";
@@ -198,9 +200,14 @@ import { CoexistenceProbe } from "./CoexistenceProbe";
 import { InteractionProbe, ShadowModalProbe } from "./InteractionProbe";
 import { FormProbe } from "./FormProbe";
 import { SemanticThemeProbe } from "./SemanticThemeProbe";
+import { StudioComponentsProbe } from "./StudioComponentsProbe";
 import { ConsumerExample } from "./ThemeProbe";
 const root = document.getElementById("root")!;
 async function start() {
+  if (new URLSearchParams(location.search).has("studio")) {
+    createRoot(root).render(<StudioComponentsProbe />);
+    return;
+  }
   if (new URLSearchParams(location.search).has("themes")) {
     createRoot(root).render(<SemanticThemeProbe />);
     return;

@@ -1,4 +1,4 @@
-import { TagPicker } from "@swirski/ui";
+import { Button, TagPicker } from "@swirski/ui";
 import type { PlaygroundDefinition } from "../../types";
 
 export const tagPickerPlayground: PlaygroundDefinition = {
@@ -7,7 +7,13 @@ export const tagPickerPlayground: PlaygroundDefinition = {
     { name: "disabled", label: "Disabled", type: "boolean", defaultValue: false },
   ],
   render: (values) => (
-    <TagPicker name="materials" label={String(values.label)} disabled={Boolean(values.disabled)} suggestions={["Denim", "Canvas", "Cotton"]} />
+    <form className="grid gap-4" onSubmit={(event) => event.preventDefault()}>
+      <TagPicker name="materials" label={String(values.label)} disabled={Boolean(values.disabled)} defaultValue={["Denim"]} suggestions={["Denim", "Canvas", "Cotton"]} />
+      <Button type="reset" size="sm" variant="outline" className="justify-self-start">Reset tags</Button>
+    </form>
   ),
-  getCode: (values) => `<TagPicker name="materials" label=${JSON.stringify(values.label)} disabled={${Boolean(values.disabled)}} suggestions={["Denim", "Canvas", "Cotton"]} />`,
+  getCode: (values) => `<form>
+  <TagPicker name="materials" label=${JSON.stringify(values.label)} disabled={${Boolean(values.disabled)}} defaultValue={["Denim"]} suggestions={["Denim", "Canvas", "Cotton"]} />
+  <Button type="reset" size="sm" variant="outline">Reset tags</Button>
+</form>`,
 };

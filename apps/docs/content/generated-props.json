@@ -3976,7 +3976,7 @@
           "sourceType": "ImageGalleryProps",
           "type": "(args: ImageGalleryRenderArgs<T>) => ReactNode",
           "required": true,
-          "description": "Generated from ImageGalleryProps.",
+          "description": "Render passive media. Controls, links, and other interactive descendants are not supported.",
           "sourceFile": "packages/ui/src/web/components/image-gallery/ImageGallery.tsx"
         },
         {

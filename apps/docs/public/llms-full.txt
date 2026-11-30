@@ -762,7 +762,8 @@ Usage:
 Composition:
 ```txt
 // accept is a client-side filter. Validate type and size again on the server.
-// Generated previews are temporary and released after removal or unmount.
+// In controlled mode, return proposed items in value to start uploads.
+// Generated previews are available in renderPreview and released after removal.
 // Manage the lifetime of any preview URLs you supply yourself.
 <MediaUploadField label="Cover image" name="cover" accept=".jpg,image/png"
   multiple={false} maxFiles={1} value={items} onValueChange={setItems}
@@ -773,7 +774,7 @@ Props:
 - `label`: `string` required - Accessible field label.
 - `onUpload`: `MediaUploadCallback` - Uploads a file and resolves to its URL.
 - `renderPreview`: `(item, index) => ReactNode` - Overrides preview rendering.
-- `value / defaultValue`: `MediaUploadItem[]` - Controlled or initial media items.
+- `value / defaultValue`: `MediaUploadItem[]` - Controlled or initial items. Keep each accepted proposal’s id and File when updating value. Rejected proposals do not allocate previews or start uploads.
 - `maxFiles / maxSize`: `number` - Client-side selection limits.
 - `disabled`: `boolean` - Blocks selection, drop, retry, removal and ordering. Disabled fields omit their URLs from form data. Uploads already running may finish.
 
@@ -945,7 +946,7 @@ Props:
 - `name`: `string` required - Native form field name repeated for each tag.
 - `label`: `string` required - Accessible label.
 - `suggestions`: `string[]` - Searchable suggested values.
-- `value / defaultValue`: `string[]` - Controlled or initial tags.
+- `value / defaultValue`: `string[]` - Controlled or initial tags. A native form reset clears the query and restores uncontrolled tags to their initial value. Controlled tags remain owned by the application.
 - `disabled`: `boolean` - Disables editing and omits the tags from form data.
 
 ## Layout
@@ -1224,14 +1225,14 @@ Usage:
 
 Props:
 - `items`: `T[]` required - Application-owned image records.
-- `renderImage`: `(args) => ReactNode` required - Renders each image using img, Next Image, or another renderer.
-- `index / defaultIndex`: `number` - Controlled or initial active image.
+- `renderImage`: `(args) => ReactNode` required - Render passive media with appropriate alternate text. Gallery and thumbnail previews are inside buttons, so links, inputs, and media controls are unsupported.
+- `index / defaultIndex`: `number` - Controlled or initial active image. Indices are clamped to the current collection. Fullscreen closes if the collection becomes empty.
 - `open / defaultOpen`: `boolean` - Controlled or initial lightbox state.
-- `zoom`: `boolean` default false - Enables fullscreen zoom controls.
+- `zoom`: `boolean` default false - Enables fullscreen zoom. Tab to the zoomed image and use arrow keys to pan, or drag it with a pointer.
 
 ### ViewportVideo
 
-Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred.
+Loads near the viewport and pauses offscreen. Native playback controls remain available during autoplay, and a deliberate pause persists when scrolling out of and back into view.
 
 Category: Media
 Docs: https://ui.swirski.dev/components/viewport-video
@@ -1253,6 +1254,7 @@ Props:
 - `src`: `string` required - Deferred video URL.
 - `autoplay`: `boolean` default true - Attempts muted playback only when motion preferences allow it.
 - `rootMargin`: `string` default "200px 0px" - Distance from the viewport at which the source loads.
+- `controls`: `boolean` - Native controls are available during autoplay and manual playback, even if controls is false. To opt out of the fallback after a rejected autoplay attempt, set showControlsOnAutoplayFailure to false.
 - `...videoProps`: `VideoHTMLAttributes<HTMLVideoElement>` - Forwarded native video attributes.
 
 ## Navigation

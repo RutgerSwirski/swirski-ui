@@ -77,7 +77,7 @@ Primary install paths:
 - [Toast](https://ui.swirski.dev/components/toast): Status messages for save states, confirmations and errors. Import: `import { Toast, ToastDescription, ToastTitle } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/toast.json.
 - [Tooltip](https://ui.swirski.dev/components/tooltip): A compact hover/focus label for icon buttons and dense UI. Import: `import { Tooltip } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/tooltip.json.
 - [Typography](https://ui.swirski.dev/components/typography): Heading and body text primitives with semantic controls, reusable scales and Swirski tone presets. Import: `import { Text, Title } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/typography.json.
-- [ViewportVideo](https://ui.swirski.dev/components/viewport-video): Loads near the viewport, pauses offscreen, and exposes controls instead of autoplay when reduced motion is preferred. Import: `import { ViewportVideo } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/viewport-video.json.
+- [ViewportVideo](https://ui.swirski.dev/components/viewport-video): Loads near the viewport and pauses offscreen. Native playback controls remain available during autoplay, and a deliberate pause persists when scrolling out of and back into view. Import: `import { ViewportVideo } from "@swirski/ui";`. Registry: https://ui.swirski.dev/r/viewport-video.json.
 
 ## Hook Docs
 

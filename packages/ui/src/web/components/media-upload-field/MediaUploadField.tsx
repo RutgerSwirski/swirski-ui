@@ -1,17 +1,18 @@
 "use client";
 
-import { ChangeEvent, DragEvent, HTMLAttributes, ReactNode, forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { ChangeEvent, DragEvent, HTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../button";
 import { Field, FieldError, FieldHint, Label } from "../field";
 import { Progress } from "../progress";
 import { cn, swirskiAttrs } from "../../system";
+import { useFieldControl } from "../../system/field";
 
 export type MediaUploadStatus = "idle" | "uploading" | "success" | "error";
 export type MediaUploadItem = {
   id: string;
   file?: File;
   url?: string;
-  /** Caller-supplied URLs remain caller-owned. Generated URLs are valid while the item is in the field. */
+  /** Caller-supplied URLs remain caller-owned. Generated URLs are supplied to renderPreview while the item is rendered. */
   previewUrl?: string;
   name: string;
   status: MediaUploadStatus;
@@ -49,6 +50,28 @@ function accepts(file: File, specifiers: string[]) {
   });
 }
 
+function FileInput(props: InputHTMLAttributes<HTMLInputElement>) {
+  const { size: _size, ...control } = useFieldControl(props);
+  return <input {...props} {...control} type="file" className="peer sr-only" />;
+}
+
+function MediaPreview({ item, index, renderPreview }: {
+  item: MediaUploadItem; index: number; renderPreview?: MediaUploadFieldProps["renderPreview"];
+}) {
+  const [localUrl, setLocalUrl] = useState<string>();
+  const file = item.previewUrl || item.url ? undefined : item.file;
+  useEffect(() => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setLocalUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  const previewUrl = item.previewUrl ?? (file ? localUrl : undefined);
+  if (renderPreview) return renderPreview({ ...item, previewUrl }, index);
+  const src = previewUrl ?? item.url;
+  return src ? <img src={src} alt="" className="h-full w-full object-cover" /> : null;
+}
+
 export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, MediaUploadFieldProps>(function MediaUploadField(
   { accept = "image/*", className, defaultValue = [], disabled, hint, label, maxFiles = Number.POSITIVE_INFINITY, maxSize, multiple = true, name, onUpload, onValueChange, renderPreview, value, ...props }, ref,
 ) {
@@ -60,7 +83,9 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
   const [dropActive, setDropActive] = useState(false);
   const [fieldError, setFieldError] = useState(false);
   const attempts = useRef(new Map<string, { controller: AbortController; file: File }>());
-  const ownedUrls = useRef(new Set<string>());
+  // Proposals do not own a URL or an upload. The weak key allows an ignored
+  // proposal to be collected and still supports owners that accept later.
+  const proposed = useRef(new WeakMap<File, string>());
   const owner = useRef({ controlled, onValueChange });
   useLayoutEffect(() => {
     owner.current = { controlled, onValueChange };
@@ -71,29 +96,20 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
         attempt.controller.abort();
       }
     }
-    for (const url of ownedUrls.current) {
-      if (!items.some((item) => item.previewUrl === url)) {
-        ownedUrls.current.delete(url);
-        URL.revokeObjectURL(url);
-      }
-    }
   }, [items, controlled, onValueChange]);
   useEffect(() => {
     const uploads = attempts.current;
-    const urls = ownedUrls.current;
     return () => {
       for (const { controller } of uploads.values()) controller.abort();
       uploads.clear();
-      for (const url of urls) URL.revokeObjectURL(url);
-      urls.clear();
     };
   }, []);
-  const commit = (next: MediaUploadItem[]) => {
-    itemsRef.current = next;
+  const commit = (next: MediaUploadItem[], uploadUpdate = false) => {
+    if (!owner.current.controlled || uploadUpdate) itemsRef.current = next;
     if (!owner.current.controlled) setInternalItems(next);
     owner.current.onValueChange?.(next);
   };
-  const update = (id: string, patch: Partial<MediaUploadItem>) => commit(itemsRef.current.map((item) => item.id === id ? { ...item, ...patch } : item));
+  const update = (id: string, patch: Partial<MediaUploadItem>) => commit(itemsRef.current.map((item) => item.id === id ? { ...item, ...patch } : item), true);
   const upload = async (item: MediaUploadItem) => {
     if (disabled || !item.file || !onUpload) return;
     attempts.current.get(item.id)?.controller.abort();
@@ -116,6 +132,15 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
       if (attempts.current.get(item.id) === attempt) attempts.current.delete(item.id);
     }
   };
+  useEffect(() => {
+    if (disabled || !onUpload) return;
+    for (const item of items) {
+      if (item.file && proposed.current.get(item.file) === item.id) {
+        proposed.current.delete(item.file);
+        void upload(item);
+      }
+    }
+  });
   const addFiles = (files: File[]) => {
     if (disabled || !files.length) return;
     const available = Math.max(0, multiple ? maxFiles - itemsRef.current.length : Math.min(maxFiles, 1));
@@ -124,38 +149,40 @@ export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, Media
     setFieldError(accepted.length < files.length);
     if (!accepted.length) return;
     const next = accepted.map<MediaUploadItem>((file) => {
-      const previewUrl = URL.createObjectURL(file);
-      ownedUrls.current.add(previewUrl);
-      return { id: makeId(), file, name: file.name, previewUrl, status: onUpload ? "idle" : "success" };
+      const id = makeId();
+      if (onUpload) proposed.current.set(file, id);
+      return { id, file, name: file.name, status: onUpload ? "idle" : "success" };
     });
-    if (!multiple) {
-      for (const item of itemsRef.current) attempts.current.get(item.id)?.controller.abort();
-    }
     commit(multiple ? [...itemsRef.current, ...next] : next);
-    if (onUpload) next.forEach((item) => void upload(item));
   };
   const onInput = (event: ChangeEvent<HTMLInputElement>) => { addFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = ""; };
   const remove = (id: string) => {
     if (disabled) return;
-    attempts.current.get(id)?.controller.abort();
     commit(itemsRef.current.filter((entry) => entry.id !== id));
   };
   const move = (id: string, offset: number) => { if (disabled) return; const from = itemsRef.current.findIndex((item) => item.id === id); const to = from + offset; if (from < 0 || to < 0 || to >= itemsRef.current.length) return; const next = [...itemsRef.current]; [next[from], next[to]] = [next[to], next[from]]; commit(next); };
   const drop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDropActive(false); addFiles(Array.from(event.dataTransfer.files)); };
   return <Field ref={ref} className={className} disabled={disabled} invalid={fieldError} {...swirskiAttrs("media-upload-field", { variant: multiple ? "multiple" : "single" })} {...props}>
-    <Label htmlFor={inputId}>{label}</Label>
-    <input id={inputId} className="sr-only" type="file" accept={accept} multiple={multiple} disabled={disabled} onChange={onInput} />
+    <Label id={`${inputId}-label`} htmlFor={inputId}>{label}</Label>
     {name && items.map((item) => item.url && <input key={`input-${item.id}`} type="hidden" name={name} value={item.url} disabled={disabled} />)}
     <div className={cn("border-2 border-dashed border-[var(--sw-color-ink)] p-5 text-center", !disabled && dropActive && "bg-[var(--sw-color-accent,var(--sw-color-yellow))] text-[color:var(--sw-color-on-accent,var(--sw-color-on-yellow))]")} onDragEnter={() => { if (!disabled) setDropActive(true); }} onDragLeave={() => setDropActive(false)} onDragOver={(event) => event.preventDefault()} onDrop={drop}>
       <p className="font-black uppercase">{dropActive ? "Drop files here" : "Drag files here"}</p>
-      <label htmlFor={disabled ? undefined : inputId} aria-disabled={disabled} className="mt-3 inline-flex min-h-10 cursor-pointer aria-disabled:cursor-not-allowed aria-disabled:opacity-60 items-center border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-accent,var(--sw-color-yellow))] text-[color:var(--sw-color-on-accent,var(--sw-color-on-yellow))] px-4 py-2 text-sm font-black uppercase shadow-[var(--sw-shadow-sm)]">Choose files</label>
+      <FileInput id={inputId} aria-labelledby={`${inputId}-label`} accept={accept} multiple={multiple} onChange={onInput} />
+      <label htmlFor={inputId} className="mt-3 inline-flex min-h-10 cursor-pointer peer-disabled:cursor-not-allowed peer-disabled:opacity-60 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-color-focus)] items-center border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-accent,var(--sw-color-yellow))] text-[color:var(--sw-color-on-accent,var(--sw-color-on-yellow))] px-4 py-2 text-sm font-black uppercase shadow-[var(--sw-shadow-sm)]">Choose files</label>
     </div>
-    {hint && <FieldHint>{hint}</FieldHint>}{fieldError && <FieldError>Check file types and limits.</FieldError>}
-    {items.length > 0 && <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{items.map((item, index) => <li key={item.id} className="min-w-0 border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-surface)]">
-      <div className="aspect-square overflow-hidden border-b-2 border-[var(--sw-color-ink)]">{renderPreview ? renderPreview(item, index) : item.previewUrl || item.url ? <img src={item.previewUrl ?? item.url} alt="" className="h-full w-full object-cover" /> : null}</div>
-      <div className="grid gap-2 p-2"><p className="truncate text-xs font-bold">{item.name}</p>{item.status === "uploading" && <Progress value={item.progress ?? 0} aria-label={`Uploading ${item.name}`} />}{item.error && <p className="text-xs font-bold text-[color:var(--sw-color-red-text)]">{item.error}</p>}
+    {hint && <FieldHint>{hint}</FieldHint>}<FieldError role="alert" className={fieldError ? undefined : "sr-only"}>{fieldError ? "Check file types and limits." : null}</FieldError>
+    {items.length > 0 && <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{items.map((item, index) => {
+      const itemLabel = items.some((other) => other !== item && other.name === item.name) ? `${item.name} (${index + 1})` : item.name;
+      return <li key={item.id} className="min-w-0 border-2 border-[var(--sw-color-ink)] bg-[var(--sw-color-surface)]">
+      <div className="aspect-square overflow-hidden border-b-2 border-[var(--sw-color-ink)]"><MediaPreview item={item} index={index} renderPreview={renderPreview} /></div>
+      <div className="grid gap-2 p-2"><p className="truncate text-xs font-bold">{item.name}</p>{item.status === "uploading" && <Progress value={item.progress ?? 0} aria-label={`Uploading ${itemLabel}`} />}
+      <div role="status" className="text-xs">
+        {item.status === "uploading" && `Uploading ${itemLabel}`}
+        {item.status === "success" && item.file && item.url && `Uploaded ${itemLabel}`}
+        {item.status === "error" && <span className="font-bold text-[color:var(--sw-color-red-text)]"><span className="sr-only">{itemLabel}: </span>{item.error ?? "Upload failed"}</span>}
+      </div>
       <div className="grid grid-cols-2 gap-2"><Button type="button" size="sm" variant="outline" disabled={disabled || index === 0} aria-label={`Move ${item.name} earlier`} onClick={() => move(item.id, -1)}>←</Button><Button type="button" size="sm" variant="outline" disabled={disabled || index === items.length - 1} aria-label={`Move ${item.name} later`} onClick={() => move(item.id, 1)}>→</Button></div>
-      {item.status === "error" && onUpload && <Button type="button" size="sm" disabled={disabled} onClick={() => void upload(item)}>Retry</Button>}<Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => remove(item.id)}>Remove</Button></div>
-    </li>)}</ul>}
+      {item.status === "error" && onUpload && <Button type="button" size="sm" disabled={disabled} aria-label={`Retry ${itemLabel}`} onClick={() => void upload(item)}>Retry</Button>}<Button type="button" size="sm" variant="outline" disabled={disabled} aria-label={`Remove ${itemLabel}`} onClick={() => remove(item.id)}>Remove</Button></div>
+    </li>; })}</ul>}
   </Field>;
 });

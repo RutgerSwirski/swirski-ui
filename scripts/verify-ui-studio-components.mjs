@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import axe from "axe-core";
+
+function silentAudio() {
+  const wav = Buffer.alloc(44 + 16_000 * 2);
+  wav.write("RIFF");
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8_000, 24);
+  wav.writeUInt32LE(16_000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(wav.length - 44, 40);
+  return wav;
+}
+
+export async function verifyStudioComponents(browser, url, engine) {
+  const page = await browser.newPage({ viewport: { width: 420, height: 800 }, reducedMotion: "reduce" });
+  try {
+    await page.route("**/studio-media.wav", (route) => route.fulfill({ contentType: "audio/wav", body: silentAudio() }));
+    for (const preset of ["classic", "minimal", "industrial"]) {
+      for (const scheme of ["light", "dark"]) {
+        await page.goto(`${url}?studio=${preset}&scheme=${scheme}`);
+        await page.getByRole("heading", { name: "Studio component fixture" }).waitFor();
+        await page.addScriptTag({ content: axe.source });
+        const violations = await page.evaluate(async () => (await window.axe.run("main", {
+          runOnly: ["color-contrast", "label", "button-name", "aria-valid-attr-value"],
+        })).violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })));
+        assert.deepEqual(violations, [], `${preset} ${scheme}`);
+      }
+    }
+
+    const input = page.getByLabel("Project photos", { exact: true });
+    await page.keyboard.press("Tab");
+    assert.equal(await input.evaluate((node) => document.activeElement === node), true);
+    const surface = page.getByText("Choose files", { exact: true });
+    assert.notEqual(await surface.evaluate((node) => getComputedStyle(node).outlineStyle), "none");
+    if (engine === "chromium") {
+      const picker = page.waitForEvent("filechooser");
+      await page.keyboard.press("Space");
+      await (await picker).setFiles({ name: "photo.png", mimeType: "image/png", buffer: Buffer.from("image") });
+      await page.getByRole("button", { name: "Remove photo.png" }).waitFor();
+    }
+    await input.setInputFiles({ name: "invalid.txt", mimeType: "text/plain", buffer: Buffer.from("invalid") });
+    assert.equal(await input.getAttribute("aria-invalid"), "true");
+    assert.match(await input.evaluate((node) => node.getAttribute("aria-describedby").split(" ")
+      .map((id) => document.getElementById(id).textContent).join(" ")), /PNG only.*Check file types and limits/);
+
+    await page.getByRole("button", { name: "+ Linen", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Remove Linen" }).press("Enter");
+    assert.equal(await page.getByRole("textbox", { name: "Materials" }).evaluate((node) => document.activeElement === node), true);
+
+    const opener = page.getByRole("button", { name: "Open fullscreen image" });
+    await opener.press("Enter");
+    const modal = page.getByRole("dialog", { name: "Image gallery" });
+    await modal.getByRole("button", { name: "Zoom", exact: true }).press("Enter");
+    const pan = modal.getByRole("group", { name: /Use arrow keys to pan/ });
+    await pan.press("ArrowRight");
+    assert.match(await pan.locator(":scope > div").getAttribute("style"), /translate\(-5%, 0%\)/);
+    await page.keyboard.press("Escape");
+    await modal.waitFor({ state: "hidden" });
+    assert.equal(await opener.evaluate((node) => document.activeElement === node), true);
+
+    const video = page.locator("video");
+    await video.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector("video")?.hasAttribute("src"), undefined, { timeout: 8000 });
+    assert.equal(await video.evaluate((node) => node.controls && node.paused), true);
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.reload();
+    await video.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector("video")?.paused === false, undefined, { timeout: 8000 });
+    assert.equal(await video.evaluate((node) => node.controls), true);
+    await video.evaluate((node) => node.pause());
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => document.querySelector("video").getBoundingClientRect().top > innerHeight);
+    const settleIntersection = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await settleIntersection();
+    await video.scrollIntoViewIfNeeded();
+    await settleIntersection();
+    assert.equal(await video.evaluate((node) => node.paused), true);
+    console.log(`${engine}: Studio component keyboard, media, and six preset/scheme checks passed.`);
+  } finally {
+    await page.close();
+  }
+}

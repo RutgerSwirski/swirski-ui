@@ -9,7 +9,7 @@ export const viewportVideoPlayground: PlaygroundDefinition = {
     { name: "loop", label: "Loop", type: "boolean", defaultValue: false },
   ],
   render: (values) => (
-    <ViewportVideo className="aspect-video w-full bg-black" src={sampleVideo} autoplay={Boolean(values.autoplay)} loop={Boolean(values.loop)} controls />
+    <ViewportVideo className="aspect-video w-full bg-black" src={sampleVideo} autoplay={Boolean(values.autoplay)} loop={Boolean(values.loop)} aria-label="Cutting table demonstration" />
   ),
-  getCode: (values) => `<ViewportVideo src=${JSON.stringify(sampleVideo)} autoplay={${Boolean(values.autoplay)}} loop={${Boolean(values.loop)}} controls />`,
+  getCode: (values) => `<ViewportVideo src=${JSON.stringify(sampleVideo)} autoplay={${Boolean(values.autoplay)}} loop={${Boolean(values.loop)}} aria-label="Cutting table demonstration" />`,
 };

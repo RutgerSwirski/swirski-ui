@@ -125,15 +125,17 @@ code. The larger routes allow for bundle and compression variation.
 | --- | ---: | ---: |
 | Button | 2.87 / 3.75 | 8.40 / 10.50 |
 | Button, Card, Input | 3.86 / 5.00 | 8.40 / 10.50 |
-| Dialog, Select, DropdownMenu | 17.23 / 19.50 | 27.01 / 49.50 |
+| Dialog, Select, DropdownMenu | 17.23 / 19.50 | 27.12 / 49.50 |
 | Progress, Separator, Skeleton | 1.02 / 1.50 | 0.00 / 0.00 |
 | Provider and custom theme | 4.61 / 5.75 | 8.40 / 10.50 |
-| Complete namespace | 49.18 / 50.00 | 49.48 / 50.00 |
+| Complete namespace | 50.37 / 50.50 | 50.64 / 50.75 |
 
-The six Studio-derived components bring the complete Vite namespace to
-49,177 incremental gzip bytes. Its limit is 50,000 bytes. The focused
-fixture limits are unchanged, and the benchmark checks that ImageGallery
-and MediaUploadField only appear in the complete Vite fixture.
+The final Studio component accessibility and lifecycle fixes bring the
+complete namespace to 50,370 incremental gzip bytes in Vite and 50,637
+in Next.js. The complete-only limits are 50,500 and 50,750 bytes, leaving
+130 and 113 bytes of headroom. Focused fixture, CSS and tarball limits
+remain unchanged. The Vite benchmark checks that ImageGallery and
+MediaUploadField only appear in the complete fixture.
 
 The Next.js namespace fixture builds separately and uses its own React
 control. Turbopack can share chunks between routes within a build, so

@@ -11,7 +11,7 @@ export const tagPickerComponentDoc: ComponentDoc = {
     { name: "name", type: "string", required: true, description: "Native form field name repeated for each tag." },
     { name: "label", type: "string", required: true, description: "Accessible label." },
     { name: "suggestions", type: "string[]", description: "Searchable suggested values." },
-    { name: "value / defaultValue", type: "string[]", description: "Controlled or initial tags." },
+    { name: "value / defaultValue", type: "string[]", description: "Controlled or initial tags. A native form reset clears the query and restores uncontrolled tags to their initial value. Controlled tags remain owned by the application." },
     { name: "disabled", type: "boolean", description: "Disables editing and omits the tags from form data." },
   ],
 };
