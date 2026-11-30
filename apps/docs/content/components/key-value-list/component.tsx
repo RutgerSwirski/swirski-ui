@@ -9,6 +9,8 @@ export const keyValueListComponentDoc: ComponentDoc = {
   preview: <KeyValueList layout="aligned"><KeyValueItem label="Year" value="2026" /><KeyValueItem label="Material" value="Deadstock denim" /></KeyValueList>,
   props: [
     { name: "layout", type: '"stacked" | "aligned"', defaultValue: '"stacked"', description: "Controls label and value alignment." },
+    { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Sets the value text size." },
+    { name: "tone", type: '"default" | "muted"', defaultValue: '"default"', description: "Sets the foreground tone for values." },
     { name: "label / value", type: "ReactNode", required: true, description: "KeyValueItem content." },
   ],
 };

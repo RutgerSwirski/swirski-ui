@@ -163,6 +163,8 @@ Usage:
 
 Props:
 - `layout`: `"stacked" | "aligned"` default "stacked" - Controls label and value alignment.
+- `size`: `"sm" | "md" | "lg"` default "md" - Sets the value text size.
+- `tone`: `"default" | "muted"` default "default" - Sets the foreground tone for values.
 - `label / value`: `ReactNode` required - KeyValueItem content.
 
 ### Table
@@ -757,12 +759,23 @@ Usage:
 <MediaUploadField label="Photos" onUpload={async (file, { signal, onProgress }) => upload(file, { signal, onProgress })} />
 ```
 
+Composition:
+```txt
+// accept is a client-side filter. Validate type and size again on the server.
+// Generated previews are temporary and released after removal or unmount.
+// Manage the lifetime of any preview URLs you supply yourself.
+<MediaUploadField label="Cover image" name="cover" accept=".jpg,image/png"
+  multiple={false} maxFiles={1} value={items} onValueChange={setItems}
+  onUpload={upload} />
+```
+
 Props:
 - `label`: `string` required - Accessible field label.
 - `onUpload`: `MediaUploadCallback` - Uploads a file and resolves to its URL.
 - `renderPreview`: `(item, index) => ReactNode` - Overrides preview rendering.
 - `value / defaultValue`: `MediaUploadItem[]` - Controlled or initial media items.
 - `maxFiles / maxSize`: `number` - Client-side selection limits.
+- `disabled`: `boolean` - Blocks selection, drop, retry, removal and ordering. Disabled fields omit their URLs from form data. Uploads already running may finish.
 
 ### RadioGroup
 
@@ -933,6 +946,7 @@ Props:
 - `label`: `string` required - Accessible label.
 - `suggestions`: `string[]` - Searchable suggested values.
 - `value / defaultValue`: `string[]` - Controlled or initial tags.
+- `disabled`: `boolean` - Disables editing and omits the tags from form data.
 
 ## Layout
 

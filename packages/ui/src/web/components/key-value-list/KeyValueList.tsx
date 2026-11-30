@@ -10,7 +10,13 @@ export type KeyValueListProps = HTMLAttributes<HTMLDListElement> & {
 export const KeyValueList = /* @__PURE__ */ forwardRef<HTMLDListElement, KeyValueListProps>(function KeyValueList(
   { className, layout = "stacked", size = "md", tone = "default", ...props }, ref,
 ) {
-  return <dl ref={ref} className={cn("divide-y divide-[var(--sw-color-border,var(--sw-color-ink))]", className)} {...swirskiAttrs("key-value-list", { size, tone, variant: layout })} {...props} />;
+  return <dl ref={ref} className={cn(
+    "divide-y divide-[var(--sw-color-border,var(--sw-color-ink))]",
+    size === "sm" && "text-sm",
+    size === "lg" && "text-lg",
+    tone === "muted" && "text-[color:var(--sw-color-muted)]",
+    className,
+  )} {...swirskiAttrs("key-value-list", { size, tone, variant: layout })} {...props} />;
 });
 
 export type KeyValueItemProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {

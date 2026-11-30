@@ -28,6 +28,7 @@ export const TagPicker = /* @__PURE__ */ forwardRef<HTMLDivElement, TagPickerPro
   const hasTag = (candidate: string) => tags.some((tag) => tag.toLocaleLowerCase() === candidate.toLocaleLowerCase());
   const matches = useMemo(() => suggestions.filter((tag) => !hasTag(tag) && tag.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).slice(0, maxSuggestions), [suggestions, query, tags, maxSuggestions]);
   const add = (candidate: string) => {
+    if (disabled) return;
     const tag = candidate.trim();
     if (tag && !hasTag(tag)) setTags((current) => [...current, tag]);
     setQuery("");
@@ -41,7 +42,7 @@ export const TagPicker = /* @__PURE__ */ forwardRef<HTMLDivElement, TagPickerPro
       {hint && <FieldHint>{hint}</FieldHint>}
       {tags.length > 0 && <ul className="flex flex-wrap gap-2" aria-label={`${label} selected tags`}>
         {tags.map((tag, index) => <li key={`${tag}-${index}`} className="inline-flex items-center gap-1 border-[length:var(--sw-border-width)] border-[var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-accent,var(--sw-color-yellow))] text-[color:var(--sw-color-on-accent,var(--sw-color-on-yellow))] pl-2 text-sm font-bold">
-          <input type="hidden" name={name} value={tag} />
+          <input type="hidden" name={name} value={tag} disabled={disabled} />
           <span>{tag}</span><button type="button" disabled={disabled} className="min-h-8 min-w-8 font-black" aria-label={`Remove ${tag}`} onClick={() => setTags((current) => current.filter((_, position) => position !== index))}>×</button>
         </li>)}
       </ul>}

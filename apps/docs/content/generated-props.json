@@ -4311,7 +4311,7 @@
           "type": "string",
           "required": false,
           "defaultValue": "\"image/*\"",
-          "description": "Generated from MediaUploadFieldProps.",
+          "description": "Comma-separated extensions, MIME types, or MIME wildcards. Validate again on the server.",
           "sourceFile": "packages/ui/src/web/components/media-upload-field/MediaUploadField.tsx"
         },
         {

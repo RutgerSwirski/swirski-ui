@@ -12,5 +12,6 @@ export const tagPickerComponentDoc: ComponentDoc = {
     { name: "label", type: "string", required: true, description: "Accessible label." },
     { name: "suggestions", type: "string[]", description: "Searchable suggested values." },
     { name: "value / defaultValue", type: "string[]", description: "Controlled or initial tags." },
+    { name: "disabled", type: "boolean", description: "Disables editing and omits the tags from form data." },
   ],
 };

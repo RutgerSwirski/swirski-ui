@@ -2,7 +2,7 @@
 
 import { HTMLAttributes, PointerEvent, ReactNode, forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "../button";
-import { Dialog, DialogContent, DialogTitle } from "../dialog";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "../dialog";
 import { useControllableState } from "../../hooks";
 import { cn, swirskiAttrs } from "../../system";
 
@@ -30,11 +30,19 @@ function ImageGalleryInner<T>(
   const [open, setOpen] = useControllableState({ value: controlledOpen, defaultValue: defaultOpen, onChange: onOpenChange });
   const [zoomed, setZoomed] = useState(false);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const drag = useRef<{ x: number; y: number; panX: number; panY: number } | undefined>(undefined);
+  const drag = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
   const last = Math.max(0, items.length - 1);
-  const resetZoom = () => { setZoomed(false); setPan({ x: 0, y: 0 }); };
-  const go = useCallback((next: number) => { setIndex(Math.max(0, Math.min(last, next))); setZoomed(false); setPan({ x: 0, y: 0 }); }, [last, setIndex]);
+  const resetZoom = useCallback(() => {
+    drag.current = undefined;
+    setZoomed(false);
+    setPan({ x: 0, y: 0 });
+  }, []);
+  const go = useCallback((next: number) => { setIndex(Math.max(0, Math.min(last, next))); }, [last, setIndex]);
   useEffect(() => { if (index > last) go(last); }, [go, index, last]);
+  useEffect(resetZoom, [open, index, zoom, resetZoom]);
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.id === event.pointerId) drag.current = undefined;
+  };
   const active = items[index];
   const controls = (fullscreen: boolean) => <>
     <Button type="button" size="sm" variant="outline" disabled={index <= 0} aria-label="Previous image" onClick={() => go(index - 1)}>←</Button>
@@ -44,22 +52,53 @@ function ImageGalleryInner<T>(
   </>;
   return <Dialog open={open} onOpenChange={setOpen}>
     <div ref={ref} className={cn("grid gap-3", className)} aria-label={label} {...swirskiAttrs("image-gallery", { variant: thumbnails ? "thumbnails" : "default" })} {...props}>
-      <button type="button" disabled={!active} aria-haspopup="dialog" aria-label="Open fullscreen image" className="relative min-h-48 overflow-hidden border-[length:var(--sw-border-width)] border-[var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)]" onClick={() => setOpen(true)}>
+      <button type="button" disabled={!active} aria-haspopup="dialog" aria-expanded={open} aria-label="Open fullscreen image" className="relative min-h-48 overflow-hidden border-[length:var(--sw-border-width)] border-[var(--sw-color-border,var(--sw-color-ink))] bg-[var(--sw-color-surface)]" onClick={(event) => {
+        event.currentTarget.focus({ preventScroll: true });
+        setOpen(true);
+      }}>
         {active && renderImage({ item: active, index, active: true, fullscreen: false })}
       </button>
       <div className="flex items-center justify-center gap-3">{controls(false)}</div>
-      {thumbnails && <div className="flex gap-2 overflow-x-auto" role="list" aria-label="Choose image">{items.map((item, itemIndex) => <button role="listitem" type="button" key={getKey?.(item, itemIndex) ?? String(itemIndex)} aria-label={`Show image ${itemIndex + 1}`} aria-current={itemIndex === index ? "true" : undefined} onClick={() => go(itemIndex)} className="h-16 w-16 shrink-0 overflow-hidden border-2 border-[var(--sw-color-ink)] aria-[current=true]:outline aria-[current=true]:outline-2 aria-[current=true]:outline-offset-2">{renderImage({ item, index: itemIndex, active: itemIndex === index, fullscreen: false })}</button>)}</div>}
+      {thumbnails && <div className="flex gap-2 overflow-x-auto" role="group" aria-label="Choose image">
+        {items.map((item, itemIndex) => (
+          <button key={getKey?.(item, itemIndex) ?? String(itemIndex)} type="button" aria-label={`Show image ${itemIndex + 1}`} aria-current={itemIndex === index ? "true" : undefined} onClick={() => go(itemIndex)} className="h-16 w-16 shrink-0 overflow-hidden border-2 border-[var(--sw-color-ink)] aria-[current=true]:outline aria-[current=true]:outline-2 aria-[current=true]:outline-offset-2">
+            {renderImage({ item, index: itemIndex, active: itemIndex === index, fullscreen: false })}
+          </button>
+        ))}
+      </div>}
     </div>
-    {active && <DialogContent className="h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)]" onKeyDown={(event) => { if (event.key === "ArrowLeft") go(index - 1); if (event.key === "ArrowRight") go(index + 1); }}>
-      <DialogTitle>{label}</DialogTitle>
+    {active && <DialogContent className="flex h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] flex-col" onKeyDown={(event) => { if (event.key === "ArrowLeft") go(index - 1); if (event.key === "ArrowRight") go(index + 1); }}>
+      <div className="flex items-start justify-between gap-3">
+        <DialogTitle>{label}</DialogTitle>
+        <DialogClose className="shrink-0" aria-label="Close fullscreen image">Close</DialogClose>
+      </div>
       <div
         className={cn("flex min-h-0 flex-1 items-center justify-center overflow-hidden", zoomed && "touch-none cursor-grab active:cursor-grabbing")}
         onDoubleClick={() => zoom && (zoomed ? resetZoom() : setZoomed(true))}
-        onPointerDown={(event: PointerEvent<HTMLDivElement>) => { if (!zoomed) return; event.currentTarget.setPointerCapture(event.pointerId); drag.current = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y }; }}
-        onPointerMove={(event: PointerEvent<HTMLDivElement>) => { if (!zoomed || !drag.current) return; setPan({ x: drag.current.panX + event.clientX - drag.current.x, y: drag.current.panY + event.clientY - drag.current.y }); }}
-        onPointerUp={() => { drag.current = undefined; }}
-      ><div className="max-h-full max-w-full transition-transform" style={{ transform: zoomed ? `translate(${pan.x}px, ${pan.y}px) scale(1.5)` : undefined }}>{renderImage({ item: active, index, active: true, fullscreen: true })}</div></div>
-      <div className="flex items-center justify-center gap-3">{controls(true)}</div>
+        onPointerDown={(event) => {
+          if (!zoomed || drag.current || event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        }}
+        onPointerMove={(event) => {
+          if (!zoomed || drag.current?.id !== event.pointerId) return;
+          const dx = event.clientX - drag.current.x;
+          const dy = event.clientY - drag.current.y;
+          drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          const image = event.currentTarget.firstElementChild as HTMLDivElement;
+          setPan(({ x, y }) => ({
+            x: Math.max(-25, Math.min(25, x + 100 * dx / (image.offsetWidth || 1))),
+            y: Math.max(-25, Math.min(25, y + 100 * dy / (image.offsetHeight || 1))),
+          }));
+        }}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
+      ><div
+        className="max-h-full max-w-full"
+        style={{ transform: zoomed ? `translate(${pan.x}%, ${pan.y}%) scale(1.5)` : undefined }}
+      >{renderImage({ item: active, index, active: true, fullscreen: true })}</div></div>
+      <div className="flex flex-wrap items-center justify-center gap-3">{controls(true)}</div>
     </DialogContent>}
   </Dialog>;
 }
