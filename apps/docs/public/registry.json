@@ -103,6 +103,291 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stack",
+      "type": "registry:ui",
+      "title": "Stack",
+      "description": "Vertical layout with theme-aware gaps.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json",
+        "https://ui.swirski.dev/r/flex.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/stack/Stack.tsx",
+          "content": "import { forwardRef } from \"react\";\nimport { Flex, type FlexProps } from \"../flex\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport type { LayoutComponent } from \"../flex/Flex\";\n\nexport type StackProps = Omit<FlexProps, \"direction\">;\n\nexport const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(function Stack(\n  { gap = \"md\", ...props }, ref,\n) {\n  return <Flex ref={ref as React.Ref<HTMLDivElement>} direction=\"column\" gap={gap} {...swirskiAttrs(\"stack\")} {...props} />;\n}) as unknown as LayoutComponent<StackProps>;\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/stack/Stack.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/stack/index.ts",
+          "content": "export * from \"./Stack\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/stack/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "layout"
+      ],
+      "meta": {
+        "swirskiCategory": "layout",
+        "swirskiSource": "packages/ui/src/components/stack"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "inline",
+      "type": "registry:ui",
+      "title": "Inline",
+      "description": "Horizontal layout for wrapping groups.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json",
+        "https://ui.swirski.dev/r/flex.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/inline/Inline.tsx",
+          "content": "import { forwardRef } from \"react\";\nimport { Flex, type FlexProps } from \"../flex\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport type { LayoutComponent } from \"../flex/Flex\";\n\nexport type InlineProps = Omit<FlexProps, \"direction\"> & { reverse?: boolean };\n\nexport const Inline = /* @__PURE__ */ forwardRef<HTMLElement, InlineProps>(function Inline(\n  { gap = \"md\", align = \"center\", wrap = true, reverse = false, ...props }, ref,\n) {\n  return <Flex ref={ref as React.Ref<HTMLDivElement>} direction={reverse ? \"row-reverse\" : \"row\"} align={align} wrap={wrap} gap={gap} {...swirskiAttrs(\"inline\")} {...props} />;\n}) as unknown as LayoutComponent<InlineProps>;\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/inline/Inline.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/inline/index.ts",
+          "content": "export * from \"./Inline\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/inline/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "layout"
+      ],
+      "meta": {
+        "swirskiCategory": "layout",
+        "swirskiSource": "packages/ui/src/components/inline"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flex",
+      "type": "registry:ui",
+      "title": "Flex",
+      "description": "Responsive flex direction, alignment, wrapping and spacing.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/flex/Flex.tsx",
+          "content": "import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode, type Ref } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type LayoutComponent<Props> = <As extends ElementType = \"div\">(\n  props: Omit<Props, \"as\"> & Omit<ComponentPropsWithoutRef<As>, keyof Props> & { as?: As; ref?: Ref<ComponentRef<As>> },\n) => ReactNode;\n\nconst spacing = { none: 0, xs: 2, sm: 3, md: 4, lg: 5, xl: 8, \"2xl\": 10 } as const;\ntype Space = keyof typeof spacing | (string & {}) | number;\ntype Responsive<T> = T | { base?: T; sm?: T; lg?: T };\nexport type FlexProps = HTMLAttributes<HTMLElement> & {\n  as?: ElementType;\n  direction?: Responsive<NonNullable<CSSProperties[\"flexDirection\"]>>;\n  align?: Responsive<NonNullable<CSSProperties[\"alignItems\"]>>;\n  justify?: Responsive<NonNullable<CSSProperties[\"justifyContent\"]>>;\n  wrap?: Responsive<boolean | NonNullable<CSSProperties[\"flexWrap\"]>>;\n  gap?: Responsive<Space>;\n  rowGap?: Responsive<Space>;\n  columnGap?: Responsive<Space>;\n};\n\nexport function resolveSpace(value: Space) {\n  return typeof value === \"string\" && Object.prototype.hasOwnProperty.call(spacing, value)\n    ? `calc(${spacing[value as keyof typeof spacing]} * var(--sw-spacing-unit, 0.25rem))`\n    : typeof value === \"number\" ? `${value}px` : value;\n}\n\nfunction responsive<T>(key: string, value: Responsive<T> | undefined, resolve: (value: T) => string, vars: Record<string, string>, fallback: string) {\n  const values = typeof value === \"object\" ? value as { base?: T; sm?: T; lg?: T } : { base: value };\n  let current = fallback;\n  for (const breakpoint of [\"base\", \"sm\", \"lg\"] as const) {\n    const item = values[breakpoint];\n    if (item !== undefined) current = resolve(item);\n    vars[`--sw-flex-${key}-${breakpoint}`] = current;\n  }\n}\n\nexport const Flex = /* @__PURE__ */ forwardRef<HTMLElement, FlexProps>(function Flex(\n  { as: Component = \"div\", className, style, direction = \"row\", align = \"stretch\", justify = \"flex-start\", wrap = false, gap = 0, rowGap, columnGap, ...props }, ref,\n) {\n  const vars: Record<string, string> = {};\n  responsive(\"direction\", direction, String, vars, \"row\");\n  responsive(\"align\", align, String, vars, \"stretch\");\n  responsive(\"justify\", justify, String, vars, \"flex-start\");\n  responsive(\"wrap\", wrap, (value) => typeof value === \"boolean\" ? value ? \"wrap\" : \"nowrap\" : value, vars, \"nowrap\");\n  responsive(\"gap\", gap, resolveSpace, vars, \"0px\");\n  responsive(\"row\", rowGap, resolveSpace, vars, \"var(--sw-flex-gap)\");\n  responsive(\"column\", columnGap, resolveSpace, vars, \"var(--sw-flex-gap)\");\n  return <Component ref={ref} className={cn(\n    \"flex [flex-direction:var(--sw-flex-direction)] items-[var(--sw-flex-align)] justify-[var(--sw-flex-justify)]\",\n    \"[flex-wrap:var(--sw-flex-wrap)] [row-gap:var(--sw-flex-row,var(--sw-flex-gap,0px))] [column-gap:var(--sw-flex-column,var(--sw-flex-gap,0px))]\",\n    \"[--sw-flex-direction:var(--sw-flex-direction-base)] [--sw-flex-align:var(--sw-flex-align-base)] [--sw-flex-justify:var(--sw-flex-justify-base)] [--sw-flex-wrap:var(--sw-flex-wrap-base)] [--sw-flex-gap:var(--sw-flex-gap-base)] [--sw-flex-row:var(--sw-flex-row-base)] [--sw-flex-column:var(--sw-flex-column-base)]\",\n    \"sm:[--sw-flex-direction:var(--sw-flex-direction-sm)] sm:[--sw-flex-align:var(--sw-flex-align-sm)] sm:[--sw-flex-justify:var(--sw-flex-justify-sm)] sm:[--sw-flex-wrap:var(--sw-flex-wrap-sm)] sm:[--sw-flex-gap:var(--sw-flex-gap-sm)] sm:[--sw-flex-row:var(--sw-flex-row-sm)] sm:[--sw-flex-column:var(--sw-flex-column-sm)]\",\n    \"lg:[--sw-flex-direction:var(--sw-flex-direction-lg)] lg:[--sw-flex-align:var(--sw-flex-align-lg)] lg:[--sw-flex-justify:var(--sw-flex-justify-lg)] lg:[--sw-flex-wrap:var(--sw-flex-wrap-lg)] lg:[--sw-flex-gap:var(--sw-flex-gap-lg)] lg:[--sw-flex-row:var(--sw-flex-row-lg)] lg:[--sw-flex-column:var(--sw-flex-column-lg)]\",\n    className,\n  )} style={{ ...vars, ...style }} {...swirskiAttrs(\"flex\")} {...props} />;\n}) as unknown as LayoutComponent<FlexProps>;\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/flex/Flex.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/flex/index.ts",
+          "content": "export { Flex } from \"./Flex\";\nexport type { FlexProps } from \"./Flex\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/flex/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "layout"
+      ],
+      "meta": {
+        "swirskiCategory": "layout",
+        "swirskiSource": "packages/ui/src/components/flex"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "box",
+      "type": "registry:ui",
+      "title": "Box",
+      "description": "Polymorphic container for common CSS sizing and spacing.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json",
+        "https://ui.swirski.dev/r/flex.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/box/Box.tsx",
+          "content": "import { forwardRef, type CSSProperties, type ElementType, type HTMLAttributes } from \"react\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport { resolveSpace, type LayoutComponent } from \"../flex/Flex\";\n\ntype BoxStyles = Pick<CSSProperties, \"width\" | \"height\" | \"minWidth\" | \"minHeight\" | \"maxWidth\" | \"maxHeight\" | \"background\" | \"border\" | \"borderRadius\" | \"display\">;\nexport type BoxProps = HTMLAttributes<HTMLElement> & BoxStyles & {\n  as?: ElementType;\n  padding?: string | number;\n  margin?: string | number;\n};\n\nexport const Box = /* @__PURE__ */ forwardRef<HTMLElement, BoxProps>(function Box(\n  { as: Component = \"div\", padding, margin, width, height, minWidth, minHeight, maxWidth, maxHeight, background, border, borderRadius, display, style, ...props }, ref,\n) {\n  return <Component ref={ref} {...swirskiAttrs(\"box\")} {...props} style={{\n    padding: padding === undefined ? undefined : resolveSpace(padding),\n    margin: margin === undefined ? undefined : resolveSpace(margin),\n    width, height, minWidth, minHeight, maxWidth, maxHeight, background, border, borderRadius, display, ...style,\n  }} />;\n}) as unknown as LayoutComponent<BoxProps>;\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/box/Box.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/box/index.ts",
+          "content": "export * from \"./Box\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/box/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "layout"
+      ],
+      "meta": {
+        "swirskiCategory": "layout",
+        "swirskiSource": "packages/ui/src/components/box"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spacer",
+      "type": "registry:ui",
+      "title": "Spacer",
+      "description": "Presentational fixed or flexible space on a flex axis.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json",
+        "https://ui.swirski.dev/r/flex.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/spacer/Spacer.tsx",
+          "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport { resolveSpace } from \"../flex/Flex\";\n\nexport type SpacerProps = Omit<HTMLAttributes<HTMLDivElement>, \"children\"> & {\n  /** Fixed size on the flex container’s main axis. Omit to distribute available space. */\n  size?: string | number;\n};\n\nexport const Spacer = /* @__PURE__ */ forwardRef<HTMLDivElement, SpacerProps>(function Spacer({ size, style, ...props }, ref) {\n  return <div ref={ref} {...swirskiAttrs(\"spacer\")} {...props} aria-hidden=\"true\"\n    style={{ flex: size === undefined ? \"1 1 0%\" : `0 0 ${resolveSpace(size)}`, ...style }} />;\n});\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/spacer/Spacer.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/spacer/index.ts",
+          "content": "export * from \"./Spacer\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/spacer/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "layout"
+      ],
+      "meta": {
+        "swirskiCategory": "layout",
+        "swirskiSource": "packages/ui/src/components/spacer"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Responsive frame with a native CSS aspect ratio.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/aspect-ratio/AspectRatio.tsx",
+          "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type AspectRatioProps = HTMLAttributes<HTMLDivElement> & { ratio?: number | string };\n\nexport const AspectRatio = /* @__PURE__ */ forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio({ ratio = 1, className, style, ...props }, ref) {\n  return <div ref={ref} className={cn(\n    \"relative min-w-0 overflow-hidden [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover [&>iframe]:size-full\",\n    className,\n  )} style={{ aspectRatio: ratio, ...style }} {...swirskiAttrs(\"aspect-ratio\")} {...props} />;\n});\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/aspect-ratio/AspectRatio.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/aspect-ratio/index.ts",
+          "content": "export * from \"./AspectRatio\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/aspect-ratio/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "media"
+      ],
+      "meta": {
+        "swirskiCategory": "media",
+        "swirskiSource": "packages/ui/src/components/aspect-ratio"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "Icon-only action using Button interaction and theme styles.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json",
+        "https://ui.swirski.dev/r/button.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/icon-button/IconButton.tsx",
+          "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\nimport { Button, type ButtonProps } from \"../button\";\nimport { cn, swirskiAttrs, type PolymorphicComponent } from \"../../system\";\n\ntype AccessibleName = { \"aria-label\": string } | { \"aria-labelledby\": string };\nexport type IconButtonProps = ButtonProps & AccessibleName;\n\nconst widths = {\n  sm: \"w-[var(--sw-button-height-sm,calc(10*var(--sw-spacing-unit,0.25rem)))]\",\n  md: \"w-[var(--sw-button-height-md,calc(12*var(--sw-spacing-unit,0.25rem)))]\",\n  lg: \"w-[var(--sw-button-height-lg,calc(14*var(--sw-spacing-unit,0.25rem)))]\",\n} as const;\n\nexport const IconButton = /* @__PURE__ */ forwardRef<HTMLElement, IconButtonProps>(function IconButton(\n  { size = \"md\", className, asChild, children, ...props }, ref,\n) {\n  return <Button ref={ref} size={size} asChild={asChild}\n    className={cn(\"min-h-10! min-w-10 shrink-0 px-0!\", widths[size], className)}\n    {...swirskiAttrs(\"icon-button\")} {...props}>\n    {asChild ? children : <span aria-hidden=\"true\" className=\"inline-flex\">{children}</span>}\n  </Button>;\n}) as unknown as PolymorphicComponent<IconButtonProps, HTMLButtonElement>;\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/icon-button/IconButton.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/icon-button/index.ts",
+          "content": "export * from \"./IconButton\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/icon-button/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "buttons"
+      ],
+      "meta": {
+        "swirskiCategory": "buttons",
+        "swirskiSource": "packages/ui/src/components/icon-button"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Composable message and actions for empty or unavailable content.",
+      "registryDependencies": [
+        "https://ui.swirski.dev/r/swirski-base.json"
+      ],
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/web/components/empty-state/EmptyState.tsx",
+          "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type EmptyStateProps = HTMLAttributes<HTMLDivElement>;\nexport type EmptyStateIconProps = HTMLAttributes<HTMLSpanElement>;\nexport type EmptyStateTitleProps = HTMLAttributes<HTMLHeadingElement> & { as?: \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" };\nexport type EmptyStateDescriptionProps = HTMLAttributes<HTMLParagraphElement>;\nexport type EmptyStateActionsProps = HTMLAttributes<HTMLDivElement>;\n\nexport const EmptyState = /* @__PURE__ */ forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState({ className, ...props }, ref) {\n  return <div ref={ref} className={cn(\"grid justify-items-center gap-3 p-6 text-center text-[color:var(--sw-color-ink)]\", className)} {...swirskiAttrs(\"empty-state\")} {...props} />;\n});\n\nexport const EmptyStateIcon = /* @__PURE__ */ forwardRef<HTMLSpanElement, EmptyStateIconProps>(function EmptyStateIcon({ className, ...props }, ref) {\n  return <span ref={ref} className={cn(\"inline-flex text-[color:var(--sw-color-blue-text)]\", className)} {...swirskiAttrs(\"empty-state-icon\")} {...props} aria-hidden=\"true\" />;\n});\n\nexport const EmptyStateTitle = /* @__PURE__ */ forwardRef<HTMLHeadingElement, EmptyStateTitleProps>(function EmptyStateTitle({ as: Component = \"h2\", className, ...props }, ref) {\n  return <Component ref={ref} className={cn(\"font-[family-name:var(--sw-font-heading)] text-xl font-black\", className)} {...swirskiAttrs(\"empty-state-title\")} {...props} />;\n});\n\nexport const EmptyStateDescription = /* @__PURE__ */ forwardRef<HTMLParagraphElement, EmptyStateDescriptionProps>(function EmptyStateDescription({ className, ...props }, ref) {\n  return <p ref={ref} className={cn(\"max-w-prose text-sm text-[color:var(--sw-color-muted)]\", className)} {...swirskiAttrs(\"empty-state-description\")} {...props} />;\n});\n\nexport const EmptyStateActions = /* @__PURE__ */ forwardRef<HTMLDivElement, EmptyStateActionsProps>(function EmptyStateActions({ className, ...props }, ref) {\n  return <div ref={ref} className={cn(\"flex flex-wrap justify-center gap-2\", className)} {...swirskiAttrs(\"empty-state-actions\")} {...props} />;\n});\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/empty-state/EmptyState.tsx"
+        },
+        {
+          "path": "packages/ui/src/web/components/empty-state/index.ts",
+          "content": "export * from \"./EmptyState\";\n",
+          "type": "registry:ui",
+          "target": "@ui/swirski/components/empty-state/index.ts"
+        }
+      ],
+      "categories": [
+        "swirski",
+        "feedback"
+      ],
+      "meta": {
+        "swirskiCategory": "feedback",
+        "swirskiSource": "packages/ui/src/components/empty-state"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

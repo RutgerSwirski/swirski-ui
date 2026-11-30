@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline",
+  "type": "registry:ui",
+  "title": "Inline",
+  "description": "Horizontal layout for wrapping groups.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/flex.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/inline/Inline.tsx",
+      "content": "import { forwardRef } from \"react\";\nimport { Flex, type FlexProps } from \"../flex\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport type { LayoutComponent } from \"../flex/Flex\";\n\nexport type InlineProps = Omit<FlexProps, \"direction\"> & { reverse?: boolean };\n\nexport const Inline = /* @__PURE__ */ forwardRef<HTMLElement, InlineProps>(function Inline(\n  { gap = \"md\", align = \"center\", wrap = true, reverse = false, ...props }, ref,\n) {\n  return <Flex ref={ref as React.Ref<HTMLDivElement>} direction={reverse ? \"row-reverse\" : \"row\"} align={align} wrap={wrap} gap={gap} {...swirskiAttrs(\"inline\")} {...props} />;\n}) as unknown as LayoutComponent<InlineProps>;\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/inline/Inline.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/inline/index.ts",
+      "content": "export * from \"./Inline\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/inline/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/inline"
+  }
+}

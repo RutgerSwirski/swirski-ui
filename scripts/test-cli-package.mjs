@@ -33,12 +33,17 @@ try {
   run("init");
   assert.match(run("add", "button", "tabs", "dialog", "--dry-run"), /Would write/);
   assert(!existsSync(output));
+  run("add", "stack");
+  run("add", "inline", "box", "spacer", "aspect-ratio", "icon-button", "empty-state");
   assert.match(run("add", "button", "tabs", "dialog", "theme-toggle", "field", "checkbox", "radio-group", "select", "slider"), /Consumer dependencies: npm install/);
 
   for (const file of [
     "components/button/Button.tsx",
     "components/tabs/Tabs.tsx",
     "components/dialog/DialogContent.tsx",
+    "components/flex/Flex.tsx",
+    "components/stack/Stack.tsx",
+    "components/icon-button/IconButton.tsx",
     "components/theme-toggle/ThemeToggle.tsx",
     "components/switch/Switch.tsx",
     "theme/SwirskiProvider.tsx",

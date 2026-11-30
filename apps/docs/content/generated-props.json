@@ -1,6 +1,517 @@
 {
   "$schema": "https://swirski.dev/schema/docs-metadata.json",
   "components": {
+    "stack": {
+      "files": [
+        "packages/ui/src/web/components/stack/Stack.tsx"
+      ],
+      "props": [
+        {
+          "name": "align",
+          "prop": "align",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "Responsive<string>",
+          "required": false,
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        },
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "ElementType",
+          "required": false,
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        },
+        {
+          "name": "columnGap",
+          "prop": "columnGap",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        },
+        {
+          "name": "gap",
+          "prop": "gap",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        },
+        {
+          "name": "justify",
+          "prop": "justify",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "Responsive<string>",
+          "required": false,
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        },
+        {
+          "name": "rowGap",
+          "prop": "rowGap",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        },
+        {
+          "name": "wrap",
+          "prop": "wrap",
+          "component": "Stack",
+          "sourceType": "StackProps",
+          "type": "Responsive<string | boolean>",
+          "required": false,
+          "description": "Generated from StackProps.",
+          "sourceFile": "packages/ui/src/web/components/stack/Stack.tsx"
+        }
+      ]
+    },
+    "inline": {
+      "files": [
+        "packages/ui/src/web/components/inline/Inline.tsx"
+      ],
+      "props": [
+        {
+          "name": "align",
+          "prop": "align",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "Responsive<string>",
+          "required": false,
+          "defaultValue": "\"center\"",
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "ElementType",
+          "required": false,
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "columnGap",
+          "prop": "columnGap",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "gap",
+          "prop": "gap",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "justify",
+          "prop": "justify",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "Responsive<string>",
+          "required": false,
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "reverse",
+          "prop": "reverse",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "rowGap",
+          "prop": "rowGap",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        },
+        {
+          "name": "wrap",
+          "prop": "wrap",
+          "component": "Inline",
+          "sourceType": "InlineProps",
+          "type": "Responsive<string | boolean>",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from InlineProps.",
+          "sourceFile": "packages/ui/src/web/components/inline/Inline.tsx"
+        }
+      ]
+    },
+    "flex": {
+      "files": [
+        "packages/ui/src/web/components/flex/Flex.tsx"
+      ],
+      "props": [
+        {
+          "name": "align",
+          "prop": "align",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<string>",
+          "required": false,
+          "defaultValue": "\"stretch\"",
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "ElementType",
+          "required": false,
+          "defaultValue": "\"div\"",
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "columnGap",
+          "prop": "columnGap",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "direction",
+          "prop": "direction",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<NonNullable<CSSProperties['FlexDirection']>>",
+          "required": false,
+          "defaultValue": "\"row\"",
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "gap",
+          "prop": "gap",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "justify",
+          "prop": "justify",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<string>",
+          "required": false,
+          "defaultValue": "\"flex-start\"",
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "rowGap",
+          "prop": "rowGap",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<Space>",
+          "required": false,
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        },
+        {
+          "name": "wrap",
+          "prop": "wrap",
+          "component": "Flex",
+          "sourceType": "FlexProps",
+          "type": "Responsive<string | boolean>",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from FlexProps.",
+          "sourceFile": "packages/ui/src/web/components/flex/Flex.tsx"
+        }
+      ]
+    },
+    "box": {
+      "files": [
+        "packages/ui/src/web/components/box/Box.tsx"
+      ],
+      "props": [
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "Box",
+          "sourceType": "BoxProps",
+          "type": "ElementType",
+          "required": false,
+          "defaultValue": "\"div\"",
+          "description": "Generated from BoxProps.",
+          "sourceFile": "packages/ui/src/web/components/box/Box.tsx"
+        },
+        {
+          "name": "margin",
+          "prop": "margin",
+          "component": "Box",
+          "sourceType": "BoxProps",
+          "type": "string | number",
+          "required": false,
+          "description": "Generated from BoxProps.",
+          "sourceFile": "packages/ui/src/web/components/box/Box.tsx"
+        },
+        {
+          "name": "padding",
+          "prop": "padding",
+          "component": "Box",
+          "sourceType": "BoxProps",
+          "type": "string | number",
+          "required": false,
+          "description": "Generated from BoxProps.",
+          "sourceFile": "packages/ui/src/web/components/box/Box.tsx"
+        }
+      ]
+    },
+    "spacer": {
+      "files": [
+        "packages/ui/src/web/components/spacer/Spacer.tsx"
+      ],
+      "props": [
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "Spacer",
+          "sourceType": "SpacerProps",
+          "type": "string | number",
+          "required": false,
+          "description": "Fixed size on the flex container’s main axis. Omit to distribute available space.",
+          "sourceFile": "packages/ui/src/web/components/spacer/Spacer.tsx"
+        }
+      ]
+    },
+    "aspect-ratio": {
+      "files": [
+        "packages/ui/src/web/components/aspect-ratio/AspectRatio.tsx"
+      ],
+      "props": [
+        {
+          "name": "ratio",
+          "prop": "ratio",
+          "component": "AspectRatio",
+          "sourceType": "AspectRatioProps",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Generated from AspectRatioProps.",
+          "sourceFile": "packages/ui/src/web/components/aspect-ratio/AspectRatio.tsx"
+        }
+      ]
+    },
+    "icon-button": {
+      "files": [
+        "packages/ui/src/web/components/icon-button/IconButton.tsx"
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "prop": "aria-label",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "string",
+          "required": false,
+          "description": "Defines a string value that labels the current element.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "aria-labelledby",
+          "prop": "aria-labelledby",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "ElementType",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "asChild",
+          "prop": "asChild",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "children",
+          "prop": "children",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "className",
+          "prop": "className",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "disabled",
+          "prop": "disabled",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "href",
+          "prop": "href",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "icon",
+          "prop": "icon",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "'arrow-up-right' | 'github'",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "iconSide",
+          "prop": "iconSide",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "'left' | 'right'",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "loading",
+          "prop": "loading",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevent activation and expose a busy state while an action is pending.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "description": "Button color. Defaults to blue unless a legacy color variant is supplied.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "'solid' | 'outline' | 'ghost' | 'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "description": "Visual treatment. Defaults to solid. Color values here are legacy aliases.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        },
+        {
+          "name": "withShadow",
+          "prop": "withShadow",
+          "component": "IconButton",
+          "sourceType": "IconButtonProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from IconButtonProps.",
+          "sourceFile": "packages/ui/src/web/components/icon-button/IconButton.tsx"
+        }
+      ]
+    },
+    "empty-state": {
+      "files": [
+        "packages/ui/src/web/components/empty-state/EmptyState.tsx"
+      ],
+      "props": [
+        {
+          "name": "EmptyStateTitle.as",
+          "prop": "as",
+          "component": "EmptyStateTitle",
+          "sourceType": "EmptyStateTitleProps",
+          "type": "'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+          "required": false,
+          "defaultValue": "\"h2\"",
+          "description": "Generated from EmptyStateTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/empty-state/EmptyState.tsx"
+        }
+      ]
+    },
     "accordion": {
       "files": [
         "packages/ui/src/web/components/accordion/Accordion.tsx"
@@ -332,7 +843,7 @@
           "prop": "tone",
           "component": "AppShell",
           "sourceType": "AppShellProps",
-          "type": "'default' | 'white' | 'black'",
+          "type": "'white' | 'black' | 'default'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Applies the shell surface treatment.",
@@ -418,7 +929,7 @@
           "prop": "tone",
           "component": "AppShellSidebar",
           "sourceType": "AppShellSidebarProps",
-          "type": "'default' | 'white' | 'black'",
+          "type": "'white' | 'black' | 'default'",
           "required": false,
           "description": "Applies the shell surface treatment.",
           "sourceFile": "packages/ui/src/web/components/app-shell/AppShell.tsx"
@@ -479,7 +990,7 @@
           "prop": "tone",
           "component": "AppShellBody",
           "sourceType": "AppShellBodyProps",
-          "type": "'default' | 'white' | 'black'",
+          "type": "'white' | 'black' | 'default'",
           "required": false,
           "description": "Applies the shell surface treatment.",
           "sourceFile": "packages/ui/src/web/components/app-shell/AppShell.tsx"
@@ -541,7 +1052,7 @@
           "prop": "tone",
           "component": "AppShellNavbar",
           "sourceType": "AppShellNavbarProps",
-          "type": "'default' | 'white' | 'black'",
+          "type": "'white' | 'black' | 'default'",
           "required": false,
           "description": "Applies the shell surface treatment.",
           "sourceFile": "packages/ui/src/web/components/app-shell/AppShell.tsx"
@@ -592,7 +1103,7 @@
           "prop": "tone",
           "component": "AppShellMain",
           "sourceType": "AppShellMainProps",
-          "type": "'default' | 'white' | 'black'",
+          "type": "'white' | 'black' | 'default'",
           "required": false,
           "description": "Applies the shell surface treatment.",
           "sourceFile": "packages/ui/src/web/components/app-shell/AppShell.tsx"
@@ -643,7 +1154,7 @@
           "prop": "tone",
           "component": "AppShellContent",
           "sourceType": "AppShellContentProps",
-          "type": "'default' | 'white' | 'black'",
+          "type": "'white' | 'black' | 'default'",
           "required": false,
           "description": "Deprecated. Style the content with className or style.",
           "sourceFile": "packages/ui/src/web/components/app-shell/AppShell.tsx"
@@ -1309,7 +1820,7 @@
           "prop": "variant",
           "component": "Button",
           "sourceType": "ButtonProps",
-          "type": "'solid' | 'outline' | 'blue' | 'yellow' | 'red' | 'white' | 'black' | 'ghost'",
+          "type": "'solid' | 'outline' | 'ghost' | 'blue' | 'yellow' | 'red' | 'white' | 'black'",
           "required": false,
           "defaultValue": "\"solid\"",
           "description": "Visual treatment. Defaults to solid. Color values here are legacy aliases.",
@@ -1386,7 +1897,7 @@
           "prop": "tone",
           "component": "Card",
           "sourceType": "CardProps",
-          "type": "'default' | 'blue' | 'yellow' | 'white' | 'black'",
+          "type": "'blue' | 'yellow' | 'white' | 'black' | 'default'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from CardProps.",
@@ -3134,7 +3645,7 @@
           "prop": "align",
           "component": "DropdownMenuContent",
           "sourceType": "DropdownMenuContentProps",
-          "type": "'start' | 'end'",
+          "type": "'end' | 'start'",
           "required": false,
           "defaultValue": "\"start\"",
           "description": "Generated from DropdownMenuContentProps.",
@@ -3364,7 +3875,7 @@
           "prop": "variant",
           "component": "Field",
           "sourceType": "FieldProps",
-          "type": "'default' | 'inline'",
+          "type": "'inline' | 'default'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from FieldProps.",
@@ -3691,7 +4202,7 @@
           "prop": "align",
           "component": "Grid",
           "sourceType": "GridProps",
-          "type": "'center' | 'start' | 'end' | 'stretch'",
+          "type": "'center' | 'end' | 'start' | 'stretch'",
           "required": false,
           "description": "Generated from GridProps.",
           "sourceFile": "packages/ui/src/web/components/grid/Grid.tsx"
@@ -3743,7 +4254,7 @@
           "prop": "columns",
           "component": "Grid",
           "sourceType": "GridProps",
-          "type": "1 | 2 | 3 | 4 | 5 | 6 | 12",
+          "type": "2 | 3 | 4 | 5 | 1 | 6 | 12",
           "required": false,
           "description": "Generated from GridProps.",
           "sourceFile": "packages/ui/src/web/components/grid/Grid.tsx"
@@ -3753,7 +4264,7 @@
           "prop": "content",
           "component": "Grid",
           "sourceType": "GridProps",
-          "type": "'center' | 'start' | 'end' | 'between'",
+          "type": "'center' | 'end' | 'start' | 'between'",
           "required": false,
           "description": "Generated from GridProps.",
           "sourceFile": "packages/ui/src/web/components/grid/Grid.tsx"
@@ -3763,7 +4274,7 @@
           "prop": "gap",
           "component": "Grid",
           "sourceType": "GridProps",
-          "type": "'sm' | 'md' | 'lg' | 'xl' | 'none' | 'xs' | '2xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
           "required": false,
           "description": "Generated from GridProps.",
           "sourceFile": "packages/ui/src/web/components/grid/Grid.tsx"
@@ -5168,7 +5679,7 @@
           "prop": "align",
           "component": "NavbarDropdownContent",
           "sourceType": "NavbarDropdownContentProps",
-          "type": "'start' | 'end'",
+          "type": "'end' | 'start'",
           "required": false,
           "description": "Generated from NavbarDropdownContentProps.",
           "sourceFile": "packages/ui/src/web/components/navbar/Navbar.tsx"
@@ -5598,7 +6109,7 @@
           "prop": "align",
           "component": "PopoverContent",
           "sourceType": "PopoverContentProps",
-          "type": "'start' | 'end'",
+          "type": "'end' | 'start'",
           "required": false,
           "defaultValue": "\"start\"",
           "description": "Generated from PopoverContentProps.",
@@ -5748,7 +6259,7 @@
           "prop": "inputProps",
           "component": "RadioGroup",
           "sourceType": "RadioGroupProps",
-          "type": "Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'color' | 'defaultChecked' | 'id' | 'onChange' | 'type' | 'name' | 'value' | 'checked'>",
+          "type": "Omit<InputHTMLAttributes<HTMLInputElement>, 'defaultChecked' | 'id' | 'color' | 'onChange' | 'size' | 'type' | 'name' | 'value' | 'checked'>",
           "required": false,
           "description": "Generated from RadioGroupProps.",
           "sourceFile": "packages/ui/src/web/components/radio-group/RadioGroup.tsx"
@@ -6377,7 +6888,7 @@
           "prop": "variant",
           "component": "Skeleton",
           "sourceType": "SkeletonProps",
-          "type": "'default' | 'text'",
+          "type": "'text' | 'default'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from SkeletonProps.",
@@ -7381,7 +7892,7 @@
           "prop": "size",
           "component": "Text",
           "sourceType": "TextProps",
-          "type": "'sm' | 'md' | 'lg' | 'xl' | 'xs' | '2xl'",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
           "required": false,
           "defaultValue": "\"md\"",
           "description": "Generated from TextProps.",
@@ -7403,7 +7914,7 @@
           "prop": "variant",
           "component": "Text",
           "sourceType": "TextProps",
-          "type": "'default' | 'caption' | 'lead'",
+          "type": "'caption' | 'default' | 'lead'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from TextProps.",
@@ -7456,7 +7967,7 @@
           "prop": "order",
           "component": "Title",
           "sourceType": "TitleProps",
-          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "type": "2 | 3 | 4 | 5 | 1 | 6",
           "required": false,
           "defaultValue": "1",
           "description": "Semantic heading level. Defaults to 1.",

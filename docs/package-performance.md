@@ -128,14 +128,14 @@ code. The larger routes allow for bundle and compression variation.
 | Dialog, Select, DropdownMenu | 17.23 / 19.50 | 27.12 / 49.50 |
 | Progress, Separator, Skeleton | 1.02 / 1.50 | 0.00 / 0.00 |
 | Provider and custom theme | 4.61 / 5.75 | 8.40 / 10.50 |
-| Complete namespace | 50.37 / 50.50 | 50.64 / 50.75 |
+| Layout composition | 1.41 / 1.60 | 0.00 / 0.00 |
+| Complete namespace | 51.66 / 51.80 | 51.96 / 52.10 |
 
-The final Studio component accessibility and lifecycle fixes bring the
-complete namespace to 50,370 incremental gzip bytes in Vite and 50,637
-in Next.js. The complete-only limits are 50,500 and 50,750 bytes, leaving
-130 and 113 bytes of headroom. Focused fixture, CSS and tarball limits
-remain unchanged. The Vite benchmark checks that ImageGallery and
-MediaUploadField only appear in the complete fixture.
+The layout additions bring the complete namespace to 51,658 incremental
+gzip bytes in Vite and 51,960 in Next.js. The complete-only limits leave
+142 and 140 bytes of headroom. Existing focused JavaScript and tarball
+limits are unchanged. The CSS limit accounts for responsive layout rules.
+The Vite benchmark verifies that focused imports exclude Flex.
 
 The Next.js namespace fixture builds separately and uses its own React
 control. Turbopack can share chunks between routes within a build, so
@@ -149,7 +149,7 @@ control against 7.83 kB measured.
 
 | Package asset | Measured | Limit |
 | --- | ---: | ---: |
-| Component CSS, gzip / Brotli | 10.49 / 8.60 kB | 11.50 / 9.50 kB |
+| Component CSS, gzip / Brotli | 11.90 / 9.52 kB | 12.10 / 9.70 kB |
 | Optional reset CSS, gzip / Brotli | 1.30 / 1.08 kB | 1.50 / 1.25 kB |
 | Optional font CSS, gzip / Brotli | 0.68 / 0.58 kB | 0.80 / 0.73 kB |
 | npm tarball | 1,315,819 bytes | 1,380,000 bytes |

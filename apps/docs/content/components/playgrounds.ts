@@ -1,6 +1,14 @@
 "use client";
 
 import type { PlaygroundDefinition } from "../types";
+import { stackPlayground } from "./stack/playground";
+import { inlinePlayground } from "./inline/playground";
+import { flexPlayground } from "./flex/playground";
+import { boxPlayground } from "./box/playground";
+import { spacerPlayground } from "./spacer/playground";
+import { aspectRatioPlayground } from "./aspect-ratio/playground";
+import { iconButtonPlayground } from "./icon-button/playground";
+import { emptyStatePlayground } from "./empty-state/playground";
 import { badgePlayground } from "./badge/playground";
 import { alertPlayground } from "./alert/playground";
 import { buttonPlayground } from "./button/playground";
@@ -57,6 +65,14 @@ export type {
 } from "../types";
 
 export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
+  "stack": stackPlayground,
+  "inline": inlinePlayground,
+  "flex": flexPlayground,
+  "box": boxPlayground,
+  "spacer": spacerPlayground,
+  "aspect-ratio": aspectRatioPlayground,
+  "icon-button": iconButtonPlayground,
+  "empty-state": emptyStatePlayground,
   badge: badgePlayground,
   alert: alertPlayground,
   button: buttonPlayground,

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect Ratio",
+  "description": "Responsive frame with a native CSS aspect ratio.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/aspect-ratio/AspectRatio.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type AspectRatioProps = HTMLAttributes<HTMLDivElement> & { ratio?: number | string };\n\nexport const AspectRatio = /* @__PURE__ */ forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio({ ratio = 1, className, style, ...props }, ref) {\n  return <div ref={ref} className={cn(\n    \"relative min-w-0 overflow-hidden [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover [&>iframe]:size-full\",\n    className,\n  )} style={{ aspectRatio: ratio, ...style }} {...swirskiAttrs(\"aspect-ratio\")} {...props} />;\n});\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/aspect-ratio/AspectRatio.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/aspect-ratio/index.ts",
+      "content": "export * from \"./AspectRatio\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/aspect-ratio/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "media"
+  ],
+  "meta": {
+    "swirskiCategory": "media",
+    "swirskiSource": "packages/ui/src/components/aspect-ratio"
+  }
+}

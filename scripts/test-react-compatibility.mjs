@@ -82,8 +82,10 @@ async function verify(browser, url, { major, expectedVersion, hydrated, strictRe
     const serverId = html.match(/<output data-hydration-id="">([^<]+)<\/output>/)?.[1];
     assert.equal(Boolean(serverId), hydrated, `Unexpected SSR markup at ${url}`);
     if (hydrated) assert.match(html, /<output data-hydration-storage="">0<\/output>/);
+    if (hydrated) assert.match(html, /data-hydrated-layout=""/);
     const main = page.locator('main[data-ready="true"]');
     await main.waitFor();
+    await main.getByRole("button", { name: "Hydrated action" }).waitFor();
     const runtime = await main.getAttribute("data-react-version");
     if (expectedVersion) assert.equal(runtime, expectedVersion);
     else {
@@ -234,13 +236,14 @@ import type {ReactNode} from "react";
 export default function Layout({children}: {children: ReactNode}) {
   return <html lang="en"><body>{children}</body></html>;
 }`);
-    write("app/page.tsx", `import { createSwirskiTheme, Progress, SwirskiProvider } from "@swirski/ui";
+    write("app/page.tsx", `import { createSwirskiTheme, EmptyState, EmptyStateTitle, Progress, Stack, SwirskiProvider } from "@swirski/ui";
 import { CompatibilityProbe } from "../CompatibilityProbe";
 
 export default function Page() {
   const theme = createSwirskiTheme({ semantic: { primary: "#254d80" } });
   return <SwirskiProvider theme={theme}>
     <Progress aria-label="Server progress" value={50} />
+    <Stack data-server-layout=""><EmptyState><EmptyStateTitle>No server projects</EmptyStateTitle></EmptyState></Stack>
     <CompatibilityProbe />
   </SwirskiProvider>;
 }`);
@@ -249,6 +252,7 @@ export default function Page() {
     try {
       const html = await (await fetch(next.url)).text();
       assert.match(html, /aria-label="Server progress"/);
+      assert.match(html, /data-server-layout=""/);
       assert.match(html, /#254d80/);
       await verify(browser, next.url, { major, hydrated: true, strictReplay: false });
     } finally {

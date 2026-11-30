@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spacer",
+  "type": "registry:ui",
+  "title": "Spacer",
+  "description": "Presentational fixed or flexible space on a flex axis.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/flex.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/spacer/Spacer.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport { resolveSpace } from \"../flex/Flex\";\n\nexport type SpacerProps = Omit<HTMLAttributes<HTMLDivElement>, \"children\"> & {\n  /** Fixed size on the flex container’s main axis. Omit to distribute available space. */\n  size?: string | number;\n};\n\nexport const Spacer = /* @__PURE__ */ forwardRef<HTMLDivElement, SpacerProps>(function Spacer({ size, style, ...props }, ref) {\n  return <div ref={ref} {...swirskiAttrs(\"spacer\")} {...props} aria-hidden=\"true\"\n    style={{ flex: size === undefined ? \"1 1 0%\" : `0 0 ${resolveSpace(size)}`, ...style }} />;\n});\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/spacer/Spacer.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/spacer/index.ts",
+      "content": "export * from \"./Spacer\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/spacer/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/spacer"
+  }
+}

@@ -26,6 +26,15 @@ export async function verifyStudioComponents(browser, url, engine) {
       for (const scheme of ["light", "dark"]) {
         await page.goto(`${url}?studio=${preset}&scheme=${scheme}`);
         await page.getByRole("heading", { name: "Studio component fixture" }).waitFor();
+        const layout = page.locator("[data-responsive-layout]");
+        assert.equal(await page.locator("[data-provider-free-layout]").evaluate((node) => getComputedStyle(node).gap), "16px");
+        assert.equal(await page.locator("[data-nested-layout]").evaluate((node) => getComputedStyle(node).gap), "20px");
+        assert.equal(await layout.evaluate((node) => getComputedStyle(node).flexDirection), "column");
+        const spacing = await layout.evaluate((node) => Number.parseFloat(getComputedStyle(node).columnGap));
+        await page.setViewportSize({ width: 800, height: 800 });
+        assert.equal(await layout.evaluate((node) => getComputedStyle(node).flexDirection), "row");
+        assert.ok(await layout.evaluate((node) => Number.parseFloat(getComputedStyle(node).columnGap)) > spacing);
+        await page.setViewportSize({ width: 420, height: 800 });
         await page.addScriptTag({ content: axe.source });
         const violations = await page.evaluate(async () => (await window.axe.run("main", {
           runOnly: ["color-contrast", "label", "button-name", "aria-valid-attr-value"],

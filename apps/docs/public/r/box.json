@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "box",
+  "type": "registry:ui",
+  "title": "Box",
+  "description": "Polymorphic container for common CSS sizing and spacing.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/flex.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/box/Box.tsx",
+      "content": "import { forwardRef, type CSSProperties, type ElementType, type HTMLAttributes } from \"react\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport { resolveSpace, type LayoutComponent } from \"../flex/Flex\";\n\ntype BoxStyles = Pick<CSSProperties, \"width\" | \"height\" | \"minWidth\" | \"minHeight\" | \"maxWidth\" | \"maxHeight\" | \"background\" | \"border\" | \"borderRadius\" | \"display\">;\nexport type BoxProps = HTMLAttributes<HTMLElement> & BoxStyles & {\n  as?: ElementType;\n  padding?: string | number;\n  margin?: string | number;\n};\n\nexport const Box = /* @__PURE__ */ forwardRef<HTMLElement, BoxProps>(function Box(\n  { as: Component = \"div\", padding, margin, width, height, minWidth, minHeight, maxWidth, maxHeight, background, border, borderRadius, display, style, ...props }, ref,\n) {\n  return <Component ref={ref} {...swirskiAttrs(\"box\")} {...props} style={{\n    padding: padding === undefined ? undefined : resolveSpace(padding),\n    margin: margin === undefined ? undefined : resolveSpace(margin),\n    width, height, minWidth, minHeight, maxWidth, maxHeight, background, border, borderRadius, display, ...style,\n  }} />;\n}) as unknown as LayoutComponent<BoxProps>;\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/box/Box.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/box/index.ts",
+      "content": "export * from \"./Box\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/box/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/box"
+  }
+}
