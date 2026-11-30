@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon Button",
+  "description": "Icon-only action using Button interaction and theme styles.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/button.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/icon-button/IconButton.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\nimport { Button, type ButtonProps } from \"../button\";\nimport { cn, swirskiAttrs, type PolymorphicComponent } from \"../../system\";\n\ntype AccessibleName = { \"aria-label\": string } | { \"aria-labelledby\": string };\nexport type IconButtonProps = ButtonProps & AccessibleName;\n\nconst sizeSteps = { sm: 10, md: 12, lg: 14 } as const;\n\nexport const IconButton = /* @__PURE__ */ forwardRef<HTMLElement, IconButtonProps>(function IconButton(\n  { size = \"md\", className, style, asChild, children, ...props }, ref,\n) {\n  const dimension = `max(40px, var(--sw-button-height-${size}, calc(${sizeSteps[size]} * var(--sw-spacing-unit, 0.25rem))))`;\n  return <Button ref={ref} size={size} asChild={asChild}\n    className={cn(\"min-w-10 shrink-0 p-0!\", className)}\n    style={{ width: dimension, height: dimension, maxWidth: \"none\", ...style }}\n    {...swirskiAttrs(\"icon-button\")} {...props}>\n    {asChild ? children : <span aria-hidden=\"true\" className=\"inline-flex\">{children}</span>}\n  </Button>;\n}) as unknown as PolymorphicComponent<IconButtonProps, HTMLButtonElement>;\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/icon-button/IconButton.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/icon-button/index.ts",
+      "content": "export * from \"./IconButton\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/icon-button/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "buttons"
+  ],
+  "meta": {
+    "swirskiCategory": "buttons",
+    "swirskiSource": "packages/ui/src/components/icon-button"
+  }
+}

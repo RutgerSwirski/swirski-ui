@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack",
+  "type": "registry:ui",
+  "title": "Stack",
+  "description": "Vertical layout with theme-aware gaps.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/flex.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/stack/Stack.tsx",
+      "content": "import { forwardRef } from \"react\";\nimport { Flex, type FlexProps } from \"../flex\";\nimport { swirskiAttrs } from \"../../system/presentation\";\nimport type { LayoutComponent } from \"../flex/Flex\";\n\nexport type StackProps = Omit<FlexProps, \"direction\">;\n\nexport const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(function Stack(\n  { gap = \"md\", ...props }, ref,\n) {\n  return <Flex ref={ref as React.Ref<HTMLDivElement>} direction=\"column\" gap={gap} {...swirskiAttrs(\"stack\")} {...props} />;\n}) as unknown as LayoutComponent<StackProps>;\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/stack/Stack.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/stack/index.ts",
+      "content": "export * from \"./Stack\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/stack/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/stack"
+  }
+}

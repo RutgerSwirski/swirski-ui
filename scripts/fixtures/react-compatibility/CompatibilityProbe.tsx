@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, version } from "react";
 import {
   Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
+  Box, Stack, IconButton,
   Field, FieldDescription, FieldLabel, Input, Select, SwirskiProvider, ThemeToggle, Tooltip, swirskiThemePresets, createSwirskiTheme, type SwirskiTheme, type SwirskiThemeTokens, useControllableState, useLocalStorage,
 } from "@swirski/ui";
 
@@ -65,6 +66,10 @@ export function CompatibilityProbe() {
     <SwirskiProvider colorScheme="light">
       <main data-ready={effectRuns > 0} data-react-version={version} data-effect-runs={effectRuns}>
         <h1>React compatibility</h1>
+        <Stack data-hydrated-layout="" as="section" gap="sm">
+          <Box as="a" href="#details">Details</Box>
+          <IconButton aria-label="Hydrated action">★</IconButton>
+        </Stack>
         <SwirskiProvider theme={legacyTheme}><Button data-legacy-theme>Legacy theme probe</Button></SwirskiProvider>
         <SwirskiProvider theme={swirskiThemePresets.industrial} colorScheme="dark">
           <SwirskiProvider theme={{ components: { button: { radius: "7px" } } }}>
@@ -125,6 +130,7 @@ function verifyPolymorphicRefs() {
   // @ts-expect-error The explicit anchor cannot receive a button ref.
   const invalidExplicit = <Button as="a" href="#" ref={button}>Invalid</Button>;
   return [
+    <Box as="a" href="#" ref={anchor}>Box link</Box>,
     invalidDefault,
     invalidExplicit,
     <DialogTrigger asChild ref={anchor}><a href="#">Link trigger</a></DialogTrigger>,

@@ -14,6 +14,10 @@ export const scenarios = {
     imports: 'import { Button, SwirskiProvider, createSwirskiTheme } from "@swirski/ui";',
     content: '<main><SwirskiProvider theme={createSwirskiTheme({ semantic: { primary: "#254d80" } })}><Button>Save</Button></SwirskiProvider></main>',
   },
+  layout: {
+    imports: 'import { AspectRatio, Box, EmptyState, EmptyStateTitle, Flex, Inline, Spacer, Stack } from "@swirski/ui";',
+    content: '<main><Box as="section" padding="md"><Stack><Flex direction={{ base: "column", sm: "row" }}><Inline><span>Projects</span></Inline><Spacer /><AspectRatio ratio={16 / 9}>Preview</AspectRatio></Flex><EmptyState><EmptyStateTitle>No projects</EmptyStateTitle></EmptyState></Stack></Box></main>',
+  },
   complete: {
     imports: 'import * as ui from "@swirski/ui";',
     content: '<main><ui.SwirskiProvider><ui.Button>Save</ui.Button><output>{Object.keys(ui).sort().join(", ")}</output></ui.SwirskiProvider></main>',

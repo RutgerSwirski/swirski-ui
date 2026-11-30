@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty State",
+  "description": "Composable message and actions for empty or unavailable content.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/empty-state/EmptyState.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type EmptyStateProps = HTMLAttributes<HTMLDivElement>;\nexport type EmptyStateIconProps = HTMLAttributes<HTMLSpanElement>;\nexport type EmptyStateTitleProps = HTMLAttributes<HTMLHeadingElement> & { as?: \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" };\nexport type EmptyStateDescriptionProps = HTMLAttributes<HTMLParagraphElement>;\nexport type EmptyStateActionsProps = HTMLAttributes<HTMLDivElement>;\n\nexport const EmptyState = /* @__PURE__ */ forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState({ className, ...props }, ref) {\n  return <div ref={ref} className={cn(\"grid justify-items-center gap-3 p-6 text-center text-[color:var(--sw-color-ink)]\", className)} {...swirskiAttrs(\"empty-state\")} {...props} />;\n});\n\nexport const EmptyStateIcon = /* @__PURE__ */ forwardRef<HTMLSpanElement, EmptyStateIconProps>(function EmptyStateIcon({ className, ...props }, ref) {\n  return <span ref={ref} className={cn(\"inline-flex text-[color:var(--sw-color-blue-text)]\", className)} {...swirskiAttrs(\"empty-state-icon\")} {...props} aria-hidden=\"true\" />;\n});\n\nexport const EmptyStateTitle = /* @__PURE__ */ forwardRef<HTMLHeadingElement, EmptyStateTitleProps>(function EmptyStateTitle({ as: Component = \"h2\", className, ...props }, ref) {\n  return <Component ref={ref} className={cn(\"font-[family-name:var(--sw-font-heading)] text-xl font-black\", className)} {...swirskiAttrs(\"empty-state-title\")} {...props} />;\n});\n\nexport const EmptyStateDescription = /* @__PURE__ */ forwardRef<HTMLParagraphElement, EmptyStateDescriptionProps>(function EmptyStateDescription({ className, ...props }, ref) {\n  return <p ref={ref} className={cn(\"max-w-prose text-sm text-[color:var(--sw-color-muted)]\", className)} {...swirskiAttrs(\"empty-state-description\")} {...props} />;\n});\n\nexport const EmptyStateActions = /* @__PURE__ */ forwardRef<HTMLDivElement, EmptyStateActionsProps>(function EmptyStateActions({ className, ...props }, ref) {\n  return <div ref={ref} className={cn(\"flex flex-wrap justify-center gap-2\", className)} {...swirskiAttrs(\"empty-state-actions\")} {...props} />;\n});\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/empty-state/EmptyState.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/empty-state/index.ts",
+      "content": "export * from \"./EmptyState\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/empty-state/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "feedback"
+  ],
+  "meta": {
+    "swirskiCategory": "feedback",
+    "swirskiSource": "packages/ui/src/components/empty-state"
+  }
+}

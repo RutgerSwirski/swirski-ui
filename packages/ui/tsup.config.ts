@@ -6,6 +6,7 @@ export default defineConfig([
       "web-client": "src/index.ts",
       "web-primitives": "src/web/primitives.ts",
       "web-static": "src/web/static.ts",
+      "web-layout": "src/web/layout.ts",
       "web-theme": "src/web/theme/theme-tokens.ts",
       "native/index": "src/native/index.ts",
     },

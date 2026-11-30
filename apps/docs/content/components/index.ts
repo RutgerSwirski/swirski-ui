@@ -1,4 +1,12 @@
 import type { ComponentDoc } from "../types";
+import { stackComponentDoc } from "./stack/component";
+import { inlineComponentDoc } from "./inline/component";
+import { flexComponentDoc } from "./flex/component";
+import { boxComponentDoc } from "./box/component";
+import { spacerComponentDoc } from "./spacer/component";
+import { aspectRatioComponentDoc } from "./aspect-ratio/component";
+import { iconButtonComponentDoc } from "./icon-button/component";
+import { emptyStateComponentDoc } from "./empty-state/component";
 import { badgeComponentDoc } from "./badge/component";
 import { alertComponentDoc } from "./alert/component";
 import { buttonComponentDoc } from "./button/component";
@@ -48,6 +56,14 @@ import { tagPickerComponentDoc } from "./tag-picker/component";
 export type { ComponentDoc, PropDoc } from "../types";
 
 export const componentDocs: ComponentDoc[] = [
+  stackComponentDoc,
+  inlineComponentDoc,
+  flexComponentDoc,
+  boxComponentDoc,
+  spacerComponentDoc,
+  aspectRatioComponentDoc,
+  iconButtonComponentDoc,
+  emptyStateComponentDoc,
   badgeComponentDoc,
   alertComponentDoc,
   buttonComponentDoc,

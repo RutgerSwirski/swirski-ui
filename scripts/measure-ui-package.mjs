@@ -78,10 +78,10 @@ const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--pa
 
 // Gzip bytes above each framework control. Keep enough headroom for bundler
 // variation while catching a whole component or dependency leaking into a leaf.
-const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, complete: 50_500 };
-const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, complete: 50_750 };
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, complete: 52_200 };
+const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, complete: 52_500 };
 const cssBudgets = {
-  styles: { gzip: 11_500, brotli: 9_500 },
+  styles: { gzip: 12_100, brotli: 9_700 },
   reset: { gzip: 1_500, brotli: 1_250 },
   fontCss: { gzip: 800, brotli: 725 },
 };
@@ -221,6 +221,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         theme: bundle.includes("--sw-color-accent"),
         imageGallery: bundle.includes("Open fullscreen image"),
         mediaUploadField: bundle.includes("Drag files here"),
+        flex: bundle.includes("--sw-flex-direction-base"),
       },
     };
   }
@@ -256,6 +257,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         css: sizes(chunks.filter((path) => path.endsWith(".css"))),
         serverMarkup: html.includes("<main"),
         progressMarkup: html.includes('data-swirski-component="progress"'),
+        layoutMarkup: html.includes('data-swirski-component="stack"') && html.includes('data-swirski-component="empty-state-title"'),
         themeMarkup: name === "themed" && html.includes("--sw-color-blue:#254d80"),
       };
     }
@@ -292,6 +294,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       const includesAll = name === "complete";
       assert.equal(scenario.markers.imageGallery, includesAll, `Vite ${name} ImageGallery retention`);
       assert.equal(scenario.markers.mediaUploadField, includesAll, `Vite ${name} MediaUploadField retention`);
+      assert.equal(scenario.markers.flex, includesAll || name === "layout", `Vite ${name} Flex retention`);
     }
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);
@@ -310,6 +313,8 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     if (result.next) {
       const routes = result.next.routes;
       assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
+      assert.ok(routes.layout.layoutMarkup, "Layout route is missing server-rendered Stack or EmptyState");
+      assert.equal(routes.layout.javascript.raw, routes.react.javascript.raw, "Layout route ships additional client JS");
       assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
       assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
       const { complete: completeLimit, ...focusedBudgets } = nextBudgets;

@@ -101,3 +101,11 @@ export * from "./web/hooks/index";
 export * from "./web/system/index";
 
 export * from "./web/theme/index";
+export * from "./web/components/stack";
+export * from "./web/components/inline";
+export * from "./web/components/flex";
+export * from "./web/components/box";
+export * from "./web/components/spacer";
+export * from "./web/components/aspect-ratio";
+export * from "./web/components/empty-state";
+export * from "./web/components/icon-button";

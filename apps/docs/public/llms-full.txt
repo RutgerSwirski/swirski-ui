@@ -523,6 +523,30 @@ Props:
 - `className`: `string` - Adds classes to the root span.
 - `...spanProps`: `HTMLAttributes<HTMLSpanElement>` - Forwarded to the root span.
 
+### EmptyState
+
+Composable message and actions for empty or unavailable content.
+
+Category: Feedback
+Docs: https://ui.swirski.dev/components/empty-state
+Registry: https://ui.swirski.dev/r/empty-state.json
+Source: `packages/ui/src/components/empty-state`
+
+Import:
+```tsx
+import { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle, Button } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<EmptyState><EmptyStateIcon>◇</EmptyStateIcon><EmptyStateTitle>No projects yet</EmptyStateTitle><EmptyStateDescription>Change your filters or create a project.</EmptyStateDescription></EmptyState>
+```
+
+Composition:
+```txt
+<EmptyState><EmptyStateIcon>◇</EmptyStateIcon><EmptyStateTitle>No projects yet</EmptyStateTitle><EmptyStateDescription>Create a project to get started.</EmptyStateDescription><EmptyStateActions><Button>Create project</Button></EmptyStateActions></EmptyState>
+```
+
 ### Loader
 
 A compact loading spinner for pending states.
@@ -738,6 +762,31 @@ Props:
 - `Textarea`: `TextareaHTMLAttributes<HTMLTextAreaElement>` - Forwards native textarea props and refs.
 - `FieldHint.className`: `string` - Adds classes to helper text.
 - `FieldError.className`: `string` - Adds classes to validation text.
+
+### IconButton
+
+Icon-only action using Button interaction and theme styles.
+
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/icon-button
+Registry: https://ui.swirski.dev/r/icon-button.json
+Source: `packages/ui/src/components/icon-button`
+Copy dependencies: `button`
+
+Import:
+```tsx
+import { IconButton } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<IconButton aria-label="Open project" size="sm">↗</IconButton>
+```
+
+Composition:
+```txt
+<IconButton aria-label="Open project" asChild><a href="/projects"><span aria-hidden="true">↗</span></a></IconButton>
+```
 
 ### MediaUploadField
 
@@ -1012,6 +1061,31 @@ Props:
 - `AppShellNavbar.sticky`: `boolean` default true - Pins the navbar to the top edge while scrolling.
 - `AppShellContent.width`: `"sm" | "md" | "lg" | "xl" | "full"` default "lg" - Controls the maximum width of the content rail.
 
+### Box
+
+Polymorphic container for common CSS sizing and spacing.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/box
+Registry: https://ui.swirski.dev/r/box.json
+Source: `packages/ui/src/components/box`
+Copy dependencies: `flex`
+
+Import:
+```tsx
+import { Box } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Box padding="sm" background="var(--sw-color-surface)" border="1px solid var(--sw-color-border)">Project notes</Box>
+```
+
+Composition:
+```txt
+<Box as="article" padding="md" maxWidth="36rem" background="var(--sw-color-surface)" border="1px solid var(--sw-color-border)">Project notes</Box>
+```
+
 ### Card
 
 A bordered content block for projects, pieces, links and previews.
@@ -1089,6 +1163,32 @@ Props:
 - `asChild`: `boolean` default false - Renders the child as the root element.
 - `...divProps`: `HTMLAttributes<HTMLDivElement>` - Forwarded to the rendered container.
 
+### Flex
+
+Responsive flex direction, alignment, wrapping and spacing.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/flex
+Registry: https://ui.swirski.dev/r/flex.json
+Source: `packages/ui/src/components/flex`
+
+Import:
+```tsx
+import { Flex } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Flex direction="row" gap="md"><span>Projects</span><span>Filters</span></Flex>
+```
+
+Composition:
+```txt
+<Flex direction={{ base: "column", sm: "row" }} gap="md" columnGap="2rem" justify="space-between"><span>Projects</span><span>Filters</span></Flex>
+
+// Responsive values inherit from base, then sm (640px), then lg (1024px).
+```
+
 ### Grid
 
 A reusable CSS grid primitive for page sections, card clusters and dense interface layouts.
@@ -1122,6 +1222,33 @@ Props:
 - `className`: `string` - Adds classes to the root grid.
 - `...elementProps`: `HTMLAttributes<HTMLElement>` - Forwarded to the root element.
 
+### Inline
+
+Horizontal layout for wrapping groups.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/inline
+Registry: https://ui.swirski.dev/r/inline.json
+Source: `packages/ui/src/components/inline`
+Copy dependencies: `flex`
+
+Import:
+```tsx
+import { Inline } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Inline gap="xs" wrap><span>Draft</span><span>Preview</span></Inline>
+```
+
+Composition:
+```txt
+<Inline as="nav" gap={{ base: "xs", sm: "md" }} reverse><span>Draft</span><span>Preview</span></Inline>
+
+// Responsive values inherit from base, then sm (640px), then lg (1024px).
+```
+
 ### Separator
 
 A small visual divider for sections, menus and dense layouts.
@@ -1145,7 +1272,83 @@ Props:
 - `orientation`: `"horizontal" | "vertical"` default "horizontal" - Divider direction.
 - `className`: `string` - Adds classes to the divider.
 
+### Spacer
+
+Presentational fixed or flexible space on a flex axis.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/spacer
+Registry: https://ui.swirski.dev/r/spacer.json
+Source: `packages/ui/src/components/spacer`
+Copy dependencies: `flex`
+
+Import:
+```tsx
+import { Spacer, Flex } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<div style={{ display: "flex" }}><span>Leading</span><Spacer  /><span>Trailing</span></div>
+```
+
+Composition:
+```txt
+<Flex><span>Leading</span><Spacer /><span>Trailing</span></Flex>
+```
+
+### Stack
+
+Vertical layout with theme-aware gaps.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/stack
+Registry: https://ui.swirski.dev/r/stack.json
+Source: `packages/ui/src/components/stack`
+Copy dependencies: `flex`
+
+Import:
+```tsx
+import { Stack } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Stack gap="sm" align="stretch"><strong>Account</strong><span>Manage your profile</span></Stack>
+```
+
+Composition:
+```txt
+<Stack as="section" gap={{ base: "sm", lg: "lg" }}><strong>Account</strong><span>Manage your profile</span></Stack>
+
+// Responsive values inherit from base, then sm (640px), then lg (1024px).
+```
+
 ## Media
+
+### AspectRatio
+
+Responsive frame with a native CSS aspect ratio.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/aspect-ratio
+Registry: https://ui.swirski.dev/r/aspect-ratio.json
+Source: `packages/ui/src/components/aspect-ratio`
+
+Import:
+```tsx
+import { AspectRatio } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<AspectRatio ratio="16 / 9" ><span>Project preview</span></AspectRatio>
+```
+
+Composition:
+```txt
+<AspectRatio ratio="16 / 9"><img src="/project.jpg" alt="Project preview" /></AspectRatio>
+```
 
 ### Avatar
 
