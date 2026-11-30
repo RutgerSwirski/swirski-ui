@@ -7,7 +7,7 @@ export type KeyValueListProps = HTMLAttributes<HTMLDListElement> & {
   tone?: "default" | "muted";
 };
 
-export const KeyValueList = forwardRef<HTMLDListElement, KeyValueListProps>(function KeyValueList(
+export const KeyValueList = /* @__PURE__ */ forwardRef<HTMLDListElement, KeyValueListProps>(function KeyValueList(
   { className, layout = "stacked", size = "md", tone = "default", ...props }, ref,
 ) {
   return <dl ref={ref} className={cn("divide-y divide-[var(--sw-color-border,var(--sw-color-ink))]", className)} {...swirskiAttrs("key-value-list", { size, tone, variant: layout })} {...props} />;
@@ -18,7 +18,7 @@ export type KeyValueItemProps = Omit<HTMLAttributes<HTMLDivElement>, "children">
   value: ReactNode;
 };
 
-export const KeyValueItem = forwardRef<HTMLDivElement, KeyValueItemProps>(function KeyValueItem(
+export const KeyValueItem = /* @__PURE__ */ forwardRef<HTMLDivElement, KeyValueItemProps>(function KeyValueItem(
   { className, label, value, ...props }, ref,
 ) {
   return (

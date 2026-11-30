@@ -78,7 +78,7 @@ const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--pa
 
 // Gzip bytes above each framework control. Keep enough headroom for bundler
 // variation while catching a whole component or dependency leaking into a leaf.
-const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, complete: 48_000 };
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, complete: 50_000 };
 const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, complete: 50_000 };
 const cssBudgets = {
   styles: { gzip: 11_500, brotli: 9_500 },
@@ -214,7 +214,14 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       swirskiModules: swirski.map(([id, length, rendered, removed]) => ({
         id: id.split("/node_modules/").at(-1), length, rendered, removedCount: removed?.length ?? 0,
       })),
-      markers: { loader: bundle.includes("swirski-pixel-bounce"), cursor: bundle.includes("swirski-cursor-pressed"), native: bundle.includes("reduceMotionChanged"), theme: bundle.includes("--sw-color-accent") },
+      markers: {
+        loader: bundle.includes("swirski-pixel-bounce"),
+        cursor: bundle.includes("swirski-cursor-pressed"),
+        native: bundle.includes("reduceMotionChanged"),
+        theme: bundle.includes("--sw-color-accent"),
+        imageGallery: bundle.includes("Open fullscreen image"),
+        mediaUploadField: bundle.includes("Drag files here"),
+      },
     };
   }
   write("native.mjs", 'import { NativeButton } from "@swirski/ui/native"; export { NativeButton };');
@@ -268,6 +275,11 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     }
     assert.ok(interactions.swirskiModules.some(({ id }) => id.startsWith("@floating-ui/")));
     assert.ok(complete.markers.loader && complete.markers.cursor);
+    for (const [name, scenario] of Object.entries(result.vite)) {
+      const includesAll = name === "complete";
+      assert.equal(scenario.markers.imageGallery, includesAll, `Vite ${name} ImageGallery retention`);
+      assert.equal(scenario.markers.mediaUploadField, includesAll, `Vite ${name} MediaUploadField retention`);
+    }
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);
     checkJavaScriptBudgets("Vite", result.vite, viteBudgets);

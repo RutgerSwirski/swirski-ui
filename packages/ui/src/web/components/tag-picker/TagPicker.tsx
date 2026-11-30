@@ -19,7 +19,7 @@ export type TagPickerProps = Omit<HTMLAttributes<HTMLDivElement>, "defaultValue"
   disabled?: boolean;
 };
 
-export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(function TagPicker(
+export const TagPicker = /* @__PURE__ */ forwardRef<HTMLDivElement, TagPickerProps>(function TagPicker(
   { className, defaultValue = [], disabled, hint, label, maxSuggestions = 5, name, onValueChange, placeholder = "Search or add a tag", suggestions = [], value, ...props }, ref,
 ) {
   const [tags, setTags] = useControllableState({ value, defaultValue, onChange: onValueChange });

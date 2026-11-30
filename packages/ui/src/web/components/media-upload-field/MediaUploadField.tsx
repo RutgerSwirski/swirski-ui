@@ -37,7 +37,7 @@ export type MediaUploadFieldProps = Omit<HTMLAttributes<HTMLDivElement>, "defaul
 
 const makeId = () => globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
 
-export const MediaUploadField = forwardRef<HTMLDivElement, MediaUploadFieldProps>(function MediaUploadField(
+export const MediaUploadField = /* @__PURE__ */ forwardRef<HTMLDivElement, MediaUploadFieldProps>(function MediaUploadField(
   { accept = "image/*", className, defaultValue = [], disabled, hint, label, maxFiles = Number.POSITIVE_INFINITY, maxSize, multiple = true, name, onUpload, onValueChange, renderPreview, value, ...props }, ref,
 ) {
   const controlled = value !== undefined;

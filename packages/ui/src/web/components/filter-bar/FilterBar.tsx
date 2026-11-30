@@ -14,7 +14,7 @@ export type FilterBarProps = HTMLAttributes<HTMLDivElement> & {
   defaultExpanded?: boolean;
 };
 
-export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(function FilterBar(
+export const FilterBar = /* @__PURE__ */ forwardRef<HTMLDivElement, FilterBarProps>(function FilterBar(
   { activeCount = 0, children, className, defaultExpanded = false, filtersLabel = "Filters", onReset, resetLabel = "Reset", search, ...props }, ref,
 ) {
   const [expanded, setExpanded] = useState(defaultExpanded);

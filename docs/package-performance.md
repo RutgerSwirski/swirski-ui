@@ -128,7 +128,12 @@ code. The larger routes allow for bundle and compression variation.
 | Dialog, Select, DropdownMenu | 16.60 / 19.50 | 44.61 / 49.50 |
 | Progress, Separator, Skeleton | 1.02 / 1.50 | 0.00 / 0.00 |
 | Provider and custom theme | 4.50 / 5.75 | 8.26 / 10.50 |
-| Complete namespace | 43.05 / 48.00 | 45.63 / 50.00 |
+| Complete namespace | 49.18 / 50.00 | 45.63 / 50.00 |
+
+The six Studio-derived components bring the complete Vite namespace to
+49,177 incremental gzip bytes. Its limit is 50,000 bytes. The focused
+fixture limits are unchanged, and the benchmark checks that ImageGallery
+and MediaUploadField only appear in the complete Vite fixture.
 
 The static Next.js route must also match the control's raw client JavaScript
 size. The native ESM limit is 4.00 kB gzip against 3.28 kB measured. With

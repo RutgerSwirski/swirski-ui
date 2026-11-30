@@ -11,7 +11,7 @@ export type ViewportVideoProps = Omit<VideoHTMLAttributes<HTMLVideoElement>, "sr
   showControlsOnAutoplayFailure?: boolean;
 };
 
-export const ViewportVideo = forwardRef<HTMLVideoElement, ViewportVideoProps>(function ViewportVideo(
+export const ViewportVideo = /* @__PURE__ */ forwardRef<HTMLVideoElement, ViewportVideoProps>(function ViewportVideo(
   { autoplay = true, className, controls, muted = true, playsInline = true, preload = "none", rootMargin = "200px 0px", showControlsOnAutoplayFailure = true, src, ...props }, forwardedRef,
 ) {
   const localRef = useRef<HTMLVideoElement | null>(null);

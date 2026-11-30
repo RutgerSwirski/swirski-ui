@@ -64,4 +64,4 @@ function ImageGalleryInner<T>(
   </Dialog>;
 }
 
-export const ImageGallery = forwardRef(ImageGalleryInner) as <T = string>(props: ImageGalleryProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> }) => React.ReactElement;
+export const ImageGallery = /* @__PURE__ */ forwardRef(ImageGalleryInner) as <T = string>(props: ImageGalleryProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> }) => React.ReactElement;
