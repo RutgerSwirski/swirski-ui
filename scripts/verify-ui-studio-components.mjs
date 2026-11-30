@@ -54,13 +54,21 @@ export async function verifyStudioComponents(browser, url, engine) {
     await page.getByRole("button", { name: "Remove Linen" }).press("Enter");
     assert.equal(await page.getByRole("textbox", { name: "Materials" }).evaluate((node) => document.activeElement === node), true);
 
+    const thumbnail = page.getByRole("button", { name: "Show image 2" });
+    await thumbnail.press("Enter");
+    assert.equal(await thumbnail.getAttribute("aria-current"), "true");
+    assert.notEqual(await thumbnail.evaluate((node) => getComputedStyle(node).outlineStyle), "none");
     const opener = page.getByRole("button", { name: "Open fullscreen image" });
     await opener.press("Enter");
     const modal = page.getByRole("dialog", { name: "Image gallery" });
     await modal.getByRole("button", { name: "Zoom", exact: true }).press("Enter");
     const pan = modal.getByRole("group", { name: /Use arrow keys to pan/ });
     await pan.press("ArrowRight");
-    assert.match(await pan.locator(":scope > div").getAttribute("style"), /translate\(-5%, 0%\)/);
+    const translation = await pan.locator(":scope > div").evaluate((node) => {
+      const { m41, m42 } = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+      return { x: m41 / node.getBoundingClientRect().width * 1.5, y: m42 };
+    });
+    assert.ok(Math.abs(translation.x + 0.05) < 0.001 && translation.y === 0, "Keyboard pan should move 5% left");
     await page.keyboard.press("Escape");
     await modal.waitFor({ state: "hidden" });
     assert.equal(await opener.evaluate((node) => document.activeElement === node), true);
