@@ -32,6 +32,8 @@ export * from "./web/components/dropdown-menu/index";
 
 export * from "./web/components/field/index";
 
+export * from "./web/components/filter-bar/index";
+
 export * from "./web/components/grid/index";
 
 export * from "./web/components/hero-actions/index";
@@ -46,7 +48,13 @@ export * from "./web/components/line-grid/index";
 
 export * from "./web/components/image-frame/index";
 
+export * from "./web/components/image-gallery/index";
+
+export * from "./web/components/key-value-list/index";
+
 export * from "./web/components/loader/index";
+
+export * from "./web/components/media-upload-field/index";
 
 export * from "./web/components/navbar/index";
 
@@ -74,6 +82,8 @@ export * from "./web/components/table/index";
 
 export * from "./web/components/tabs/index";
 
+export * from "./web/components/tag-picker/index";
+
 export { ThemeToggle } from "./web/components/theme-toggle/index";
 export type { ThemeToggleProps } from "./web/components/theme-toggle/index";
 
@@ -82,6 +92,8 @@ export * from "./web/components/toast/index";
 export * from "./web/components/tooltip/index";
 
 export * from "./web/components/typography/index";
+
+export * from "./web/components/viewport-video/index";
 
 export * from "./web/hooks/index";
 

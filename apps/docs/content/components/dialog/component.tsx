@@ -15,7 +15,7 @@ export const dialogComponentDoc: ComponentDoc = {
   title: "Dialog",
   description:
     "A modal overlay for confirmations, details and focused forms.",
-  category: "Interaction",
+  category: "Disclosure & Overlays",
   importCode: `import { Dialog, DialogContent, DialogTrigger } from "@swirski/ui";`,
   usageCode: `<Dialog>
   <DialogTrigger>Open dialog</DialogTrigger>

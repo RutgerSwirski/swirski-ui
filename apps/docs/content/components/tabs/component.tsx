@@ -10,7 +10,7 @@ export const tabsComponentDoc: ComponentDoc = {
   slug: "tabs",
   title: "Tabs",
   description: "Tabbed sections for settings, dashboards and previews.",
-  category: "Interaction",
+  category: "Navigation",
   importCode: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@swirski/ui";`,
   usageCode: `<Tabs defaultValue="preview" size="lg" tone="yellow">
   <TabsList aria-label="File views">

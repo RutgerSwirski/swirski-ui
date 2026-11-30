@@ -24,16 +24,15 @@ type Props = {
 const categoryStyles: Record<ComponentDoc["category"], string> = {
   Typography: "bg-[#FFD400] text-black",
   Layout: "bg-docs-surface text-docs-ink",
-  Cards: "bg-[#0057FF] text-white",
-  Buttons: "docs-accent-red",
-  Disclosure: "bg-[#FFD400] text-black",
+  Navigation: "bg-[#0057FF] text-white",
+  "Data Display": "bg-docs-surface text-docs-ink",
+  "Disclosure & Overlays": "bg-[#FFD400] text-black",
   Feedback: "bg-[#0B0B0C] text-white",
-  Forms: "bg-docs-surface text-docs-ink",
+  "Forms & Controls": "bg-docs-surface text-docs-ink",
   Hooks: "docs-accent-red",
   Media: "bg-docs-paper text-docs-ink",
   Theming: "bg-[#0057FF] text-white",
-  Interaction: "bg-[#FFD400] text-black",
-  Backgrounds: "bg-[#0B0B0C] text-white",
+  "Visual Effects": "bg-[#0B0B0C] text-white",
 };
 
 const baseBreakdownItems = [

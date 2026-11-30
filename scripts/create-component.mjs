@@ -20,15 +20,18 @@ const packageIndexPath = path.join(repoRoot, "packages/ui/src/index.ts");
 const registryPath = path.join(repoRoot, "registry/swirski.registry.json");
 
 const categoryLabels = {
-  backgrounds: "Backgrounds",
-  buttons: "Buttons",
-  cards: "Cards",
-  disclosure: "Disclosure",
+  backgrounds: "Visual Effects",
+  buttons: "Forms & Controls",
+  cards: "Layout",
+  disclosure: "Disclosure & Overlays",
   feedback: "Feedback",
-  forms: "Forms",
-  interaction: "Interaction",
+  forms: "Forms & Controls",
+  interaction: "Disclosure & Overlays",
   layout: "Layout",
   media: "Media",
+  navigation: "Navigation",
+  "data-display": "Data Display",
+  "visual-effects": "Visual Effects",
   theming: "Theming",
   typography: "Typography",
 };

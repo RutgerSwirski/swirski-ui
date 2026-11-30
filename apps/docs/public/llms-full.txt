@@ -115,222 +115,107 @@ Core tokens:
 - Use `@floating-ui/dom` positioning through the shared system helper for floating content.
 - Keep docs metadata, registry metadata, and package exports in sync when adding components.
 
-## Backgrounds
+## Data Display
 
-### DiagonalLines
+### FilterBar
 
-A configurable diagonal stripe background for punchy poster and pop-art compositions.
+Responsive search and filter layout with an active count and reset action; filtering and URL state remain app-owned.
 
-Category: Backgrounds
-Docs: https://ui.swirski.dev/components/diagonal-lines
-Registry: https://ui.swirski.dev/r/diagonal-lines.json
-Source: `packages/ui/src/components/diagonal-lines`
+Category: Data Display
+Docs: https://ui.swirski.dev/components/filter-bar
+Registry: https://ui.swirski.dev/r/filter-bar.json
+Source: `packages/ui/src/components/filter-bar`
+Copy dependencies: `button`
 
 Import:
 ```tsx
-import { DiagonalLines } from "@swirski/ui";
+import { FilterBar } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<div className="relative h-64 overflow-hidden bg-[#FFD400]">
-  <DiagonalLines
-    className="inset-0"
-    angle={-35}
-    color="#0B0B0C"
-    opacity={0.3}
-    spacing={18}
-    thickness={2}
-    accentColor="#FF3131"
-    accentEvery={6}
-    accentThickness={8}
-  />
-</div>
+<FilterBar search={<SearchField />} activeCount={activeCount} onReset={reset}><StatusFilter /><SortControl /></FilterBar>
 ```
 
 Props:
-- `angle`: `number | string` default -45 - Line angle in degrees or any CSS angle value.
-- `color`: `string` default "#0B0B0C" - Primary stripe color.
-- `opacity`: `CSSProperties['opacity']` default 0.2 - Opacity applied to the stripe layer.
-- `spacing`: `number | string` default 18 - Distance before the pattern repeats.
-- `thickness`: `number | string` default 2 - Primary stripe thickness.
-- `accentColor`: `string` - Optional color for heavier accent stripes.
-- `accentEvery`: `number` - Adds accent stripes every N repeats when greater than 1.
-- `accentThickness`: `number | string` default 5 - Thickness for accent stripes.
-- `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
+- `search`: `ReactNode` - App-owned search control.
+- `activeCount`: `number` default 0 - Number shown on the mobile filters trigger.
+- `onReset`: `() => void` - Resets app-owned filter values.
 
-### DotGrid
+### KeyValueList
 
-A configurable dot-grid background for subtle texture, halftone fields and pop-art surfaces.
+A semantic description list for stacked or aligned labeled values.
 
-Category: Backgrounds
-Docs: https://ui.swirski.dev/components/dot-grid
-Registry: https://ui.swirski.dev/r/dot-grid.json
-Source: `packages/ui/src/components/dot-grid`
+Category: Data Display
+Docs: https://ui.swirski.dev/components/key-value-list
+Registry: https://ui.swirski.dev/r/key-value-list.json
+Source: `packages/ui/src/components/key-value-list`
 
 Import:
 ```tsx
-import { DotGrid } from "@swirski/ui";
+import { KeyValueItem, KeyValueList } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<div className="relative h-64 overflow-hidden bg-[#FFD400]">
-  <DotGrid
-    className="inset-0"
-    color="#0B0B0C"
-    opacity={0.38}
-    spacing={14}
-    dotSize={1.8}
-    accentColor="#FF3131"
-    accentEvery={5}
-    accentDotSize={5}
-  />
-</div>
+<KeyValueList layout="aligned"><KeyValueItem label="Year" value="2026" /></KeyValueList>
 ```
 
 Props:
-- `color`: `string` default "currentColor" - Primary dot color.
-- `opacity`: `CSSProperties['opacity']` - Opacity applied to the grid layer.
-- `spacing`: `number | string` default 13 - Distance between dots.
-- `dotSize`: `number | string` default 1.2 - Primary dot radius.
-- `accentColor`: `string` - Optional color for larger accent dots.
-- `accentEvery`: `number` - Adds an accent dot every N grid cells when greater than 1.
-- `accentDotSize`: `number | string` default 3 - Accent dot radius.
-- `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
+- `layout`: `"stacked" | "aligned"` default "stacked" - Controls label and value alignment.
+- `size`: `"sm" | "md" | "lg"` default "md" - Sets the value text size.
+- `tone`: `"default" | "muted"` default "default" - Sets the foreground tone for values.
+- `label / value`: `ReactNode` required - KeyValueItem content.
 
-### LineGrid
+### Table
 
-A configurable line grid background with optional heavier accent lines for pop-art surfaces.
+A bold base table for data lists before adding DataTable behavior.
 
-Category: Backgrounds
-Docs: https://ui.swirski.dev/components/line-grid
-Registry: https://ui.swirski.dev/r/line-grid.json
-Source: `packages/ui/src/components/line-grid`
+Category: Data Display
+Docs: https://ui.swirski.dev/components/table
+Registry: https://ui.swirski.dev/r/table.json
+Source: `packages/ui/src/components/table`
 
 Import:
 ```tsx
-import { LineGrid } from "@swirski/ui";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<div className="relative h-64 overflow-hidden bg-[#FFD400]">
-  <LineGrid
-    className="inset-0"
-    horizontalColor="#0B0B0C"
-    horizontalSpacing={18}
-    horizontalThickness={2}
-    verticalColor="#0057FF"
-    verticalSpacing={26}
-    verticalThickness={1}
-    opacity={0.34}
-    accentColor="#FF3131"
-    accentEvery={4}
-    accentThickness={5}
-  />
-</div>
-```
-
-Props:
-- `color`: `string` default "#0B0B0C" - Fallback color for horizontal and vertical lines.
-- `opacity`: `CSSProperties['opacity']` default 0.2 - Opacity applied to the grid layer.
-- `spacing`: `number | string` default 18 - Fallback spacing for both directions.
-- `thickness`: `number | string` default 1 - Fallback line thickness for both directions.
-- `direction`: `"both" | "horizontal" | "vertical"` default "both" - Which line directions to render.
-- `horizontalColor`: `string` - Overrides the horizontal line color.
-- `verticalColor`: `string` - Overrides the vertical line color.
-- `accentColor`: `string` - Optional color for heavier accent lines.
-- `accentEvery`: `number` - Adds accent lines every N cells when greater than 1.
-- `accentThickness`: `number | string` default 3 - Thickness for accent lines.
-- `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
-
-## Buttons
-
-### Button
-
-A bold Swirski UI button used for links, actions and call-to-actions.
-
-Category: Buttons
-Docs: https://ui.swirski.dev/components/button
-Registry: https://ui.swirski.dev/r/button.json
-Source: `packages/ui/src/components/button`
-
-Import:
-```tsx
-import { Button } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Button href="/pieces">View pieces</Button>
-```
-
-Props:
-- `loading`: `boolean` - Marks the button busy and prevents activation while keeping its label visible.
-- `children`: `ReactNode` required - Button label or inline content.
-- `href`: `string` - Renders the button as an anchor when provided.
-- `as`: `ElementType` - Custom component used for the root element, such as Next.js Link.
-- `tone`: `"blue" | "yellow" | "red" | "white" | "black"` default "blue" - Applies the Swirski color treatment.
-- `variant`: `"solid" | "outline" | "ghost"` default "solid" - Controls the visual treatment independently from tone.
-- `size`: `"sm" | "md" | "lg"` default "md" - Controls the button scale.
-- `asChild`: `boolean` default false - Passes button props to a single child element.
-- `icon`: `"arrow-up-right" | "github"` - Adds a bundled icon beside the label.
-- `iconSide`: `"left" | "right"` default "left" - Controls where the optional icon is rendered.
-- `className`: `string` - Adds classes to the root button or anchor.
-- `...anchorProps`: `AnchorHTMLAttributes<HTMLAnchorElement>` - Forwarded when the component renders an anchor.
-- `...buttonProps`: `ButtonHTMLAttributes<HTMLButtonElement>` - Forwarded when the component renders a button.
-
-## Cards
-
-### Card
-
-A bordered content block for projects, pieces, links and previews.
-
-Category: Cards
-Docs: https://ui.swirski.dev/components/card
-Registry: https://ui.swirski.dev/r/card.json
-Source: `packages/ui/src/components/card`
-
-Import:
-```tsx
-import { Card, CardContent, CardTitle, Text } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Card>
-  <CardContent>
-    <CardTitle>Patchwork Jacket</CardTitle>
-    <Text className="mt-3" tone="muted" weight="bold">
-      A framed content primitive with Swirski borders and shadows.
-    </Text>
-  </CardContent>
-</Card>
+<Table>
+  <TableHead>
+    <TableRow><TableHeader>Name</TableHeader><TableHeader>Status</TableHeader></TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow><TableCell>Studio</TableCell><TableCell>Live</TableCell></TableRow>
+  </TableBody>
+</Table>
 ```
 
 Composition:
 ```txt
-Card
-`-- CardContent
-    |-- CardTitle
-    `-- children
+Table
+|-- TableHead
+|   `-- TableRow
+|       `-- TableHeader
+`-- TableBody
+    `-- TableRow
+        `-- TableCell
 ```
 
 Props:
-- `children`: `ReactNode` required - Card body content.
-- `interactive`: `boolean` default true - Enables hover and active movement styles.
-- `className`: `string` - Adds classes to the card root.
-- `CardContent.className`: `string` - Adds classes to the padded content wrapper.
-- `CardTitle.children`: `ReactNode` required - Title content rendered inside the card heading.
+- `Table`: `TableHTMLAttributes<HTMLTableElement>` - Props forwarded to the table element.
+- `TableHeader`: `ThHTMLAttributes<HTMLTableCellElement>` - Props forwarded to header cells.
+- `TableCell`: `TdHTMLAttributes<HTMLTableCellElement>` - Props forwarded to body cells.
 
-## Disclosure
+## Disclosure & Overlays
 
 ### Accordion
 
 A disclosure component built on details and summary, with no client JavaScript required.
 
-Category: Disclosure
+Category: Disclosure & Overlays
 Docs: https://ui.swirski.dev/components/accordion
 Registry: https://ui.swirski.dev/r/accordion.json
 Source: `packages/ui/src/components/accordion`
@@ -373,6 +258,212 @@ Props:
 - `AccordionTrigger.className`: `string` - Adds classes to the summary element.
 - `AccordionContent.className`: `string` - Adds classes to the content panel.
 - `...detailsProps`: `DetailsHTMLAttributes<HTMLDetailsElement>` - Forwarded to each accordion item.
+
+### Dialog
+
+A modal overlay for confirmations, details and focused forms.
+
+Category: Disclosure & Overlays
+Docs: https://ui.swirski.dev/components/dialog
+Registry: https://ui.swirski.dev/r/dialog.json
+Source: `packages/ui/src/components/dialog`
+Copy dependencies: `use-portal-root`, `use-controllable-state`
+
+Import:
+```tsx
+import { Dialog, DialogContent, DialogTrigger } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Dialog>
+  <DialogTrigger>Open dialog</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Delete piece?</DialogTitle>
+      <DialogDescription>This action needs confirmation.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose>Cancel</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Composition:
+```txt
+Dialog
+|-- DialogTrigger
+`-- DialogContent
+    |-- DialogHeader
+    |   |-- DialogTitle
+    |   `-- DialogDescription
+    |-- DialogFooter
+    `-- DialogClose
+```
+
+Props:
+- `open`: `boolean` - Controlled open state.
+- `defaultOpen`: `boolean` default false - Initial uncontrolled open state.
+- `onOpenChange`: `(open: boolean) => void` - Called when the dialog opens or closes.
+- `className`: `string` - Available on trigger, content and layout slots.
+
+### Drawer
+
+A side sheet for mobile menus, settings panels and command surfaces.
+
+Category: Disclosure & Overlays
+Docs: https://ui.swirski.dev/components/drawer
+Registry: https://ui.swirski.dev/r/drawer.json
+Source: `packages/ui/src/components/drawer`
+Copy dependencies: `use-portal-root`, `use-controllable-state`
+
+Import:
+```tsx
+import { Drawer, DrawerContent, DrawerTrigger } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Drawer>
+  <DrawerTrigger>Open drawer</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Settings</DrawerTitle>
+      <DrawerDescription>Panel content lives here.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerClose>Close</DrawerClose>
+  </DrawerContent>
+</Drawer>
+```
+
+Composition:
+```txt
+Drawer
+|-- DrawerTrigger
+`-- DrawerContent
+    |-- DrawerHeader
+    |   |-- DrawerTitle
+    |   `-- DrawerDescription
+    `-- DrawerClose
+```
+
+Props:
+- `open`: `boolean` - Controlled open state.
+- `defaultOpen`: `boolean` default false - Initial uncontrolled open state.
+- `DrawerContent.side`: `"left" | "right" | "top" | "bottom"` default "right" - Where the drawer enters from.
+- `onOpenChange`: `(open: boolean) => void` - Called when the drawer opens or closes.
+
+### DropdownMenu
+
+A compact actions menu for navs, profile menus and table rows.
+
+Category: Disclosure & Overlays
+Docs: https://ui.swirski.dev/components/dropdown-menu
+Registry: https://ui.swirski.dev/r/dropdown-menu.json
+Source: `packages/ui/src/components/dropdown-menu`
+Copy dependencies: `use-portal-root`, `use-controllable-state`
+
+Import:
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<DropdownMenu size="lg" variant="compact">
+  <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+Composition:
+```txt
+DropdownMenu
+|-- DropdownMenuTrigger
+`-- DropdownMenuContent
+    |-- DropdownMenuItem
+    |-- DropdownMenuSeparator
+    `-- DropdownMenuItem
+```
+
+Props:
+- `open / defaultOpen`: `boolean` - Control disclosure with open and onOpenChange, or initialize it with defaultOpen.
+- `onOpenChange`: `(open: boolean) => void` - Called when an interaction requests an open state change.
+- `DropdownMenuTrigger`: `ButtonHTMLAttributes<HTMLButtonElement>` - Button props forwarded to the trigger.
+- `DropdownMenuContent.align`: `"start" | "end"` default "start" - Aligns the menu to the trigger.
+- `DropdownMenuItem`: `ButtonHTMLAttributes<HTMLButtonElement>` - Button props forwarded to each item.
+
+### Popover
+
+A floating panel for filters, quick settings and small editable surfaces.
+
+Category: Disclosure & Overlays
+Docs: https://ui.swirski.dev/components/popover
+Registry: https://ui.swirski.dev/r/popover.json
+Source: `packages/ui/src/components/popover`
+Copy dependencies: `use-portal-root`, `use-controllable-state`
+
+Import:
+```tsx
+import { Popover, PopoverContent, PopoverTrigger } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Popover>
+  <PopoverTrigger>Filters</PopoverTrigger>
+  <PopoverContent>Quick controls live here.</PopoverContent>
+</Popover>
+```
+
+Composition:
+```txt
+Popover
+|-- PopoverTrigger
+`-- PopoverContent
+```
+
+Props:
+- `open`: `boolean` - Controlled open state.
+- `defaultOpen`: `boolean` default false - Initial uncontrolled open state.
+- `align`: `"start" | "end"` default "start" - Aligns the content to the trigger.
+- `className`: `string` - Adds classes to root, trigger or content slots.
+
+### Tooltip
+
+A compact hover/focus label for icon buttons and dense UI.
+
+Category: Disclosure & Overlays
+Docs: https://ui.swirski.dev/components/tooltip
+Registry: https://ui.swirski.dev/r/tooltip.json
+Source: `packages/ui/src/components/tooltip`
+Copy dependencies: `use-portal-root`
+
+Import:
+```tsx
+import { Tooltip } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Tooltip content="Save changes">
+  <Button>Save</Button>
+</Tooltip>
+```
+
+Props:
+- `content`: `ReactNode` required - Tooltip label content.
+- `children`: `ReactNode` required - Element that owns the tooltip.
+- `className`: `string` - Adds classes to the tooltip wrapper.
 
 ## Feedback
 
@@ -530,13 +621,47 @@ Props:
 - `ToastProvider`: `{ children: ReactNode }` - Provider for managed toasts and useToast.
 - `useToast`: `() => ToastContextValue` - Adds and removes managed toasts.
 
-## Forms
+## Forms & Controls
+
+### Button
+
+A bold Swirski UI button used for links, actions and call-to-actions.
+
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/button
+Registry: https://ui.swirski.dev/r/button.json
+Source: `packages/ui/src/components/button`
+
+Import:
+```tsx
+import { Button } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Button href="/pieces">View pieces</Button>
+```
+
+Props:
+- `loading`: `boolean` - Marks the button busy and prevents activation while keeping its label visible.
+- `children`: `ReactNode` required - Button label or inline content.
+- `href`: `string` - Renders the button as an anchor when provided.
+- `as`: `ElementType` - Custom component used for the root element, such as Next.js Link.
+- `tone`: `"blue" | "yellow" | "red" | "white" | "black"` default "blue" - Applies the Swirski color treatment.
+- `variant`: `"solid" | "outline" | "ghost"` default "solid" - Controls the visual treatment independently from tone.
+- `size`: `"sm" | "md" | "lg"` default "md" - Controls the button scale.
+- `asChild`: `boolean` default false - Passes button props to a single child element.
+- `icon`: `"arrow-up-right" | "github"` - Adds a bundled icon beside the label.
+- `iconSide`: `"left" | "right"` default "left" - Controls where the optional icon is rendered.
+- `className`: `string` - Adds classes to the root button or anchor.
+- `...anchorProps`: `AnchorHTMLAttributes<HTMLAnchorElement>` - Forwarded when the component renders an anchor.
+- `...buttonProps`: `ButtonHTMLAttributes<HTMLButtonElement>` - Forwarded when the component renders a button.
 
 ### Checkbox
 
 A native checkbox with a chunky Swirski mark, label and optional description.
 
-Category: Forms
+Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/checkbox
 Registry: https://ui.swirski.dev/r/checkbox.json
 Source: `packages/ui/src/components/checkbox`
@@ -568,7 +693,7 @@ Props:
 
 A shared field that connects labels, descriptions, errors and native form controls.
 
-Category: Forms
+Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/field
 Registry: https://ui.swirski.dev/r/field.json
 Source: `packages/ui/src/components/field`
@@ -614,11 +739,50 @@ Props:
 - `FieldHint.className`: `string` - Adds classes to helper text.
 - `FieldError.className`: `string` - Adds classes to validation text.
 
+### MediaUploadField
+
+A dropzone with previews, removal, ordering, progress, errors, and retry; the app supplies upload behavior.
+
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/media-upload-field
+Registry: https://ui.swirski.dev/r/media-upload-field.json
+Source: `packages/ui/src/components/media-upload-field`
+Copy dependencies: `button`, `field`, `progress`
+
+Import:
+```tsx
+import { MediaUploadField } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<MediaUploadField label="Photos" onUpload={async (file, { signal, onProgress }) => upload(file, { signal, onProgress })} />
+```
+
+Composition:
+```txt
+// accept is a client-side filter. Validate type and size again on the server.
+// In controlled mode, return proposed items in value to start uploads.
+// Generated previews are available in renderPreview and released after removal.
+// Manage the lifetime of any preview URLs you supply yourself.
+<MediaUploadField label="Cover image" name="cover" accept=".jpg,image/png"
+  multiple={false} maxFiles={1} value={items} onValueChange={setItems}
+  onUpload={upload} />
+```
+
+Props:
+- `label`: `string` required - Accessible field label.
+- `onUpload`: `MediaUploadCallback` - Uploads a file and resolves to its URL.
+- `renderPreview`: `(item, index) => ReactNode` - Overrides preview rendering.
+- `value / defaultValue`: `MediaUploadItem[]` - Controlled or initial items. Keep each accepted proposal’s id and File when updating value. Rejected proposals do not allocate previews or start uploads.
+- `maxFiles / maxSize`: `number` - Client-side selection limits.
+- `disabled`: `boolean` - Blocks selection, drop, retry, removal and ordering. Disabled fields omit their URLs from form data. Uploads already running may finish.
+
 ### RadioGroup
 
 A native radio group for choosing one option from a set.
 
-Category: Forms
+Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/radio-group
 Registry: https://ui.swirski.dev/r/radio-group.json
 Source: `packages/ui/src/components/radio-group`
@@ -654,7 +818,7 @@ Props:
 
 A custom dropdown picker for option sets, playground controls and compact forms.
 
-Category: Forms
+Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/select
 Registry: https://ui.swirski.dev/r/select.json
 Source: `packages/ui/src/components/select`
@@ -712,7 +876,7 @@ Props:
 
 A native range input for numeric controls.
 
-Category: Forms
+Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/slider
 Registry: https://ui.swirski.dev/r/slider.json
 Source: `packages/ui/src/components/slider`
@@ -735,7 +899,7 @@ Props:
 
 A native checkbox presented as a switch for binary preferences and settings.
 
-Category: Forms
+Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/switch
 Registry: https://ui.swirski.dev/r/switch.json
 Source: `packages/ui/src/components/switch`
@@ -758,289 +922,32 @@ Props:
 - `disabled`: `boolean` default false - Disables interaction and dims the wrapper.
 - `...inputProps`: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` - Forwarded to the native switch input.
 
-## Interaction
+### TagPicker
 
-### Cursor
+A searchable multi-value field that prevents duplicates and submits one native input per tag.
 
-A playful pixel-art cursor provider with arrow, hover, click, text, zoom, panning and status states.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/cursor
-Registry: https://ui.swirski.dev/r/cursor.json
-Source: `packages/ui/src/components/cursor`
-Copy dependencies: `use-reduced-motion`
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/tag-picker
+Registry: https://ui.swirski.dev/r/tag-picker.json
+Source: `packages/ui/src/components/tag-picker`
+Copy dependencies: `button`, `field`, `use-controllable-state`
 
 Import:
 ```tsx
-import { Button, CursorProvider, CursorDock } from "@swirski/ui";
+import { TagPicker } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<CursorProvider>
-  <CursorDock />
-  <Button href="/components">Hover me</Button>
-  <div data-cursor="pan">Pan surface</div>
-</CursorProvider>
+<TagPicker name="materials" label="Materials" suggestions={["Denim", "Canvas"]} />
 ```
 
 Props:
-- `CursorProvider.children`: `ReactNode` required - Content that should receive the Swirski cursor styles.
-- `CursorProvider.cursor`: `CursorId` - Controlled cursor id.
-- `CursorProvider.defaultCursor`: `CursorId` default "bolt" - Initial cursor when the provider is uncontrolled.
-- `CursorProvider.cursors`: `SwirskiCursor[]` - Custom cursor sets. Optional fields can supply pointer, active, disabled, text, zoom, grab, grabbing, busy and status cursor assets.
-- `CursorProvider.storageKey`: `string | false` default "swirski-cursor" - Local storage key, or false to skip persistence.
-- `data-cursor`: `"pointer" | "active" | "disabled" | "text" | "zoom-in" | "zoom-out" | "pan" | "grab" | "grabbing" | "move" | "resize" | "copy" | "crosshair" | "help" | "progress" | "wait" | "not-allowed"` - Opts any descendant into a specific cursor state. Tailwind cursor utility classes are recognized too.
-- `CursorDock.position`: `"fixed" | "absolute"` default "fixed" - Positions the dock against the viewport or parent.
-- `CursorDock.side`: `"left" | "right"` default "right" - Side where the cursor dock opens.
-- `CursorDock.label`: `string` default "Choose cursor" - Accessible label for the dock trigger.
-
-### Dialog
-
-A modal overlay for confirmations, details and focused forms.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/dialog
-Registry: https://ui.swirski.dev/r/dialog.json
-Source: `packages/ui/src/components/dialog`
-Copy dependencies: `use-portal-root`, `use-controllable-state`
-
-Import:
-```tsx
-import { Dialog, DialogContent, DialogTrigger } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Dialog>
-  <DialogTrigger>Open dialog</DialogTrigger>
-  <DialogContent>
-    <DialogHeader>
-      <DialogTitle>Delete piece?</DialogTitle>
-      <DialogDescription>This action needs confirmation.</DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <DialogClose>Cancel</DialogClose>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-```
-
-Composition:
-```txt
-Dialog
-|-- DialogTrigger
-`-- DialogContent
-    |-- DialogHeader
-    |   |-- DialogTitle
-    |   `-- DialogDescription
-    |-- DialogFooter
-    `-- DialogClose
-```
-
-Props:
-- `open`: `boolean` - Controlled open state.
-- `defaultOpen`: `boolean` default false - Initial uncontrolled open state.
-- `onOpenChange`: `(open: boolean) => void` - Called when the dialog opens or closes.
-- `className`: `string` - Available on trigger, content and layout slots.
-
-### Drawer
-
-A side sheet for mobile menus, settings panels and command surfaces.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/drawer
-Registry: https://ui.swirski.dev/r/drawer.json
-Source: `packages/ui/src/components/drawer`
-Copy dependencies: `use-portal-root`, `use-controllable-state`
-
-Import:
-```tsx
-import { Drawer, DrawerContent, DrawerTrigger } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Drawer>
-  <DrawerTrigger>Open drawer</DrawerTrigger>
-  <DrawerContent>
-    <DrawerHeader>
-      <DrawerTitle>Settings</DrawerTitle>
-      <DrawerDescription>Panel content lives here.</DrawerDescription>
-    </DrawerHeader>
-    <DrawerClose>Close</DrawerClose>
-  </DrawerContent>
-</Drawer>
-```
-
-Composition:
-```txt
-Drawer
-|-- DrawerTrigger
-`-- DrawerContent
-    |-- DrawerHeader
-    |   |-- DrawerTitle
-    |   `-- DrawerDescription
-    `-- DrawerClose
-```
-
-Props:
-- `open`: `boolean` - Controlled open state.
-- `defaultOpen`: `boolean` default false - Initial uncontrolled open state.
-- `DrawerContent.side`: `"left" | "right" | "top" | "bottom"` default "right" - Where the drawer enters from.
-- `onOpenChange`: `(open: boolean) => void` - Called when the drawer opens or closes.
-
-### DropdownMenu
-
-A compact actions menu for navs, profile menus and table rows.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/dropdown-menu
-Registry: https://ui.swirski.dev/r/dropdown-menu.json
-Source: `packages/ui/src/components/dropdown-menu`
-Copy dependencies: `use-portal-root`, `use-controllable-state`
-
-Import:
-```tsx
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<DropdownMenu size="lg" variant="compact">
-  <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuItem>Edit</DropdownMenuItem>
-    <DropdownMenuItem>Duplicate</DropdownMenuItem>
-  </DropdownMenuContent>
-</DropdownMenu>
-```
-
-Composition:
-```txt
-DropdownMenu
-|-- DropdownMenuTrigger
-`-- DropdownMenuContent
-    |-- DropdownMenuItem
-    |-- DropdownMenuSeparator
-    `-- DropdownMenuItem
-```
-
-Props:
-- `open / defaultOpen`: `boolean` - Control disclosure with open and onOpenChange, or initialize it with defaultOpen.
-- `onOpenChange`: `(open: boolean) => void` - Called when an interaction requests an open state change.
-- `DropdownMenuTrigger`: `ButtonHTMLAttributes<HTMLButtonElement>` - Button props forwarded to the trigger.
-- `DropdownMenuContent.align`: `"start" | "end"` default "start" - Aligns the menu to the trigger.
-- `DropdownMenuItem`: `ButtonHTMLAttributes<HTMLButtonElement>` - Button props forwarded to each item.
-
-### Popover
-
-A floating panel for filters, quick settings and small editable surfaces.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/popover
-Registry: https://ui.swirski.dev/r/popover.json
-Source: `packages/ui/src/components/popover`
-Copy dependencies: `use-portal-root`, `use-controllable-state`
-
-Import:
-```tsx
-import { Popover, PopoverContent, PopoverTrigger } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Popover>
-  <PopoverTrigger>Filters</PopoverTrigger>
-  <PopoverContent>Quick controls live here.</PopoverContent>
-</Popover>
-```
-
-Composition:
-```txt
-Popover
-|-- PopoverTrigger
-`-- PopoverContent
-```
-
-Props:
-- `open`: `boolean` - Controlled open state.
-- `defaultOpen`: `boolean` default false - Initial uncontrolled open state.
-- `align`: `"start" | "end"` default "start" - Aligns the content to the trigger.
-- `className`: `string` - Adds classes to root, trigger or content slots.
-
-### Tabs
-
-Tabbed sections for settings, dashboards and previews.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/tabs
-Registry: https://ui.swirski.dev/r/tabs.json
-Source: `packages/ui/src/components/tabs`
-Copy dependencies: `use-controllable-state`
-
-Import:
-```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Tabs defaultValue="preview" size="lg" tone="yellow">
-  <TabsList aria-label="File views">
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">Preview content</TabsContent>
-  <TabsContent value="code">Code content</TabsContent>
-</Tabs>
-```
-
-Composition:
-```txt
-Tabs
-|-- TabsList
-|   `-- TabsTrigger
-`-- TabsContent
-```
-
-Props:
-- `defaultValue`: `string` - Initial active tab value. Supply this for uncontrolled tabs.
-- `value`: `string` - Controlled active tab value.
-- `onValueChange`: `(value: string) => void` - Called when a tab is selected.
-- `TabsTrigger.value`: `string` required - Value this trigger activates.
-
-### Tooltip
-
-A compact hover/focus label for icon buttons and dense UI.
-
-Category: Interaction
-Docs: https://ui.swirski.dev/components/tooltip
-Registry: https://ui.swirski.dev/r/tooltip.json
-Source: `packages/ui/src/components/tooltip`
-Copy dependencies: `use-portal-root`
-
-Import:
-```tsx
-import { Tooltip } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Tooltip content="Save changes">
-  <Button>Save</Button>
-</Tooltip>
-```
-
-Props:
-- `content`: `ReactNode` required - Tooltip label content.
-- `children`: `ReactNode` required - Element that owns the tooltip.
-- `className`: `string` - Adds classes to the tooltip wrapper.
+- `name`: `string` required - Native form field name repeated for each tag.
+- `label`: `string` required - Accessible label.
+- `suggestions`: `string[]` - Searchable suggested values.
+- `value / defaultValue`: `string[]` - Controlled or initial tags. A native form reset clears the query and restores uncontrolled tags to their initial value. Controlled tags remain owned by the application.
+- `disabled`: `boolean` - Disables editing and omits the tags from form data.
 
 ## Layout
 
@@ -1105,61 +1012,46 @@ Props:
 - `AppShellNavbar.sticky`: `boolean` default true - Pins the navbar to the top edge while scrolling.
 - `AppShellContent.width`: `"sm" | "md" | "lg" | "xl" | "full"` default "lg" - Controls the maximum width of the content rail.
 
-### Avatar
+### Card
 
-A framed user image or fallback for accounts, comments and navs.
+A bordered content block for projects, pieces, links and previews.
 
 Category: Layout
-Docs: https://ui.swirski.dev/components/avatar
-Registry: https://ui.swirski.dev/r/avatar.json
-Source: `packages/ui/src/components/avatar`
+Docs: https://ui.swirski.dev/components/card
+Registry: https://ui.swirski.dev/r/card.json
+Source: `packages/ui/src/components/card`
 
 Import:
 ```tsx
-import { Avatar, AvatarFallback, AvatarImage } from "@swirski/ui";
+import { Card, CardContent, CardTitle, Text } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<Avatar>
-  <AvatarFallback>RS</AvatarFallback>
-</Avatar>
+<Card>
+  <CardContent>
+    <CardTitle>Patchwork Jacket</CardTitle>
+    <Text className="mt-3" tone="muted" weight="bold">
+      A framed content primitive with Swirski borders and shadows.
+    </Text>
+  </CardContent>
+</Card>
+```
+
+Composition:
+```txt
+Card
+`-- CardContent
+    |-- CardTitle
+    `-- children
 ```
 
 Props:
-- `Avatar`: `HTMLAttributes<HTMLDivElement>` - Props forwarded to the root avatar.
-- `AvatarImage`: `ImgHTMLAttributes<HTMLImageElement>` - Props forwarded to the image.
-- `AvatarFallback`: `HTMLAttributes<HTMLSpanElement>` - Props forwarded to the fallback.
-
-### Breadcrumb
-
-Navigation trail primitives for docs and app pages.
-
-Category: Layout
-Docs: https://ui.swirski.dev/components/breadcrumb
-Registry: https://ui.swirski.dev/r/breadcrumb.json
-Source: `packages/ui/src/components/breadcrumb`
-
-Import:
-```tsx
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem><BreadcrumbLink href="/">Docs</BreadcrumbLink></BreadcrumbItem>
-    <BreadcrumbSeparator />
-    <BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem>
-  </BreadcrumbList>
-</Breadcrumb>
-```
-
-Props:
-- `Breadcrumb`: `HTMLAttributes<HTMLElement>` - Props forwarded to the nav.
-- `BreadcrumbLink`: `AnchorHTMLAttributes<HTMLAnchorElement> & { as?: ElementType }` - Props forwarded to links. Use as to render framework links like Next.js Link.
-- `BreadcrumbPage`: `HTMLAttributes<HTMLSpanElement>` - Current page item.
+- `children`: `ReactNode` required - Card body content.
+- `interactive`: `boolean` default true - Enables hover and active movement styles.
+- `className`: `string` - Adds classes to the card root.
+- `CardContent.className`: `string` - Adds classes to the padded content wrapper.
+- `CardTitle.children`: `ReactNode` required - Title content rendered inside the card heading.
 
 ### Container
 
@@ -1230,11 +1122,178 @@ Props:
 - `className`: `string` - Adds classes to the root grid.
 - `...elementProps`: `HTMLAttributes<HTMLElement>` - Forwarded to the root element.
 
+### Separator
+
+A small visual divider for sections, menus and dense layouts.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/separator
+Registry: https://ui.swirski.dev/r/separator.json
+Source: `packages/ui/src/components/separator`
+
+Import:
+```tsx
+import { Separator } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Separator />
+```
+
+Props:
+- `orientation`: `"horizontal" | "vertical"` default "horizontal" - Divider direction.
+- `className`: `string` - Adds classes to the divider.
+
+## Media
+
+### Avatar
+
+A framed user image or fallback for accounts, comments and navs.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/avatar
+Registry: https://ui.swirski.dev/r/avatar.json
+Source: `packages/ui/src/components/avatar`
+
+Import:
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Avatar>
+  <AvatarFallback>RS</AvatarFallback>
+</Avatar>
+```
+
+Props:
+- `Avatar`: `HTMLAttributes<HTMLDivElement>` - Props forwarded to the root avatar.
+- `AvatarImage`: `ImgHTMLAttributes<HTMLImageElement>` - Props forwarded to the image.
+- `AvatarFallback`: `HTMLAttributes<HTMLSpanElement>` - Props forwarded to the fallback.
+
+### ImageFrame
+
+A framed media primitive for screenshots, product shots, visual examples and editorial layouts.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/image-frame
+Registry: https://ui.swirski.dev/r/image-frame.json
+Source: `packages/ui/src/components/image-frame`
+
+Import:
+```tsx
+import { ImageFrame } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<ImageFrame caption="Studio proof" tone="paper">
+  <img src="/preview.jpg" alt="Preview" />
+</ImageFrame>
+```
+
+Props:
+- `children`: `ReactNode` required - Media or visual content rendered inside the frame.
+- `caption`: `ReactNode` - Optional caption pinned inside the frame.
+- `size`: `"sm" | "md" | "lg"` default "md" - Sets the Swirski size data attribute.
+- `tone`: `"paper" | "white" | "black"` default "paper" - Applies the frame background and text treatment.
+- `variant`: `"default" | "plain"` default "default" - Toggles the border and offset shadow treatment.
+- `asChild`: `boolean` default false - Renders the child as the root element.
+- `...divProps`: `HTMLAttributes<HTMLDivElement>` - Forwarded to the rendered frame.
+
+### ImageGallery
+
+A controlled or uncontrolled thumbnail gallery with a keyboard lightbox and optional zoom.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/image-gallery
+Registry: https://ui.swirski.dev/r/image-gallery.json
+Source: `packages/ui/src/components/image-gallery`
+Copy dependencies: `button`, `dialog`, `use-controllable-state`
+
+Import:
+```tsx
+import { ImageGallery } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<ImageGallery items={images} renderImage={({ item }) => <Image src={item.src} alt={item.alt} fill />} />
+```
+
+Props:
+- `items`: `T[]` required - Application-owned image records.
+- `renderImage`: `(args) => ReactNode` required - Render passive media with appropriate alternate text. Gallery and thumbnail previews are inside buttons, so links, inputs, and media controls are unsupported.
+- `index / defaultIndex`: `number` - Controlled or initial active image. Indices are clamped to the current collection. Fullscreen closes if the collection becomes empty.
+- `open / defaultOpen`: `boolean` - Controlled or initial lightbox state.
+- `zoom`: `boolean` default false - Enables fullscreen zoom. Tab to the zoomed image and use arrow keys to pan, or drag it with a pointer.
+
+### ViewportVideo
+
+Loads near the viewport and pauses offscreen. Native playback controls remain available during autoplay, and a deliberate pause persists when scrolling out of and back into view.
+
+Category: Media
+Docs: https://ui.swirski.dev/components/viewport-video
+Registry: https://ui.swirski.dev/r/viewport-video.json
+Source: `packages/ui/src/components/viewport-video`
+Copy dependencies: `use-reduced-motion`
+
+Import:
+```tsx
+import { ViewportVideo } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<ViewportVideo src="/studio-loop.mp4" poster="/studio-loop.jpg" loop />
+```
+
+Props:
+- `src`: `string` required - Deferred video URL.
+- `autoplay`: `boolean` default true - Attempts muted playback only when motion preferences allow it.
+- `rootMargin`: `string` default "200px 0px" - Distance from the viewport at which the source loads.
+- `controls`: `boolean` - Native controls are available during autoplay and manual playback, even if controls is false. To opt out of the fallback after a rejected autoplay attempt, set showControlsOnAutoplayFailure to false.
+- `...videoProps`: `VideoHTMLAttributes<HTMLVideoElement>` - Forwarded native video attributes.
+
+## Navigation
+
+### Breadcrumb
+
+Navigation trail primitives for docs and app pages.
+
+Category: Navigation
+Docs: https://ui.swirski.dev/components/breadcrumb
+Registry: https://ui.swirski.dev/r/breadcrumb.json
+Source: `packages/ui/src/components/breadcrumb`
+
+Import:
+```tsx
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Docs</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+Props:
+- `Breadcrumb`: `HTMLAttributes<HTMLElement>` - Props forwarded to the nav.
+- `BreadcrumbLink`: `AnchorHTMLAttributes<HTMLAnchorElement> & { as?: ElementType }` - Props forwarded to links. Use as to render framework links like Next.js Link.
+- `BreadcrumbPage`: `HTMLAttributes<HTMLSpanElement>` - Current page item.
+
 ### Navbar
 
 Composable header primitives with a reusable hamburger menu for mobile navigation.
 
-Category: Layout
+Category: Navigation
 Docs: https://ui.swirski.dev/components/navbar
 Registry: https://ui.swirski.dev/r/navbar.json
 Source: `packages/ui/src/components/navbar`
@@ -1329,7 +1388,7 @@ Props:
 
 Page controls for tables, lists and archives.
 
-Category: Layout
+Category: Navigation
 Docs: https://ui.swirski.dev/components/pagination
 Registry: https://ui.swirski.dev/r/pagination.json
 Source: `packages/ui/src/components/pagination`
@@ -1349,102 +1408,46 @@ Props:
 - `total`: `number` required - Total number of pages.
 - `onPageChange`: `(page: number) => void` - Called when a page button is pressed.
 
-### Separator
+### Tabs
 
-A small visual divider for sections, menus and dense layouts.
+Tabbed sections for settings, dashboards and previews.
 
-Category: Layout
-Docs: https://ui.swirski.dev/components/separator
-Registry: https://ui.swirski.dev/r/separator.json
-Source: `packages/ui/src/components/separator`
+Category: Navigation
+Docs: https://ui.swirski.dev/components/tabs
+Registry: https://ui.swirski.dev/r/tabs.json
+Source: `packages/ui/src/components/tabs`
+Copy dependencies: `use-controllable-state`
 
 Import:
 ```tsx
-import { Separator } from "@swirski/ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<Separator />
-```
-
-Props:
-- `orientation`: `"horizontal" | "vertical"` default "horizontal" - Divider direction.
-- `className`: `string` - Adds classes to the divider.
-
-### Table
-
-A bold base table for data lists before adding DataTable behavior.
-
-Category: Layout
-Docs: https://ui.swirski.dev/components/table
-Registry: https://ui.swirski.dev/r/table.json
-Source: `packages/ui/src/components/table`
-
-Import:
-```tsx
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<Table>
-  <TableHead>
-    <TableRow><TableHeader>Name</TableHeader><TableHeader>Status</TableHeader></TableRow>
-  </TableHead>
-  <TableBody>
-    <TableRow><TableCell>Studio</TableCell><TableCell>Live</TableCell></TableRow>
-  </TableBody>
-</Table>
+<Tabs defaultValue="preview" size="lg" tone="yellow">
+  <TabsList aria-label="File views">
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">Preview content</TabsContent>
+  <TabsContent value="code">Code content</TabsContent>
+</Tabs>
 ```
 
 Composition:
 ```txt
-Table
-|-- TableHead
-|   `-- TableRow
-|       `-- TableHeader
-`-- TableBody
-    `-- TableRow
-        `-- TableCell
+Tabs
+|-- TabsList
+|   `-- TabsTrigger
+`-- TabsContent
 ```
 
 Props:
-- `Table`: `TableHTMLAttributes<HTMLTableElement>` - Props forwarded to the table element.
-- `TableHeader`: `ThHTMLAttributes<HTMLTableCellElement>` - Props forwarded to header cells.
-- `TableCell`: `TdHTMLAttributes<HTMLTableCellElement>` - Props forwarded to body cells.
-
-## Media
-
-### ImageFrame
-
-A framed media primitive for screenshots, product shots, visual examples and editorial layouts.
-
-Category: Media
-Docs: https://ui.swirski.dev/components/image-frame
-Registry: https://ui.swirski.dev/r/image-frame.json
-Source: `packages/ui/src/components/image-frame`
-
-Import:
-```tsx
-import { ImageFrame } from "@swirski/ui";
-```
-
-Usage:
-```tsx
-<ImageFrame caption="Studio proof" tone="paper">
-  <img src="/preview.jpg" alt="Preview" />
-</ImageFrame>
-```
-
-Props:
-- `children`: `ReactNode` required - Media or visual content rendered inside the frame.
-- `caption`: `ReactNode` - Optional caption pinned inside the frame.
-- `size`: `"sm" | "md" | "lg"` default "md" - Sets the Swirski size data attribute.
-- `tone`: `"paper" | "white" | "black"` default "paper" - Applies the frame background and text treatment.
-- `variant`: `"default" | "plain"` default "default" - Toggles the border and offset shadow treatment.
-- `asChild`: `boolean` default false - Renders the child as the root element.
-- `...divProps`: `HTMLAttributes<HTMLDivElement>` - Forwarded to the rendered frame.
+- `defaultValue`: `string` - Initial active tab value. Supply this for uncontrolled tabs.
+- `value`: `string` - Controlled active tab value.
+- `onValueChange`: `(value: string) => void` - Called when a tab is selected.
+- `TabsTrigger.value`: `string` required - Value this trigger activates.
 
 ## Theming
 
@@ -1583,6 +1586,171 @@ Props:
 - `Text.weight`: `"regular" | "medium" | "bold" | "black"` default "regular" - Applies the text weight.
 - `Text.as`: `ElementType` - Chooses the rendered element or component. Renders a paragraph by default.
 - `Text.asChild`: `boolean` default false - Renders the child as the root element.
+
+## Visual Effects
+
+### Cursor
+
+A playful pixel-art cursor provider with arrow, hover, click, text, zoom, panning and status states.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/cursor
+Registry: https://ui.swirski.dev/r/cursor.json
+Source: `packages/ui/src/components/cursor`
+Copy dependencies: `use-reduced-motion`
+
+Import:
+```tsx
+import { Button, CursorProvider, CursorDock } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<CursorProvider>
+  <CursorDock />
+  <Button href="/components">Hover me</Button>
+  <div data-cursor="pan">Pan surface</div>
+</CursorProvider>
+```
+
+Props:
+- `CursorProvider.children`: `ReactNode` required - Content that should receive the Swirski cursor styles.
+- `CursorProvider.cursor`: `CursorId` - Controlled cursor id.
+- `CursorProvider.defaultCursor`: `CursorId` default "bolt" - Initial cursor when the provider is uncontrolled.
+- `CursorProvider.cursors`: `SwirskiCursor[]` - Custom cursor sets. Optional fields can supply pointer, active, disabled, text, zoom, grab, grabbing, busy and status cursor assets.
+- `CursorProvider.storageKey`: `string | false` default "swirski-cursor" - Local storage key, or false to skip persistence.
+- `data-cursor`: `"pointer" | "active" | "disabled" | "text" | "zoom-in" | "zoom-out" | "pan" | "grab" | "grabbing" | "move" | "resize" | "copy" | "crosshair" | "help" | "progress" | "wait" | "not-allowed"` - Opts any descendant into a specific cursor state. Tailwind cursor utility classes are recognized too.
+- `CursorDock.position`: `"fixed" | "absolute"` default "fixed" - Positions the dock against the viewport or parent.
+- `CursorDock.side`: `"left" | "right"` default "right" - Side where the cursor dock opens.
+- `CursorDock.label`: `string` default "Choose cursor" - Accessible label for the dock trigger.
+
+### DiagonalLines
+
+A configurable diagonal stripe background for punchy poster and pop-art compositions.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/diagonal-lines
+Registry: https://ui.swirski.dev/r/diagonal-lines.json
+Source: `packages/ui/src/components/diagonal-lines`
+
+Import:
+```tsx
+import { DiagonalLines } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<div className="relative h-64 overflow-hidden bg-[#FFD400]">
+  <DiagonalLines
+    className="inset-0"
+    angle={-35}
+    color="#0B0B0C"
+    opacity={0.3}
+    spacing={18}
+    thickness={2}
+    accentColor="#FF3131"
+    accentEvery={6}
+    accentThickness={8}
+  />
+</div>
+```
+
+Props:
+- `angle`: `number | string` default -45 - Line angle in degrees or any CSS angle value.
+- `color`: `string` default "#0B0B0C" - Primary stripe color.
+- `opacity`: `CSSProperties['opacity']` default 0.2 - Opacity applied to the stripe layer.
+- `spacing`: `number | string` default 18 - Distance before the pattern repeats.
+- `thickness`: `number | string` default 2 - Primary stripe thickness.
+- `accentColor`: `string` - Optional color for heavier accent stripes.
+- `accentEvery`: `number` - Adds accent stripes every N repeats when greater than 1.
+- `accentThickness`: `number | string` default 5 - Thickness for accent stripes.
+- `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
+
+### DotGrid
+
+A configurable dot-grid background for subtle texture, halftone fields and pop-art surfaces.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/dot-grid
+Registry: https://ui.swirski.dev/r/dot-grid.json
+Source: `packages/ui/src/components/dot-grid`
+
+Import:
+```tsx
+import { DotGrid } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<div className="relative h-64 overflow-hidden bg-[#FFD400]">
+  <DotGrid
+    className="inset-0"
+    color="#0B0B0C"
+    opacity={0.38}
+    spacing={14}
+    dotSize={1.8}
+    accentColor="#FF3131"
+    accentEvery={5}
+    accentDotSize={5}
+  />
+</div>
+```
+
+Props:
+- `color`: `string` default "currentColor" - Primary dot color.
+- `opacity`: `CSSProperties['opacity']` - Opacity applied to the grid layer.
+- `spacing`: `number | string` default 13 - Distance between dots.
+- `dotSize`: `number | string` default 1.2 - Primary dot radius.
+- `accentColor`: `string` - Optional color for larger accent dots.
+- `accentEvery`: `number` - Adds an accent dot every N grid cells when greater than 1.
+- `accentDotSize`: `number | string` default 3 - Accent dot radius.
+- `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
+
+### LineGrid
+
+A configurable line grid background with optional heavier accent lines for pop-art surfaces.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/line-grid
+Registry: https://ui.swirski.dev/r/line-grid.json
+Source: `packages/ui/src/components/line-grid`
+
+Import:
+```tsx
+import { LineGrid } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<div className="relative h-64 overflow-hidden bg-[#FFD400]">
+  <LineGrid
+    className="inset-0"
+    horizontalColor="#0B0B0C"
+    horizontalSpacing={18}
+    horizontalThickness={2}
+    verticalColor="#0057FF"
+    verticalSpacing={26}
+    verticalThickness={1}
+    opacity={0.34}
+    accentColor="#FF3131"
+    accentEvery={4}
+    accentThickness={5}
+  />
+</div>
+```
+
+Props:
+- `color`: `string` default "#0B0B0C" - Fallback color for horizontal and vertical lines.
+- `opacity`: `CSSProperties['opacity']` default 0.2 - Opacity applied to the grid layer.
+- `spacing`: `number | string` default 18 - Fallback spacing for both directions.
+- `thickness`: `number | string` default 1 - Fallback line thickness for both directions.
+- `direction`: `"both" | "horizontal" | "vertical"` default "both" - Which line directions to render.
+- `horizontalColor`: `string` - Overrides the horizontal line color.
+- `verticalColor`: `string` - Overrides the vertical line color.
+- `accentColor`: `string` - Optional color for heavier accent lines.
+- `accentEvery`: `number` - Adds accent lines every N cells when greater than 1.
+- `accentThickness`: `number | string` default 3 - Thickness for accent lines.
+- `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
 
 ## Hooks
 

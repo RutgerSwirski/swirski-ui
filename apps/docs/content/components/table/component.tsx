@@ -13,7 +13,7 @@ export const tableComponentDoc: ComponentDoc = {
   title: "Table",
   description:
     "A bold base table for data lists before adding DataTable behavior.",
-  category: "Layout",
+  category: "Data Display",
   importCode: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@swirski/ui";`,
   usageCode: `<Table>
   <TableHead>

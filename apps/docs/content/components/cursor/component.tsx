@@ -10,7 +10,7 @@ export const cursorComponentDoc: ComponentDoc = {
   title: "Cursor",
   description:
     "A playful pixel-art cursor provider with arrow, hover, click, text, zoom, panning and status states.",
-  category: "Interaction",
+  category: "Visual Effects",
   importCode: `import { Button, CursorProvider, CursorDock } from "@swirski/ui";`,
   usageCode: `<CursorProvider>
   <CursorDock />

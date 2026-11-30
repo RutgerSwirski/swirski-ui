@@ -78,8 +78,8 @@ const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--pa
 
 // Gzip bytes above each framework control. Keep enough headroom for bundler
 // variation while catching a whole component or dependency leaking into a leaf.
-const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, complete: 48_000 };
-const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, complete: 50_000 };
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, complete: 50_500 };
+const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, complete: 50_750 };
 const cssBudgets = {
   styles: { gzip: 11_500, brotli: 9_500 },
   reset: { gzip: 1_500, brotli: 1_250 },
@@ -214,7 +214,14 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       swirskiModules: swirski.map(([id, length, rendered, removed]) => ({
         id: id.split("/node_modules/").at(-1), length, rendered, removedCount: removed?.length ?? 0,
       })),
-      markers: { loader: bundle.includes("swirski-pixel-bounce"), cursor: bundle.includes("swirski-cursor-pressed"), native: bundle.includes("reduceMotionChanged"), theme: bundle.includes("--sw-color-accent") },
+      markers: {
+        loader: bundle.includes("swirski-pixel-bounce"),
+        cursor: bundle.includes("swirski-cursor-pressed"),
+        native: bundle.includes("reduceMotionChanged"),
+        theme: bundle.includes("--sw-color-accent"),
+        imageGallery: bundle.includes("Open fullscreen image"),
+        mediaUploadField: bundle.includes("Drag files here"),
+      },
     };
   }
   write("native.mjs", 'import { NativeButton } from "@swirski/ui/native"; export { NativeButton };');
@@ -229,6 +236,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     write("next.config.mjs", "export default { experimental: { cpus: 2 } };");
     write("app/layout.tsx", 'import type { ReactNode } from "react"; export default function Layout({children}: {children: ReactNode}) { return <html lang="en"><body>{children}</body></html>; }');
     for (const [name, { imports, content }] of Object.entries(cases)) {
+      if (name === "complete") continue;
       mkdirSync(join(fixture, "app", name));
       const cssImport = name === "react" ? "" : 'import "@swirski/ui/styles.css";';
       const routeImports = name === "themed" && process.argv.includes("--legacy-theme")
@@ -237,18 +245,13 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       const routeContent = name === "themed" && process.argv.includes("--legacy-theme")
         ? content.replace('createSwirskiTheme({ semantic: { primary: "#254d80" } })', '{ semantic: { primary: "#254d80" } }')
         : content;
-      if (name === "complete") {
-        write(`app/${name}/catalogue.tsx`, `"use client";\n${routeImports}\nexport default function Catalogue() { return ${routeContent}; }`);
-        write(`app/${name}/page.tsx`, `${cssImport}\nexport { default } from "./catalogue";`);
-      } else {
-        write(`app/${name}/page.tsx`, `${cssImport}\n${routeImports}\nexport default function Page() { return ${routeContent}; }`);
-      }
+      write(`app/${name}/page.tsx`, `${cssImport}\n${routeImports}\nexport default function Page() { return ${routeContent}; }`);
     }
-    result.next = { ms: timed(() => run("npm", ["exec", "--", "next", "build"])).ms, routes: {} };
-    for (const name of Object.keys(cases)) {
+    result.next = { ms: 0, routes: {} };
+    function readNextRoute(name) {
       const html = readFileSync(join(fixture, ".next/server/app", `${name}.html`), "utf8");
       const chunks = [...new Set([...html.matchAll(/(?:src|href)="\/_next\/([^"]+\.(?:js|css))"/g)].map((match) => join(fixture, ".next", match[1])))];
-      result.next.routes[name] = {
+      return {
         javascript: sizes(js(chunks)),
         css: sizes(chunks.filter((path) => path.endsWith(".css"))),
         serverMarkup: html.includes("<main"),
@@ -256,9 +259,26 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         themeMarkup: name === "themed" && html.includes("--sw-color-blue:#254d80"),
       };
     }
+    // Keep the namespace import out of the focused build. Turbopack can share
+    // its broader client chunks with unrelated routes in the same project.
+    result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
+    for (const name of Object.keys(cases).filter((name) => name !== "complete")) {
+      result.next.routes[name] = readNextRoute(name);
+    }
     result.next.serverJavascript = sizes(js(files(join(fixture, ".next/server"))));
+
+    for (const name of Object.keys(cases).filter((name) => name !== "react" && name !== "complete")) {
+      rmSync(join(fixture, "app", name), { recursive: true });
+    }
+    mkdirSync(join(fixture, "app", "complete"));
+    write("app/complete/page.tsx", 'import "@swirski/ui/styles.css";\nexport { default } from "./catalogue";');
+    write("app/complete/catalogue.tsx", `"use client";\n${cases.complete.imports}\nexport default function Catalogue() { return ${cases.complete.content}; }`);
+    result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
+    result.next.routes.complete = readNextRoute("complete");
+    result.next.completeControl = readNextRoute("react").javascript;
   }
   if (process.argv.includes("--metro")) result.metro = measureMetro(pack.filename);
+  console.log(JSON.stringify(result, null, 2));
   if (process.argv.includes("--check")) {
     const { button, basics, complete, interactions } = result.vite;
     for (const small of [button, basics]) {
@@ -268,6 +288,11 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     }
     assert.ok(interactions.swirskiModules.some(({ id }) => id.startsWith("@floating-ui/")));
     assert.ok(complete.markers.loader && complete.markers.cursor);
+    for (const [name, scenario] of Object.entries(result.vite)) {
+      const includesAll = name === "complete";
+      assert.equal(scenario.markers.imageGallery, includesAll, `Vite ${name} ImageGallery retention`);
+      assert.equal(scenario.markers.mediaUploadField, includesAll, `Vite ${name} MediaUploadField retention`);
+    }
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);
     checkJavaScriptBudgets("Vite", result.vite, viteBudgets);
@@ -287,13 +312,14 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
       assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
       assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
-      checkJavaScriptBudgets("Next.js", routes, nextBudgets);
+      const { complete: completeLimit, ...focusedBudgets } = nextBudgets;
+      checkJavaScriptBudgets("Next.js", routes, focusedBudgets);
+      checkBudget("Next.js complete incremental gzip", routes.complete.javascript.gzip - result.next.completeControl.gzip, completeLimit);
       for (const name of Object.keys(nextBudgets)) {
         checkCssBudget(`Next.js ${name} CSS`, routes[name].css, cssBudgets.styles);
       }
     }
   }
-  console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(error.stdout?.toString() ?? "", error.stderr?.toString() ?? "", error.message);
   process.exitCode = 1;

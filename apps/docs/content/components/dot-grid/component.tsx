@@ -6,7 +6,7 @@ export const dotGridComponentDoc: ComponentDoc = {
   title: "DotGrid",
   description:
     "A configurable dot-grid background for subtle texture, halftone fields and pop-art surfaces.",
-  category: "Backgrounds",
+  category: "Visual Effects",
   importCode: `import { DotGrid } from "@swirski/ui";`,
   usageCode: `<div className="relative h-64 overflow-hidden bg-[#FFD400]">
   <DotGrid

@@ -13,7 +13,7 @@ export const dropdownMenuComponentDoc: ComponentDoc = {
   title: "DropdownMenu",
   description:
     "A compact actions menu for navs, profile menus and table rows.",
-  category: "Interaction",
+  category: "Disclosure & Overlays",
   importCode: `import {
   DropdownMenu,
   DropdownMenuContent,

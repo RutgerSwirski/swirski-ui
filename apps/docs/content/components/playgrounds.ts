@@ -38,6 +38,16 @@ import { breadcrumbPlayground } from "./breadcrumb/playground";
 import { paginationPlayground } from "./pagination/playground";
 import { separatorPlayground } from "./separator/playground";
 import { drawerPlayground } from "./drawer/playground";
+import { containerPlayground } from "./container/playground";
+import { sectionLabelPlayground } from "./section-label/playground";
+import { imageFramePlayground } from "./image-frame/playground";
+import { typographyPlayground } from "./typography/playground";
+import { keyValueListPlayground } from "./key-value-list/playground";
+import { tagPickerPlayground } from "./tag-picker/playground";
+import { mediaUploadFieldPlayground } from "./media-upload-field/playground";
+import { imageGalleryPlayground } from "./image-gallery/playground";
+import { viewportVideoPlayground } from "./viewport-video/playground";
+import { filterBarPlayground } from "./filter-bar/playground";
 
 export type {
   PlaygroundControl,
@@ -84,4 +94,14 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   pagination: paginationPlayground,
   separator: separatorPlayground,
   drawer: drawerPlayground,
+  "container": containerPlayground,
+  "section-label": sectionLabelPlayground,
+  "image-frame": imageFramePlayground,
+  "typography": typographyPlayground,
+  "key-value-list": keyValueListPlayground,
+  "tag-picker": tagPickerPlayground,
+  "media-upload-field": mediaUploadFieldPlayground,
+  "image-gallery": imageGalleryPlayground,
+  "viewport-video": viewportVideoPlayground,
+  "filter-bar": filterBarPlayground,
 };

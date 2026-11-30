@@ -15,7 +15,7 @@ export const fieldComponentDoc: ComponentDoc = {
   title: "Field",
   description:
     "A shared field that connects labels, descriptions, errors and native form controls.",
-  category: "Forms",
+  category: "Forms & Controls",
   importCode: `import {
   Field,
   FieldError,

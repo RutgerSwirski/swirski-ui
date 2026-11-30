@@ -11,7 +11,7 @@ export const popoverComponentDoc: ComponentDoc = {
   title: "Popover",
   description:
     "A floating panel for filters, quick settings and small editable surfaces.",
-  category: "Interaction",
+  category: "Disclosure & Overlays",
   importCode: `import { Popover, PopoverContent, PopoverTrigger } from "@swirski/ui";`,
   usageCode: `<Popover>
   <PopoverTrigger>Filters</PopoverTrigger>

@@ -9,7 +9,7 @@ export const avatarComponentDoc: ComponentDoc = {
   title: "Avatar",
   description:
     "A framed user image or fallback for accounts, comments and navs.",
-  category: "Layout",
+  category: "Media",
   importCode: `import { Avatar, AvatarFallback, AvatarImage } from "@swirski/ui";`,
   usageCode: `<Avatar>
   <AvatarFallback>RS</AvatarFallback>

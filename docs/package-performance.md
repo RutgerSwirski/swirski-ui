@@ -123,12 +123,24 @@ code. The larger routes allow for bundle and compression variation.
 
 | Fixture | Vite measured / limit, gzip kB | Next.js measured / limit, gzip kB |
 | --- | ---: | ---: |
-| Button | 2.75 / 3.75 | 8.26 / 10.50 |
-| Button, Card, Input | 3.75 / 5.00 | 8.26 / 10.50 |
-| Dialog, Select, DropdownMenu | 16.60 / 19.50 | 44.61 / 49.50 |
+| Button | 2.87 / 3.75 | 8.40 / 10.50 |
+| Button, Card, Input | 3.86 / 5.00 | 8.40 / 10.50 |
+| Dialog, Select, DropdownMenu | 17.23 / 19.50 | 27.12 / 49.50 |
 | Progress, Separator, Skeleton | 1.02 / 1.50 | 0.00 / 0.00 |
-| Provider and custom theme | 4.50 / 5.75 | 8.26 / 10.50 |
-| Complete namespace | 43.05 / 48.00 | 45.63 / 50.00 |
+| Provider and custom theme | 4.61 / 5.75 | 8.40 / 10.50 |
+| Complete namespace | 50.37 / 50.50 | 50.64 / 50.75 |
+
+The final Studio component accessibility and lifecycle fixes bring the
+complete namespace to 50,370 incremental gzip bytes in Vite and 50,637
+in Next.js. The complete-only limits are 50,500 and 50,750 bytes, leaving
+130 and 113 bytes of headroom. Focused fixture, CSS and tarball limits
+remain unchanged. The Vite benchmark checks that ImageGallery and
+MediaUploadField only appear in the complete fixture.
+
+The Next.js namespace fixture builds separately and uses its own React
+control. Turbopack can share chunks between routes within a build, so
+including the namespace route in the focused build can make interaction
+routes download code they do not import.
 
 The static Next.js route must also match the control's raw client JavaScript
 size. The native ESM limit is 4.00 kB gzip against 3.28 kB measured. With

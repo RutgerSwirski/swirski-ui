@@ -14,7 +14,7 @@ export const drawerComponentDoc: ComponentDoc = {
   title: "Drawer",
   description:
     "A side sheet for mobile menus, settings panels and command surfaces.",
-  category: "Interaction",
+  category: "Disclosure & Overlays",
   importCode: `import { Drawer, DrawerContent, DrawerTrigger } from "@swirski/ui";`,
   usageCode: `<Drawer>
   <DrawerTrigger>Open drawer</DrawerTrigger>

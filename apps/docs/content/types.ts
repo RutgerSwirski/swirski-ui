@@ -1,22 +1,23 @@
 import type { ReactNode } from "react";
 
+export const componentCategories = [
+  "Layout",
+  "Typography",
+  "Forms & Controls",
+  "Navigation",
+  "Disclosure & Overlays",
+  "Feedback",
+  "Data Display",
+  "Media",
+  "Visual Effects",
+  "Theming",
+] as const;
+
 export type ComponentDoc = {
   slug: string;
   title: string;
   description: string;
-  category:
-    | "Typography"
-    | "Layout"
-    | "Cards"
-    | "Buttons"
-    | "Disclosure"
-    | "Feedback"
-    | "Forms"
-    | "Hooks"
-    | "Media"
-    | "Theming"
-    | "Interaction"
-    | "Backgrounds";
+  category: (typeof componentCategories)[number] | "Hooks";
   importCode: string;
   usageCode: string;
   compositionCode?: string;
