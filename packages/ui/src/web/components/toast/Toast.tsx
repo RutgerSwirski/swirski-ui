@@ -178,7 +178,7 @@ function ToastRow({ entry, fallback, variant, size, tone, owner }: {
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node?.matches(":focus-within")) pause("focus", false);
-    if (owner.elementFromPoint && !node?.matches(":hover")) pause("hover", false);
+    if (typeof owner.elementFromPoint === "function" && !node?.matches(":hover")) pause("hover", false);
   });
 
   useLayoutEffect(() => {
