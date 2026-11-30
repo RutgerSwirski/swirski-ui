@@ -2,6 +2,7 @@ import {
   FilterBar, ImageGallery, KeyValueItem, KeyValueList, MediaUploadField,
   SwirskiProvider, TagPicker, ViewportVideo, swirskiThemePresets,
   Box, EmptyState, EmptyStateTitle, Flex, IconButton, Inline, Spacer, AspectRatio, Stack,
+  Button, ToastProvider, ToastViewport, useToastActions,
 } from "@swirski/ui";
 
 const sampleImage = (width: number, height: number) =>
@@ -16,6 +17,7 @@ export function StudioComponentsProbe() {
   return (<>
     <Flex data-provider-free-layout="" gap="md"><span>Default layout</span></Flex>
     <SwirskiProvider theme={theme} colorScheme={params.get("scheme") === "dark" ? "dark" : "light"}>
+      <ToastProvider duration={0}>
       <main className="grid max-w-lg gap-4 bg-[var(--sw-color-paper)] p-4 text-[color:var(--sw-color-ink)]">
         <h1>Studio component fixture</h1>
         <form>
@@ -62,7 +64,17 @@ export function StudioComponentsProbe() {
           </Stack>
         </Box>
         <div style={{ height: "110vh" }} />
+        <NotificationProbe />
       </main>
+      <ToastViewport position="top-center" />
+      </ToastProvider>
     </SwirskiProvider>
   </>);
+}
+function NotificationProbe() {
+  const toast = useToastActions();
+  return <Button onClick={() => toast.success({
+    title: "Project archived",
+    action: { label: "Undo archive", onClick: () => toast.info("Project restored") },
+  })}>Archive project</Button>;
 }

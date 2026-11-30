@@ -6,6 +6,7 @@ export {
   ToastTitle,
   ToastViewport,
   useToast,
+  useToastActions,
 } from "./Toast";
 export type {
   ToastCloseProps,
@@ -17,5 +18,12 @@ export type {
   ToastTitleProps,
   ToastTone,
   ToastVariant,
+  ToastAction,
+  ToastActions,
+  ToastInput,
+  ToastMessage,
+  ToastPosition,
+  ToastPromiseMessages,
+  ToastType,
   ToastViewportProps,
 } from "./Toast";

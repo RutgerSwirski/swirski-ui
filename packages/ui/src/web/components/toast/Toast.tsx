@@ -1,38 +1,17 @@
 "use client";
 
 import { namedComponent } from "../../../shared/contracts";
-import {
-  ButtonHTMLAttributes,
-  HTMLAttributes,
-  ReactNode,
-  createContext,
-  forwardRef,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { forwardRef, useCallback, useLayoutEffect, useRef, type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes } from "react";
 import { createPortal } from "react-dom";
-import { cn, swirskiAttrs } from "../../system";
+import { cn, focusVisibleStyles, swirskiAttrs } from "../../system";
 import { usePortalRoot } from "../../hooks/use-portal-root/usePortalRoot";
 
-export type ToastTone = "blue" | "yellow" | "red" | "white";
-export type ToastVariant = "solid" | "outline";
-export type ToastSize = "sm" | "md" | "lg";
-export type ToastItem = {
-  id: string;
-  title: ReactNode;
-  description?: ReactNode;
-  tone?: ToastTone;
-};
+import { Button } from "../button";
+import { useToastActions, useToastState, type ToastSize, type ToastTone, type ToastType, type ToastVariant } from "./toast-state";
+import { useToastTimer } from "./use-toast-timer";
 
-type ToastContextValue = {
-  toasts: ToastItem[];
-  addToast: (toast: Omit<ToastItem, "id"> & { id?: string }) => void;
-  removeToast: (id: string) => void;
-};
-
-const ToastContext = /* @__PURE__ */ createContext<ToastContextValue | null>(null);
+export { ToastProvider, useToast, useToastActions } from "./toast-state";
+export type { ToastAction, ToastActions, ToastInput, ToastItem, ToastMessage, ToastPromiseMessages, ToastProviderProps, ToastSize, ToastTone, ToastType, ToastVariant } from "./toast-state";
 
 const toneStyles: Record<ToastTone, string> = {
   blue: "bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]",
@@ -41,57 +20,20 @@ const toneStyles: Record<ToastTone, string> = {
   white: "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
 };
 
-export type ToastProviderProps = {
-  children: ReactNode;
-  /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
-  variant?: ToastVariant;
-  /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
-  size?: ToastSize;
-  /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
-  tone?: ToastTone;
+const semanticStyles: Record<ToastType, string> = {
+  success: "bg-[var(--sw-color-success,var(--sw-color-surface))] text-[color:var(--sw-color-on-success,var(--sw-color-ink))]",
+  error: toneStyles.red,
+  warning: "bg-[var(--sw-color-warning,var(--sw-color-yellow))] text-[color:var(--sw-color-on-warning,var(--sw-color-on-yellow))]",
+  info: "bg-[var(--sw-color-information,var(--sw-color-blue))] text-[color:var(--sw-color-on-information,var(--sw-color-on-blue))]",
+  loading: toneStyles.white,
+  neutral: toneStyles.white,
 };
-
-export function ToastProvider({
-  children,
-  variant: _variant = "solid",
-  size: _size = "md",
-  tone: _tone = "yellow",
-}: ToastProviderProps) {
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
-
-  const addToast = useCallback<ToastContextValue["addToast"]>((toast) => {
-    const id = toast.id ?? `${Date.now()}-${Math.random()}`;
-    setToasts((currentToasts) => [...currentToasts, { ...toast, id }]);
-  }, []);
-
-  const removeToast = useCallback((id: string) => {
-    setToasts((currentToasts) =>
-      currentToasts.filter((toast) => toast.id !== id),
-    );
-  }, []);
-  const context = useMemo(() => ({ toasts, addToast, removeToast }), [toasts, addToast, removeToast]);
-
-  return (
-    <ToastContext.Provider value={context}>
-      {children}
-    </ToastContext.Provider>
-  );
-}
-
-export function useToast() {
-  const context = useContext(ToastContext);
-
-  if (!context) {
-    throw new Error("useToast must be used inside ToastProvider.");
-  }
-
-  return context;
-}
 
 export type ToastProps = HTMLAttributes<HTMLDivElement> & {
   variant?: ToastVariant;
   size?: ToastSize;
   tone?: ToastTone;
+  type?: ToastType;
 };
 
 const sizeStyles: Record<ToastSize, string> = {
@@ -101,7 +43,7 @@ const sizeStyles: Record<ToastSize, string> = {
 };
 
 export const Toast = /* @__PURE__ */ namedComponent("Toast", () => forwardRef<HTMLDivElement, ToastProps>(function Toast(
-  { variant = "solid", size = "md", tone = "yellow", className, ...props },
+  { variant = "solid", size = "md", tone, type, className, ...props },
   ref,
 ) {
   return (
@@ -110,11 +52,12 @@ export const Toast = /* @__PURE__ */ namedComponent("Toast", () => forwardRef<HT
       className={cn(
         "rounded-[var(--sw-radius-lg,0px)] border-[length:var(--sw-border-width)] border-[color:var(--sw-color-border,#000)] shadow-[calc(6px*var(--sw-shadow-scale,1))_calc(6px*var(--sw-shadow-scale,1))_0_var(--sw-color-shadow)]",
         sizeStyles[size],
-        variant === "solid" ? toneStyles[tone] : "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
+        variant === "solid" ? tone ? toneStyles[tone] : type ? semanticStyles[type] : toneStyles.yellow : "bg-[var(--sw-color-surface)] text-[color:var(--sw-color-ink)]",
         className,
       )}
       role="status"
-      {...swirskiAttrs("toast", { size, tone, variant })}
+      data-type={type}
+      {...swirskiAttrs("toast", { size, tone: tone ?? (type ? undefined : "yellow"), variant })}
       {...props}
     />
   );
@@ -188,7 +131,7 @@ export const ToastClose = /* @__PURE__ */ namedComponent("ToastClose", () => for
     return (
       <button
         ref={ref}
-        className={cn("ml-auto font-black uppercase underline", className)}
+        className={cn("ml-auto shrink-0 self-start font-black uppercase underline", focusVisibleStyles, className)}
         type="button"
         {...swirskiAttrs("toast-close", { size, tone, variant })}
         {...props}
@@ -197,7 +140,11 @@ export const ToastClose = /* @__PURE__ */ namedComponent("ToastClose", () => for
   },
 ));
 
+export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
+
 export type ToastViewportProps = {
+  position?: ToastPosition;
+  gap?: CSSProperties["gap"];
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
   variant?: ToastVariant;
   /** @deprecated This only sets a data attribute. Omit it for built-in styling, or use className or style to customize. */
@@ -206,40 +153,102 @@ export type ToastViewportProps = {
   tone?: ToastTone;
 } & HTMLAttributes<HTMLDivElement>;
 
+const safeLeft = "max(1rem, env(safe-area-inset-left))";
+const safeRight = "max(1rem, env(safe-area-inset-right))";
+const safeTop = "max(1rem, env(safe-area-inset-top))";
+const safeBottom = "max(1rem, env(safe-area-inset-bottom))";
+
+function ToastRow({ entry, fallback, variant, size, tone }: {
+  entry: ReturnType<typeof useToastState>["visible"][number];
+  fallback: number;
+  variant: ToastVariant;
+  size: ToastSize;
+  tone?: ToastTone;
+}) {
+  const { expire } = useToastState();
+  const { id, sequence, revision } = entry;
+  const { removeToast } = useToastActions();
+  const ref = useRef<HTMLDivElement>(null);
+  const previous = useRef<HTMLElement | null>(null);
+  const dismiss = useCallback(() => expire(id, sequence, revision), [expire, id, revision, sequence]);
+  const duration = entry.duration ?? (entry.timed && entry.type !== "loading" && !entry.action ? fallback : 0);
+  const pause = useToastTimer(duration, `${sequence}:${revision}`, dismiss);
+
+  useLayoutEffect(() => {
+    const node = ref.current;
+    return () => {
+      const target = previous.current;
+      if (node?.contains(node.ownerDocument.activeElement) && target?.isConnected && !target.closest("[inert]")) {
+        target.focus({ preventScroll: true });
+      }
+    };
+  }, []);
+
+  return <Toast ref={ref} role="group" aria-label="Notification" className="pointer-events-auto min-w-0 wrap-anywhere"
+    type={entry.type} tone={entry.tone ?? (entry.type ? undefined : tone)} variant={variant} size={size}
+    onPointerEnter={(event) => { if (event.pointerType !== "touch") pause("hover", true); }}
+    onPointerLeave={() => pause("hover", false)}
+    onFocus={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) previous.current = event.relatedTarget as HTMLElement | null;
+      pause("focus", true);
+    }}
+    onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) pause("focus", false); }}
+  >
+    <div className="flex items-start gap-3">
+      <div className="min-w-0">
+        <ToastTitle>{entry.title}</ToastTitle>
+        {entry.description != null && <ToastDescription>{entry.description}</ToastDescription>}
+        {entry.content}
+        {entry.action && <Button size="sm" tone="white" className="mt-2" onClick={() => {
+          entry.action?.onClick();
+          if (entry.action?.dismiss !== false) dismiss();
+        }}>{entry.action.label}</Button>}
+      </div>
+      <ToastClose aria-label="Dismiss notification" onClick={() => removeToast(id)}>Close</ToastClose>
+    </div>
+  </Toast>;
+}
+
+function announcement(entry: ReturnType<typeof useToastState>["visible"][number]) {
+  return entry.announcement ?? [entry.title, entry.description]
+    .filter((value) => typeof value === "string" || typeof value === "number").join(". ");
+}
+
 export const ToastViewport = /* @__PURE__ */ namedComponent("ToastViewport", () => forwardRef<HTMLDivElement, ToastViewportProps>(
   function ToastViewport(
-    { className, variant = "solid", size = "md", tone = "yellow", ...props },
+    { className, variant = "solid", size = "md", tone, position = "bottom-right", gap = 12, style, ...props },
     ref,
   ) {
-    const { toasts, removeToast } = useToast();
+    const { visible, duration } = useToastState();
     const portalRoot = usePortalRoot();
 
-    if (!portalRoot) {
-      return null;
-    }
+    if (!portalRoot) return null;
+    const [edge, side] = position.split("-");
+    const positionStyle: CSSProperties = {
+      [edge]: edge === "top" ? safeTop : safeBottom,
+      left: side === "left" ? safeLeft : side === "center" ? `calc((100% + ${safeLeft} - ${safeRight}) / 2)` : undefined,
+      right: side === "right" ? safeRight : undefined,
+      transform: side === "center" ? "translateX(-50%)" : undefined,
+      width: `min(20rem, calc(100% - ${safeLeft} - ${safeRight}))`,
+      maxHeight: `calc(100dvh - ${safeTop} - ${safeBottom})`,
+      gap,
+    };
 
     return createPortal(
       <div
         ref={ref}
-        className={cn("fixed bottom-4 right-4 z-50 grid w-80 gap-3", className)}
-        {...swirskiAttrs("toast-viewport", { size, tone, variant })}
+        className={cn("pointer-events-none fixed z-40 grid overflow-y-auto p-2", className)}
+        style={{ ...positionStyle, ...style }}
+        {...swirskiAttrs("toast-viewport", { size, tone: tone ?? "yellow", variant })}
         {...props}
       >
-        {toasts.map((toast) => (
-          <Toast key={toast.id} tone={toast.tone}>
-            <div className="flex gap-3">
-              <div>
-                <ToastTitle>{toast.title}</ToastTitle>
-                {toast.description && (
-                  <ToastDescription>{toast.description}</ToastDescription>
-                )}
-              </div>
-              <ToastClose onClick={() => removeToast(toast.id)}>
-                Close
-              </ToastClose>
-            </div>
-          </Toast>
-        ))}
+        <div className="sr-only" aria-live="polite" aria-relevant="additions text">
+          {visible.filter((entry) => entry.type !== "error").map((entry) => <div key={`${entry.sequence}:${entry.revision}`}>{announcement(entry)}</div>)}
+        </div>
+        <div className="sr-only" aria-live="assertive" aria-relevant="additions text">
+          {visible.filter((entry) => entry.type === "error").map((entry) => <div key={`${entry.sequence}:${entry.revision}`}>{announcement(entry)}</div>)}
+        </div>
+        {visible.map((entry) => <ToastRow key={entry.id} entry={entry} fallback={duration} variant={variant} size={size} tone={tone} />)}
       </div>,
       portalRoot,
     );

@@ -50,7 +50,7 @@
     { "name": "table", "category": "layout", "description": "Base data table.", "source": "packages/ui/src/components/table" },
     { "name": "tabs", "category": "interaction", "description": "Tabbed section primitive.", "source": "packages/ui/src/components/tabs", "dependencies": ["use-controllable-state"] },
     { "name": "tag-picker", "category": "forms", "description": "Searchable multi-value tag field with native form values.", "source": "packages/ui/src/components/tag-picker", "dependencies": ["button", "field", "use-controllable-state"] },
-    { "name": "toast", "category": "feedback", "description": "Toast provider and status messages.", "source": "packages/ui/src/components/toast", "dependencies": ["use-portal-root"] },
+    { "name": "toast", "category": "feedback", "description": "Queued status notifications with timing, actions and promise updates.", "source": "packages/ui/src/components/toast", "dependencies": ["button", "use-portal-root"] },
     { "name": "tooltip", "category": "interaction", "description": "Hover/focus label.", "source": "packages/ui/src/components/tooltip", "dependencies": ["use-portal-root"] },
     { "name": "typography", "category": "typography", "description": "Title and Text primitives.", "source": "packages/ui/src/components/typography" },
     { "name": "viewport-video", "category": "media", "description": "Viewport-aware video with reduced-motion-safe autoplay.", "source": "packages/ui/src/components/viewport-video", "dependencies": ["use-reduced-motion"] },
