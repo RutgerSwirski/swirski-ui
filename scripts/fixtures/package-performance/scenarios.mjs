@@ -18,6 +18,10 @@ export const scenarios = {
     imports: 'import { AspectRatio, Box, EmptyState, EmptyStateTitle, Flex, Inline, Spacer, Stack } from "@swirski/ui";',
     content: '<main><Box as="section" padding="md"><Stack><Flex direction={{ base: "column", sm: "row" }}><Inline><span>Projects</span></Inline><Spacer /><AspectRatio ratio={16 / 9}>Preview</AspectRatio></Flex><EmptyState><EmptyStateTitle>No projects</EmptyStateTitle></EmptyState></Stack></Box></main>',
   },
+  notifications: {
+    imports: 'import { ToastProvider, ToastViewport } from "@swirski/ui";',
+    content: '<main><ToastProvider maxVisible={2}><p>Notifications</p><ToastViewport position="top-center" /></ToastProvider></main>',
+  },
   complete: {
     imports: 'import * as ui from "@swirski/ui";',
     content: '<main><ui.SwirskiProvider><ui.Button>Save</ui.Button><output>{Object.keys(ui).sort().join(", ")}</output></ui.SwirskiProvider></main>',

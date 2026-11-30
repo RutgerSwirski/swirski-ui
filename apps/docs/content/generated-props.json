@@ -7555,52 +7555,11 @@
     },
     "toast": {
       "files": [
-        "packages/ui/src/web/components/toast/Toast.tsx"
+        "packages/ui/src/web/components/toast/Toast.tsx",
+        "packages/ui/src/web/components/toast/toast-state.tsx",
+        "packages/ui/src/web/components/toast/use-toast-timer.ts"
       ],
       "props": [
-        {
-          "name": "ToastProvider.children",
-          "prop": "children",
-          "component": "ToastProvider",
-          "sourceType": "ToastProviderProps",
-          "type": "ReactNode",
-          "required": true,
-          "description": "Generated from ToastProviderProps.",
-          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
-        },
-        {
-          "name": "ToastProvider.size",
-          "prop": "size",
-          "component": "ToastProvider",
-          "sourceType": "ToastProviderProps",
-          "type": "'sm' | 'md' | 'lg'",
-          "required": false,
-          "defaultValue": "\"md\"",
-          "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
-          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
-        },
-        {
-          "name": "ToastProvider.tone",
-          "prop": "tone",
-          "component": "ToastProvider",
-          "sourceType": "ToastProviderProps",
-          "type": "'blue' | 'yellow' | 'red' | 'white'",
-          "required": false,
-          "defaultValue": "\"yellow\"",
-          "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
-          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
-        },
-        {
-          "name": "ToastProvider.variant",
-          "prop": "variant",
-          "component": "ToastProvider",
-          "sourceType": "ToastProviderProps",
-          "type": "'solid' | 'outline'",
-          "required": false,
-          "defaultValue": "\"solid\"",
-          "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
-          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
-        },
         {
           "name": "Toast.size",
           "prop": "size",
@@ -7619,7 +7578,16 @@
           "sourceType": "ToastProps",
           "type": "'blue' | 'yellow' | 'red' | 'white'",
           "required": false,
-          "defaultValue": "\"yellow\"",
+          "description": "Generated from ToastProps.",
+          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
+        },
+        {
+          "name": "Toast.type",
+          "prop": "type",
+          "component": "Toast",
+          "sourceType": "ToastProps",
+          "type": "'loading' | 'success' | 'warning' | 'error' | 'info' | 'neutral'",
+          "required": false,
           "description": "Generated from ToastProps.",
           "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
         },
@@ -7734,6 +7702,28 @@
           "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
         },
         {
+          "name": "ToastViewport.gap",
+          "prop": "gap",
+          "component": "ToastViewport",
+          "sourceType": "ToastViewportProps",
+          "type": "CSSProperties['Gap']<string | number>",
+          "required": false,
+          "defaultValue": "12",
+          "description": "Generated from ToastViewportProps.",
+          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
+        },
+        {
+          "name": "ToastViewport.position",
+          "prop": "position",
+          "component": "ToastViewport",
+          "sourceType": "ToastViewportProps",
+          "type": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top-center' | 'bottom-center'",
+          "required": false,
+          "defaultValue": "\"bottom-right\"",
+          "description": "Generated from ToastViewportProps.",
+          "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
+        },
+        {
           "name": "ToastViewport.size",
           "prop": "size",
           "component": "ToastViewport",
@@ -7751,7 +7741,6 @@
           "sourceType": "ToastViewportProps",
           "type": "'blue' | 'yellow' | 'red' | 'white'",
           "required": false,
-          "defaultValue": "\"yellow\"",
           "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
           "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
         },
@@ -7765,6 +7754,79 @@
           "defaultValue": "\"solid\"",
           "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
           "sourceFile": "packages/ui/src/web/components/toast/Toast.tsx"
+        },
+        {
+          "name": "ToastProvider.children",
+          "prop": "children",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Generated from ToastProviderProps.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
+        },
+        {
+          "name": "ToastProvider.duration",
+          "prop": "duration",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "5000",
+          "description": "Default lifetime for semantic notifications, in milliseconds.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
+        },
+        {
+          "name": "ToastProvider.maxVisible",
+          "prop": "maxVisible",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": "Number of concurrent visible notifications.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
+        },
+        {
+          "name": "ToastProvider.order",
+          "prop": "order",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "'oldest-first' | 'newest-first'",
+          "required": false,
+          "defaultValue": "\"oldest-first\"",
+          "description": "Orders the visible notifications without changing FIFO queue admission.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
+        },
+        {
+          "name": "ToastProvider.size",
+          "prop": "size",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Deprecated. Set styles on ToastViewport instead.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
+        },
+        {
+          "name": "ToastProvider.tone",
+          "prop": "tone",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "'blue' | 'yellow' | 'red' | 'white'",
+          "required": false,
+          "description": "Deprecated. Set styles on ToastViewport instead.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
+        },
+        {
+          "name": "ToastProvider.variant",
+          "prop": "variant",
+          "component": "ToastProvider",
+          "sourceType": "ToastProviderProps",
+          "type": "'solid' | 'outline'",
+          "required": false,
+          "description": "Deprecated. Set styles on ToastViewport instead.",
+          "sourceFile": "packages/ui/src/web/components/toast/toast-state.tsx"
         }
       ]
     },

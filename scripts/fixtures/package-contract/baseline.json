@@ -194,7 +194,8 @@
       ["useReducedMotion"],
       ["useSwirskiCursor"],
       ["useSwirskiTheme"],
-      ["useToast"]
+      ["useToast"],
+      ["useToastActions"]
     ],
     "native": [
       ["Badge", "NativeBadge"],
@@ -688,11 +689,17 @@
       ["TitleTone", "type"],
       ["TitleVariant", "type"],
       ["Toast", "value"],
+      ["ToastAction", "type"],
+      ["ToastActions", "type"],
       ["ToastClose", "value"],
       ["ToastCloseProps", "type"],
       ["ToastDescription", "value"],
       ["ToastDescriptionProps", "type"],
+      ["ToastInput", "type"],
       ["ToastItem", "type"],
+      ["ToastMessage", "type"],
+      ["ToastPosition", "type"],
+      ["ToastPromiseMessages", "type"],
       ["ToastProps", "type"],
       ["ToastProvider", "value"],
       ["ToastProviderProps", "type"],
@@ -700,6 +707,7 @@
       ["ToastTitle", "value"],
       ["ToastTitleProps", "type"],
       ["ToastTone", "type"],
+      ["ToastType", "type"],
       ["ToastVariant", "type"],
       ["ToastViewport", "value"],
       ["ToastViewportProps", "type"],
@@ -742,7 +750,8 @@
       ["useReducedMotion", "value"],
       ["useSwirskiCursor", "value"],
       ["useSwirskiTheme", "value"],
-      ["useToast", "value"]
+      ["useToast", "value"],
+      ["useToastActions", "value"]
     ],
     "./native": [
       ["Badge", "value"],

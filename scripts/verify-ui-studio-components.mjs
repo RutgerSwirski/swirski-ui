@@ -134,6 +134,25 @@ export async function verifyStudioComponents(browser, url, engine) {
     await video.scrollIntoViewIfNeeded();
     await settleIntersection();
     assert.equal(await video.evaluate((node) => node.paused), true);
+    await page.setViewportSize({ width: 320, height: 800 });
+    const archive = page.getByRole("button", { name: "Archive project" });
+    await archive.press("Enter");
+    const viewport = page.locator('[data-swirski-component="toast-viewport"]');
+    const toast = viewport.getByRole("group", { name: "Notification" });
+    await toast.getByRole("heading", { name: "Project archived" }).waitFor();
+    assert.equal(await archive.evaluate((node) => document.activeElement === node), true);
+    const position = await viewport.boundingBox();
+    assert.ok(position.x >= 0 && position.x + position.width <= 320 && Math.abs(position.x + position.width / 2 - 160) < 1);
+    assert.equal(await viewport.evaluate((node) => node.closest("[data-swirski-color-scheme]")?.getAttribute("data-swirski-color-scheme")), "dark");
+    const action = toast.getByRole("button", { name: "Undo archive" });
+    await page.keyboard.press("Tab");
+    assert.equal(await action.evaluate((node) => document.activeElement === node), true);
+    await page.keyboard.press("Enter");
+    await toast.getByRole("heading", { name: "Project restored" }).waitFor();
+    assert.equal(await archive.evaluate((node) => document.activeElement === node), true);
+    await page.addScriptTag({ content: axe.source });
+    const notificationContrast = await page.evaluate(async () => (await window.axe.run('[data-swirski-component="toast-viewport"]', { runOnly: ["color-contrast", "button-name"] })).violations.map(({ id }) => id));
+    assert.deepEqual(notificationContrast, []);
     console.log(`${engine}: Studio component keyboard, media, and six preset/scheme checks passed.`);
   } finally {
     await page.close();

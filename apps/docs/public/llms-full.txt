@@ -619,31 +619,50 @@ Props:
 
 ### Toast
 
-Status messages for save states, confirmations and errors.
+Queued notifications for saves, uploads, confirmations and errors, with timed dismissal, actions and promise updates.
 
 Category: Feedback
 Docs: https://ui.swirski.dev/components/toast
 Registry: https://ui.swirski.dev/r/toast.json
 Source: `packages/ui/src/components/toast`
-Copy dependencies: `use-portal-root`
+Copy dependencies: `button`, `use-portal-root`
 
 Import:
 ```tsx
-import { Toast, ToastDescription, ToastTitle } from "@swirski/ui";
+import { ToastProvider, ToastViewport, useToastActions } from "@swirski/ui";
 ```
 
 Usage:
 ```tsx
-<Toast tone="yellow">
-  <ToastTitle>Saved</ToastTitle>
-  <ToastDescription>Your changes are live.</ToastDescription>
-</Toast>
+// Mount a viewport alongside your app.
+<ToastProvider duration={5000} maxVisible={3}>
+  <App />
+  <ToastViewport position="bottom-right" />
+</ToastProvider>
+
+// In a child component:
+const toast = useToastActions();
+toast.success({ title: "Settings saved", description: "Your changes are live." });
+```
+
+Composition:
+```txt
+// Keep an upload in the same notification through settlement.
+await toast.promise(uploadImage(), {
+  loading: "Uploading image",
+  success: (image) => `Uploaded ${image.name}`,
+  error: "Could not upload the image",
+});
+
+toast.success({ title: "Project archived", action: { label: "Undo", onClick: restoreProject } });
+toast.info({ title: "Persistent notice", duration: 0 });
+// Legacy addToast() remains persistent unless duration or type is supplied.
 ```
 
 Props:
 - `tone`: `"blue" | "yellow" | "red" | "white"` default "yellow" - Applies the toast color treatment.
-- `ToastProvider`: `{ children: ReactNode }` - Provider for managed toasts and useToast.
-- `useToast`: `() => ToastContextValue` - Adds and removes managed toasts.
+- `ToastProvider`: `ToastProviderProps` - Sets default duration, visible limit, and visual ordering. Queued notifications are promoted FIFO.
+- `useToast`: `() => ToastActions & { toasts: ToastItem[] }` - Reads all notifications and their actions. Use useToastActions for a stable action-only subscription.
 
 ## Forms & Controls
 
