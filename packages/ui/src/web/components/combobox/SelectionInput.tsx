@@ -68,7 +68,7 @@ export function SelectionInput({
   }, [all]);
   const labelFor = (value: string) => all.find((item) => item.value === value)?.label ?? labelCache.current.get(value) ?? value;
   const typed = search ?? query;
-  const shown = !open && !multiple && search === undefined ? (selection[0] === undefined ? "" : labelFor(selection[0])) : typed;
+  const shown = !open && !multiple ? (selection[0] === undefined ? "" : labelFor(selection[0])) : typed;
   const matches = (option: ComboboxOption) => filter === false || filter(option, typed);
   const limitReached = multiple && selectionLimit !== undefined && selection.length >= selectionLimit;
   const unavailable = (option: ComboboxOption) => option.disabled || (limitReached && !selection.includes(option.value));
@@ -82,6 +82,13 @@ export function SelectionInput({
     setHighlighted(undefined);
   };
   const close = () => { setOpened(false); setHighlighted(undefined); if (search === undefined) setQuery(initialSearch); };
+  useEffect(() => {
+    if (field.disabled || field.readOnly) {
+      setOpened(false);
+      setHighlighted(undefined);
+      if (search === undefined) setQuery(initialSearch);
+    }
+  }, [field.disabled, field.readOnly, initialSearch, search]);
   const floating = useFloatingPosition({ open: open && Boolean(portal), referenceRef: input, floatingRef: popup, matchReferenceWidth: true });
   useOverlayLayer({ open: open && Boolean(portal), rootRef: root, contentRef: popup, onEscape: () => {
     if (!composing.current) close();
@@ -107,7 +114,7 @@ export function SelectionInput({
   });
 
   function choose(option: ComboboxOption) {
-    if (unavailable(option)) return;
+    if (!open || loading || unavailable(option)) return;
     onSelection(multiple
       ? selection.includes(option.value) ? selection.filter((value) => value !== option.value) : [...selection, option.value]
       : [option.value]);
@@ -131,7 +138,7 @@ export function SelectionInput({
       const current = enabled.findIndex((option) => option.value === active);
       const next = event.key === "ArrowDown" ? Math.min(current + 1, enabled.length - 1) : current < 0 ? enabled.length - 1 : Math.max(current - 1, 0);
       setHighlighted(enabled[next]?.value);
-    } else if (event.key === "Enter" && open && active !== undefined) {
+    } else if (event.key === "Enter" && open) {
       event.preventDefault();
       const option = enabled.find((item) => item.value === active);
       if (option) choose(option);
@@ -151,6 +158,7 @@ export function SelectionInput({
       className="cursor-pointer break-words px-3 py-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-selected:font-black data-[active=true]:bg-[var(--sw-color-blue)] data-[active=true]:text-[var(--sw-color-on-blue)]"
       data-active={active === option.value}
       onPointerMove={() => { if (!unavailable(option)) setHighlighted(option.value); }}
+      onPointerDown={(event) => { if (event.isPrimary && event.button === 0) event.preventDefault(); }}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => choose(option)}>{option.label}</div>;
   }

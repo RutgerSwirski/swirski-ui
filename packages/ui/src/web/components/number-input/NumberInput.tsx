@@ -42,12 +42,18 @@ export const NumberInput = /* @__PURE__ */ forwardRef<HTMLInputElement, NumberIn
     const input = useRef<HTMLInputElement>(null);
     const mergedRef = useMemo(() => composeRefs(input, ref), [ref]);
     const [initial] = useState(defaultValue);
+    const controlled = value !== undefined;
     const [number, setNumber] = useControllableState({ value, defaultValue: initial, onChange: onValueChange });
     const [draft, setDraft] = useState<string | null>(null);
-    const text = draft ?? display(number);
+    // Keep spellings such as "0." only while they represent the owner's value.
+    // Drop rejected or superseded drafts before committing the DOM value.
+    const compatible = draft === null || parse(draft) === number;
+    if (!compatible || (field.readOnly && draft !== null)) setDraft(null);
+    const text = compatible && !field.readOnly && draft !== null ? draft : display(number);
     const increment = typeof step === "number" && Number.isFinite(step) && step > 0 ? step : 1;
     const parsed = parse(text);
     const editable = !field.disabled && !field.readOnly;
+    const invalidDraft = text !== "" && parsed === null;
     const incrementFrom = (direction: 1 | -1) => {
       const current = parsed ?? min ?? 0;
       const base = min ?? 0;
@@ -87,15 +93,15 @@ export const NumberInput = /* @__PURE__ */ forwardRef<HTMLInputElement, NumberIn
       let subscribed = true;
       const reset = (event: Event) => queueMicrotask(() => {
         if (!subscribed || event.defaultPrevented) return;
-        if (value === undefined) setNumber(initial);
+        if (!controlled) setNumber(initial);
         setDraft(null);
       });
       owner?.addEventListener("reset", reset);
       return () => { subscribed = false; owner?.removeEventListener("reset", reset); };
-    }, [form, initial, setNumber, value]);
+    }, [form, initial, setNumber, controlled]);
 
     return <div {...swirskiAttrs("number-input")} className="flex items-center gap-2">
-      <Input {...props} ref={mergedRef} form={form} inputMode="decimal" value={text}
+      <Input {...props} name={invalidDraft ? undefined : props.name} ref={mergedRef} form={form} inputMode="decimal" value={text}
         disabled={field.disabled} required={field.required} readOnly={field.readOnly}
         onChange={(event) => {
           onChange?.(event);
@@ -104,7 +110,7 @@ export const NumberInput = /* @__PURE__ */ forwardRef<HTMLInputElement, NumberIn
           setNumber(parse(next));
         }}
         onFocus={onFocus}
-        onBlur={(event) => { if (value !== undefined) setDraft(null); onBlur?.(event); }}
+        onBlur={(event) => { if (value !== undefined && !invalidDraft) setDraft(null); onBlur?.(event); }}
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (!steppers || event.defaultPrevented || !editable || event.nativeEvent.isComposing) return;

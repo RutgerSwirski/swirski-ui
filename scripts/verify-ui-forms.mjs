@@ -110,7 +110,89 @@ export async function verifyForms(browser, url) {
     assert.equal(await weight.inputValue(), "-0.3");
     await saveAdvanced.click();
     await page.locator("[data-advanced-receipt]").getByText('{"material":"pro","finishes":["pro"],"weight":-0.3}').waitFor();
+
+    await weight.fill("-0.30");
+    await role("button", "Set weight to two").click();
+    await focused(weight);
+    assert.equal(await weight.inputValue(), "2");
+    await weight.fill("2.");
+    await role("button", "Reset advanced order").click();
+    await focused(weight);
+    assert.equal(await weight.inputValue(), "0");
+
+    await verifyControlledFields(page);
+    const touch = await browser.newPage({ hasTouch: true });
+    try {
+      await touch.goto(`${url}?forms`);
+      const combo = touch.getByRole("combobox", { name: "Controlled choice" });
+      await combo.tap();
+      await touch.getByRole("option", { name: "Pro" }).tap();
+      assert.equal(await combo.inputValue(), "Pro");
+      assert.equal(await combo.getAttribute("aria-expanded"), "false");
+      await touch.getByRole("button", { name: "Submit controlled fields" }).tap();
+      await touch.locator("[data-controlled-receipt]").getByText('{"choice":"pro","number":"0"}').waitFor();
+    } finally {
+      await touch.close();
+    }
   } finally {
     await page.close();
   }
+}
+
+async function verifyControlledFields(page) {
+  const combo = page.getByRole("combobox", { name: "Controlled choice" });
+  const number = page.getByRole("textbox", { name: "Controlled number" });
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  const receipt = page.locator("[data-controlled-receipt]");
+  await button("Submit controlled fields").click();
+  assert.equal(await combo.evaluate((node) => node === document.activeElement && !node.validity.valid), true);
+  await combo.click();
+  await combo.press("Enter");
+  assert.equal(await receipt.textContent(), "");
+  const disabled = page.getByRole("option", { name: "Unavailable choice" });
+  assert.equal(await disabled.getAttribute("aria-disabled"), "true");
+  // Dispatch activation on the disabled option to test the component guard as well as ARIA.
+  await disabled.dispatchEvent("click");
+  assert.equal(await combo.getAttribute("aria-expanded"), "true");
+  await page.getByRole("option", { name: "Basic", exact: true }).click();
+  assert.equal(await combo.inputValue(), "Basic");
+  assert.equal(await combo.evaluate((node) => node === document.activeElement), true);
+  await combo.click();
+  await combo.press("ArrowDown");
+  await button("Options replace").click();
+  assert.equal(await combo.getAttribute("aria-activedescendant"), null);
+  assert.equal(await page.getByRole("option", { name: "Replacement" }).count(), 1);
+  await button("Options loading").click();
+  await page.getByText("Loading options", { exact: true }).waitFor();
+  await combo.press("Enter");
+  assert.equal(await receipt.textContent(), "");
+  await button("Options readonly").click();
+  assert.equal(await combo.inputValue(), "Basic");
+  assert.equal(await combo.getAttribute("aria-expanded"), "false");
+  await button("Options ready").click();
+  assert.equal(await combo.getAttribute("aria-expanded"), "false");
+  await combo.click();
+  await button("Options disabled").click();
+  assert.equal(await combo.getAttribute("aria-expanded"), "false");
+  await button("Options ready").click();
+  assert.equal(await combo.getAttribute("aria-expanded"), "false");
+  await number.fill("5");
+  assert.equal(await number.inputValue(), "0");
+  await number.press("ArrowUp");
+  assert.equal(await number.inputValue(), "0");
+  await number.press("Enter");
+  await receipt.getByText('{"choice":"basic","number":"0"}').waitFor();
+  await number.fill("0.");
+  assert.equal(await number.inputValue(), "0.");
+  await button("Replace number").click();
+  assert.equal(await number.inputValue(), "2");
+  await number.press("Enter");
+  await receipt.getByText('{"choice":"basic","number":"2"}').waitFor();
+  await button("Reset controlled number").click();
+  assert.equal(await number.inputValue(), "0");
+  await number.fill("-");
+  assert.equal(await number.inputValue(), "-");
+  await number.press("Enter");
+  assert.equal(await number.evaluate((node) => !node.validity.valid), true);
+  assert.equal(await receipt.textContent(), '{"choice":"basic","number":"2"}');
 }

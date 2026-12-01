@@ -19,7 +19,7 @@ type AdvancedValues = z.infer<typeof advancedSchema>;
 
 function AdvancedForm() {
   const [receipt, setReceipt] = useState("");
-  const { control, handleSubmit } = useForm<AdvancedValues>({
+  const { control, handleSubmit, reset, setValue } = useForm<AdvancedValues>({
     resolver: zodResolver(advancedSchema),
     defaultValues: { material: null, finishes: [], weight: null },
   });
@@ -40,7 +40,36 @@ function AdvancedForm() {
         {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
       </Field>} />
     <Button type="submit">Save advanced order</Button>
+    <Button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => setValue("weight", 2)}>Set weight to two</Button>
+    <Button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => reset({ material: null, finishes: [], weight: 0 })}>Reset advanced order</Button>
     <output data-advanced-receipt>{receipt}</output>
+  </form>;
+}
+
+function ControlledControls() {
+  const [number, setNumber] = useState<number | null>(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [mode, setMode] = useState("ready");
+  const [receipt, setReceipt] = useState("");
+  return <form aria-label="Controlled fields" onSubmit={(event) => {
+    event.preventDefault();
+    setReceipt(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
+  }}>
+    <Combobox aria-label="Controlled choice" name="choice" value={selected} onValueChange={setSelected}
+      search={query} onSearchChange={setQuery} required
+      options={mode === "replace" ? [{ value: "next", label: "Replacement" }] :
+        [...plans, { value: "unavailable", label: "Unavailable choice", disabled: true }]}
+      loading={mode === "loading"} disabled={mode === "disabled"} readOnly={mode === "readonly"} />
+    <NumberInput aria-label="Controlled number" name="number" value={number}
+      onValueChange={(next) => { if (next === 0 || next === null) setNumber(next); }} steppers />
+    {["ready", "replace", "loading", "disabled", "readonly"].map((item) =>
+      <Button key={item} type="button" onMouseDown={(event) => event.preventDefault()}
+        onClick={() => setMode(item)}>Options {item}</Button>)}
+    <Button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => setNumber(2)}>Replace number</Button>
+    <Button type="reset" onMouseDown={(event) => event.preventDefault()} onClick={() => setNumber(0)}>Reset controlled number</Button>
+    <Button type="submit">Submit controlled fields</Button>
+    <output data-controlled-receipt>{receipt}</output>
   </form>;
 }
 const schema = z.object({
@@ -134,6 +163,7 @@ export function FormProbe() {
         </Field>
         <AccountForm />
         <AdvancedForm />
+        <ControlledControls />
       </main>
     </SwirskiProvider>
   );

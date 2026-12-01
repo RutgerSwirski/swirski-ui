@@ -101,3 +101,57 @@ it("preserves intermediate decimals, steps without floating point artifacts and 
   await act(async () => form.reset());
   expect(input).toHaveValue("-0.2");
 });
+
+it("reconciles controlled number drafts against the owner before reading form data", async () => {
+  const proposal = vi.fn();
+  const fixture = (value: number | null) => <form aria-label="Controlled weight">
+    <NumberInput aria-label="Weight" name="weight" value={value} onValueChange={proposal} step={0.1} steppers />
+  </form>;
+  const { rerender } = render(fixture(0));
+  const input = screen.getByRole<HTMLInputElement>("textbox");
+  const form = screen.getByRole<HTMLFormElement>("form");
+  input.focus();
+  fireEvent.change(input, { target: { value: "0." } });
+  expect(new FormData(form).get("weight")).toBe("0.");
+  fireEvent.change(input, { target: { value: "0.4" } });
+  expect(proposal).toHaveBeenLastCalledWith(0.4);
+  expect(input).toHaveValue("0");
+  expect(new FormData(form).get("weight")).toBe("0");
+  fireEvent.keyDown(input, { key: "ArrowUp" });
+  expect(proposal).toHaveBeenLastCalledWith(0.1);
+  expect(input).toHaveValue("0");
+  fireEvent.change(input, { target: { value: "0." } });
+  rerender(fixture(2));
+  expect(input).toHaveValue("2");
+  expect(new FormData(form).get("weight")).toBe("2");
+  rerender(fixture(0));
+  expect(input).toHaveValue("0");
+  fireEvent.change(input, { target: { value: "0." } });
+  await act(async () => form.reset());
+  expect(input).toHaveValue("0");
+  rerender(fixture(null));
+  fireEvent.change(input, { target: { value: "-" } });
+  expect(input).toHaveValue("-");
+  expect(form.checkValidity()).toBe(false);
+  expect(new FormData(form).has("weight")).toBe(false);
+});
+
+it("shows the selected label when controlled search closes, including during option replacement", () => {
+  const request = vi.fn();
+  const fixture = (value: string, search: string, collection = options) => <Combobox
+    aria-label="Material" options={collection} value={value} search={search}
+    onSearchChange={request} filter={false} />;
+  const { rerender } = render(fixture("cotton", ""));
+  const input = screen.getByRole<HTMLInputElement>("combobox");
+  expect(input).toHaveValue("Cotton");
+  fireEvent.click(input);
+  expect(input).toHaveValue("");
+  fireEvent.change(input, { target: { value: "q" } });
+  expect(request).toHaveBeenLastCalledWith("q");
+  expect(input).toHaveValue("");
+  fireEvent.keyDown(input, { key: "ArrowUp" });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(request).toHaveBeenLastCalledWith("");
+  rerender(fixture("wool", "old query", []));
+  expect(input).toHaveValue("Wool");
+});
