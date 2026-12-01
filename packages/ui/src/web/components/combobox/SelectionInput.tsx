@@ -158,7 +158,7 @@ export function SelectionInput({
       className="cursor-pointer break-words px-3 py-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-selected:font-black data-[active=true]:bg-[var(--sw-color-blue)] data-[active=true]:text-[var(--sw-color-on-blue)]"
       data-active={active === option.value}
       onPointerMove={() => { if (!unavailable(option)) setHighlighted(option.value); }}
-      onPointerDown={(event) => { if (event.isPrimary && event.button === 0) event.preventDefault(); }}
+      // Keep input focus without suppressing the compatibility click from a touch tap.
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => choose(option)}>{option.label}</div>;
   }
