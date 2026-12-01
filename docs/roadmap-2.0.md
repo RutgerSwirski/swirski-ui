@@ -10,7 +10,7 @@ Finish PR #70 and preserve the existing `Select`, `FilterBar` and `Pagination` c
 
 ## Phase 2: editorial and commercial primitives
 
-On `feat/editorial-commerce-primitives`, add server-compatible `TextLink`, `Section`, `Figure` and `FigureCaption`; extend Card, Skeleton and KeyValueList for real Studio editorial and commerce presentation needs. Preserve existing defaults and APIs, reuse current layout and media primitives, and keep pricing, inventory and other application business rules outside the package.
+Completed in [PR #71](https://github.com/RutgerSwirski/swirski-ui/pull/71), merged on December 1, 2026 at `7cc1384`. Phase 2 added server-compatible `TextLink`, `Section`, `Figure` and `FigureCaption` and extended Card, Skeleton and KeyValueList for Studio editorial and commerce needs. See the [editorial guide](editorial-commerce.md) and [performance measurements](package-performance.md#phase-2-editorial-measurements).
 
 ## Phase 3: essential advanced forms
 
