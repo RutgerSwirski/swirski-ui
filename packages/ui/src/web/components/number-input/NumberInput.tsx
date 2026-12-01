@@ -29,11 +29,10 @@ function decimalPlaces(value: number) {
   return Math.max(0, (mantissa.split(".")[1]?.length ?? 0) - Number(exponent));
 }
 
-const decimalFormat = new Intl.NumberFormat("en-US", { useGrouping: false, maximumSignificantDigits: 17 });
 function display(value: number | null) {
   if (value === null || !Number.isFinite(value)) return "";
   const text = String(value);
-  return text.includes("e") ? decimalFormat.format(value) : text;
+  return text.includes("e") ? value.toLocaleString("en-US", { useGrouping: false, maximumSignificantDigits: 17 }) : text;
 }
 
 export const NumberInput = /* @__PURE__ */ forwardRef<HTMLInputElement, NumberInputProps>(
@@ -102,8 +101,7 @@ export const NumberInput = /* @__PURE__ */ forwardRef<HTMLInputElement, NumberIn
           onChange?.(event);
           const next = event.currentTarget.value;
           setDraft(next);
-          const parsed = parse(next);
-          if (parsed !== null || next === "") setNumber(parsed);
+          setNumber(parse(next));
         }}
         onFocus={onFocus}
         onBlur={(event) => { if (value !== undefined) setDraft(null); onBlur?.(event); }}
