@@ -143,6 +143,8 @@ async function verifyControlledFields(page) {
   const combo = page.getByRole("combobox", { name: "Controlled choice" });
   const number = page.getByRole("textbox", { name: "Controlled number" });
   const button = (name) => page.getByRole("button", { name, exact: true });
+  // Change application state without an outside pointer-down closing the popup first.
+  const setOptions = (mode) => button(`Options ${mode}`).dispatchEvent("click");
   const receipt = page.locator("[data-controlled-receipt]");
   await button("Submit controlled fields").click();
   assert.equal(await combo.evaluate((node) => node === document.activeElement && !node.validity.valid), true);
@@ -159,22 +161,23 @@ async function verifyControlledFields(page) {
   assert.equal(await combo.evaluate((node) => node === document.activeElement), true);
   await combo.click();
   await combo.press("ArrowDown");
-  await button("Options replace").click();
+  await setOptions("replace");
+  await page.getByRole("option", { name: "Replacement" }).waitFor();
   assert.equal(await combo.getAttribute("aria-activedescendant"), null);
   assert.equal(await page.getByRole("option", { name: "Replacement" }).count(), 1);
-  await button("Options loading").click();
+  await setOptions("loading");
   await page.getByText("Loading options", { exact: true }).waitFor();
   await combo.press("Enter");
   assert.equal(await receipt.textContent(), "");
-  await button("Options readonly").click();
+  await setOptions("readonly");
   assert.equal(await combo.inputValue(), "Basic");
   assert.equal(await combo.getAttribute("aria-expanded"), "false");
-  await button("Options ready").click();
+  await setOptions("ready");
   assert.equal(await combo.getAttribute("aria-expanded"), "false");
   await combo.click();
-  await button("Options disabled").click();
+  await setOptions("disabled");
   assert.equal(await combo.getAttribute("aria-expanded"), "false");
-  await button("Options ready").click();
+  await setOptions("ready");
   assert.equal(await combo.getAttribute("aria-expanded"), "false");
   await number.fill("5");
   assert.equal(await number.inputValue(), "0");
