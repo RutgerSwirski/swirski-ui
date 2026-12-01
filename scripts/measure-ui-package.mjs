@@ -224,6 +224,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         flex: bundle.includes("--sw-flex-direction-base"),
         notifications: bundle.includes("Dismiss notification"),
         catalogue: bundle.includes("native-select"),
+        advancedForms: bundle.includes("selection-popup") || bundle.includes("Decrease value"),
       },
     };
   }
@@ -301,6 +302,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       assert.equal(scenario.markers.flex, includesAll || name === "layout", `Vite ${name} Flex retention`);
       assert.equal(scenario.markers.notifications, includesAll || name === "notifications", `Vite ${name} notification retention`);
       assert.equal(scenario.markers.catalogue, includesAll || name === "catalogue", `Vite ${name} catalogue retention`);
+      assert.equal(scenario.markers.advancedForms, includesAll || name === "advancedForms", `Vite ${name} advanced form retention`);
     }
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);

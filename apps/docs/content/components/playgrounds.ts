@@ -106,6 +106,9 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   "text-link": textLinkPlayground,
   "section": sectionPlayground,
   "figure": figurePlayground,
+  "combobox": comboboxPlayground,
+  "multi-select": multiSelectPlayground,
+  "number-input": numberInputPlayground,
   skeleton: skeletonPlayground,
   "radio-group": radioGroupPlayground,
   slider: sliderPlayground,
@@ -129,3 +132,6 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
 import { textLinkPlayground } from "./text-link/playground";
 import { sectionPlayground } from "./section/playground";
 import { figurePlayground } from "./figure/playground";
+import { comboboxPlayground } from "./combobox/playground";
+import { multiSelectPlayground } from "./multi-select/playground";
+import { numberInputPlayground } from "./number-input/playground";

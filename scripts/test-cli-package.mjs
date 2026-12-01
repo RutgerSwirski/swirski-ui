@@ -35,10 +35,14 @@ try {
   assert(!existsSync(output));
   run("add", "stack");
   run("add", "inline", "box", "spacer", "aspect-ratio", "icon-button", "empty-state");
+  run("add", "multi-select", "number-input");
   assert.match(run("add", "button", "tabs", "dialog", "theme-toggle", "field", "checkbox", "radio-group", "select", "slider"), /Consumer dependencies: npm install/);
 
   for (const file of [
     "components/button/Button.tsx",
+    "components/combobox/SelectionInput.tsx",
+    "components/multi-select/MultiSelect.tsx",
+    "components/number-input/NumberInput.tsx",
     "components/tabs/Tabs.tsx",
     "components/dialog/DialogContent.tsx",
     "components/flex/Flex.tsx",

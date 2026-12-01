@@ -94,6 +94,9 @@ export const componentDocs: ComponentDoc[] = [
   textLinkComponentDoc,
   sectionComponentDoc,
   figureComponentDoc,
+  comboboxComponentDoc,
+  multiSelectComponentDoc,
+  numberInputComponentDoc,
   skeletonComponentDoc,
   radioGroupComponentDoc,
   sliderComponentDoc,
@@ -118,3 +121,6 @@ export const componentDocs: ComponentDoc[] = [
 import { textLinkComponentDoc } from "./text-link/component";
 import { sectionComponentDoc } from "./section/component";
 import { figureComponentDoc } from "./figure/component";
+import { comboboxComponentDoc } from "./combobox/component";
+import { multiSelectComponentDoc } from "./multi-select/component";
+import { numberInputComponentDoc } from "./number-input/component";

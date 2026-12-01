@@ -7261,6 +7261,579 @@
         }
       ]
     },
+    "combobox": {
+      "files": [
+        "packages/ui/src/web/components/combobox/Combobox.tsx",
+        "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+      ],
+      "props": [
+        {
+          "name": "Combobox.clearable",
+          "prop": "clearable",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.defaultSearch",
+          "prop": "defaultSearch",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.defaultValue",
+          "prop": "defaultValue",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.emptyText",
+          "prop": "emptyText",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.filter",
+          "prop": "filter",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "false | ((option: ComboboxOption, search: string) => boolean)",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.loading",
+          "prop": "loading",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.loadingText",
+          "prop": "loadingText",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.onSearchChange",
+          "prop": "onSearchChange",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "((search: string) => void)",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.onValueChange",
+          "prop": "onValueChange",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "((value: string | null) => void)",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.options",
+          "prop": "options",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "readonly (ComboboxOption | ComboboxGroup)[]",
+          "required": true,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.search",
+          "prop": "search",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.size",
+          "prop": "size",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Visual input height and padding. Defaults to md.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.tone",
+          "prop": "tone",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "'default' | 'danger'",
+          "required": false,
+          "description": "Border treatment. Use danger for error styling and aria-invalid for validation semantics.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.value",
+          "prop": "value",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "string | null",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "Combobox.variant",
+          "prop": "variant",
+          "component": "Combobox",
+          "sourceType": "ComboboxProps",
+          "type": "'default' | 'filled'",
+          "required": false,
+          "description": "Generated from ComboboxProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/Combobox.tsx"
+        },
+        {
+          "name": "SelectionInput.clearable",
+          "prop": "clearable",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.defaultSearch",
+          "prop": "defaultSearch",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.emptyText",
+          "prop": "emptyText",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No options\"",
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.filter",
+          "prop": "filter",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "false | ((option: ComboboxOption, search: string) => boolean)",
+          "required": false,
+          "defaultValue": "defaultFilter",
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.loading",
+          "prop": "loading",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.loadingText",
+          "prop": "loadingText",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Loading options\"",
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.onSearchChange",
+          "prop": "onSearchChange",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "((search: string) => void)",
+          "required": false,
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.options",
+          "prop": "options",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "readonly (ComboboxOption | ComboboxGroup)[]",
+          "required": true,
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.search",
+          "prop": "search",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.size",
+          "prop": "size",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Visual input height and padding. Defaults to md.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.tone",
+          "prop": "tone",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "'default' | 'danger'",
+          "required": false,
+          "description": "Border treatment. Use danger for error styling and aria-invalid for validation semantics.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        },
+        {
+          "name": "SelectionInput.variant",
+          "prop": "variant",
+          "component": "SelectionInput",
+          "sourceType": "SelectionInputProps",
+          "type": "'default' | 'filled'",
+          "required": false,
+          "description": "Generated from SelectionInputProps.",
+          "sourceFile": "packages/ui/src/web/components/combobox/SelectionInput.tsx"
+        }
+      ]
+    },
+    "multi-select": {
+      "files": [
+        "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+      ],
+      "props": [
+        {
+          "name": "clearable",
+          "prop": "clearable",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "defaultSearch",
+          "prop": "defaultSearch",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "defaultValue",
+          "prop": "defaultValue",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "readonly string[]",
+          "required": false,
+          "defaultValue": "empty",
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "emptyText",
+          "prop": "emptyText",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "filter",
+          "prop": "filter",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "false | ((option: ComboboxOption, search: string) => boolean)",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "loading",
+          "prop": "loading",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "loadingText",
+          "prop": "loadingText",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "onSearchChange",
+          "prop": "onSearchChange",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "((search: string) => void)",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "onValueChange",
+          "prop": "onValueChange",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "((value: readonly string[]) => void)",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "options",
+          "prop": "options",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "readonly (ComboboxOption | ComboboxGroup)[]",
+          "required": true,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "search",
+          "prop": "search",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "selectionLimit",
+          "prop": "selectionLimit",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Visual input height and padding. Defaults to md.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "'default' | 'danger'",
+          "required": false,
+          "description": "Border treatment. Use danger for error styling and aria-invalid for validation semantics.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "value",
+          "prop": "value",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "MultiSelect",
+          "sourceType": "MultiSelectProps",
+          "type": "'default' | 'filled'",
+          "required": false,
+          "description": "Generated from MultiSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/multi-select/MultiSelect.tsx"
+        }
+      ]
+    },
+    "number-input": {
+      "files": [
+        "packages/ui/src/web/components/number-input/NumberInput.tsx"
+      ],
+      "props": [
+        {
+          "name": "defaultValue",
+          "prop": "defaultValue",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "number | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "max",
+          "prop": "max",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "min",
+          "prop": "min",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "onValueChange",
+          "prop": "onValueChange",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "((value: number | null) => void)",
+          "required": false,
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "precision",
+          "prop": "precision",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "number",
+          "required": false,
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Visual input height and padding. Defaults to md.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "step",
+          "prop": "step",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "number | 'any'",
+          "required": false,
+          "defaultValue": "\"any\"",
+          "description": "Increment size. Use \"any\" for unrestricted precision and a stepper increment of one.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "steppers",
+          "prop": "steppers",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "'default' | 'danger'",
+          "required": false,
+          "description": "Border treatment. Use danger for error styling and aria-invalid for validation semantics.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "value",
+          "prop": "value",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "number | null",
+          "required": false,
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "NumberInput",
+          "sourceType": "NumberInputProps",
+          "type": "'default' | 'filled'",
+          "required": false,
+          "description": "Generated from NumberInputProps.",
+          "sourceFile": "packages/ui/src/web/components/number-input/NumberInput.tsx"
+        }
+      ]
+    },
     "skeleton": {
       "files": [
         "packages/ui/src/web/components/skeleton/Skeleton.tsx"

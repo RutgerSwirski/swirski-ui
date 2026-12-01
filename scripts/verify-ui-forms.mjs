@@ -88,6 +88,28 @@ export async function verifyForms(browser, url) {
     await save.click();
     await save.and(page.locator('[aria-busy="true"]:disabled')).waitFor();
     await page.locator("[data-account-receipt]").getByText('{"email":"account@example.com","plan":"basic"}').waitFor();
+
+    const material = role("combobox", "Order material");
+    const finishes = role("combobox", "Order finishes");
+    const weight = role("textbox", "Order weight");
+    const saveAdvanced = role("button", "Save advanced order");
+    await saveAdvanced.click();
+    await focused(material);
+    await page.getByText("Choose a material", { exact: true }).waitFor();
+    await material.fill("pro");
+    await material.press("ArrowDown");
+    await material.press("Enter");
+    await finishes.press("ArrowDown");
+    await finishes.press("Enter");
+    await finishes.press("ArrowUp");
+    await finishes.press("Enter");
+    await role("button", "Remove Basic").click();
+    await focused(finishes);
+    await weight.fill("-0.4");
+    await weight.press("ArrowUp");
+    assert.equal(await weight.inputValue(), "-0.3");
+    await saveAdvanced.click();
+    await page.locator("[data-advanced-receipt]").getByText('{"material":"pro","finishes":["pro"],"weight":-0.3}').waitFor();
   } finally {
     await page.close();
   }

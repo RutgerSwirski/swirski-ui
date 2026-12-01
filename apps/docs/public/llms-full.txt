@@ -747,6 +747,26 @@ Props:
 - `disabled`: `boolean` default false - Disables interaction and dims the wrapper.
 - `...inputProps`: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` - Forwarded to the native checkbox input.
 
+### Combobox
+
+Arrow keys move through enabled choices, Enter selects and Escape closes the list. Use filter={false} with application-filtered asynchronous options.
+
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/combobox
+Registry: https://ui.swirski.dev/r/combobox.json
+Source: `packages/ui/src/components/combobox`
+Copy dependencies: `field`, `button`, `use-controllable-state`
+
+Import:
+```tsx
+import { Combobox } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Combobox aria-label="Material" name="material" options={[{ value: "linen", label: "Linen" }, { value: "wool", label: "Wool" }]} clearable />
+```
+
 ### Field
 
 A shared field that connects labels, descriptions, errors and native form controls.
@@ -860,6 +880,46 @@ Props:
 - `value / defaultValue`: `MediaUploadItem[]` - Controlled or initial items. Keep each accepted proposal’s id and File when updating value. Rejected proposals do not allocate previews or start uploads.
 - `maxFiles / maxSize`: `number` - Client-side selection limits.
 - `disabled`: `boolean` - Blocks selection, drop, retry, removal and ordering. Disabled fields omit their URLs from form data. Uploads already running may finish.
+
+### MultiSelect
+
+Arrow keys move through choices and Enter toggles the active choice. Tab to remove a token or clear all. Each selected value is submitted under the same name.
+
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/multi-select
+Registry: https://ui.swirski.dev/r/multi-select.json
+Source: `packages/ui/src/components/multi-select`
+Copy dependencies: `combobox`
+
+Import:
+```tsx
+import { MultiSelect } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<MultiSelect aria-label="Materials" name="materials" options={[{ value: "linen", label: "Linen" }, { value: "wool", label: "Wool" }]} clearable selectionLimit={2} />
+```
+
+### NumberInput
+
+Enter a decimal with a period and optional sign. With steppers enabled, Arrow Up and Arrow Down step the value. Comma decimals, grouping separators and scientific notation are unsupported.
+
+Category: Forms & Controls
+Docs: https://ui.swirski.dev/components/number-input
+Registry: https://ui.swirski.dev/r/number-input.json
+Source: `packages/ui/src/components/number-input`
+Copy dependencies: `field`, `button`, `use-controllable-state`
+
+Import:
+```tsx
+import { NumberInput } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<NumberInput aria-label="Weight in kilograms" name="weight" min={-10} max={10} step={0.1} precision={1} steppers />
+```
 
 ### RadioGroup
 
