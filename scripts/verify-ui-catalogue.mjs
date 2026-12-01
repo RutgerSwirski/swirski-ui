@@ -27,6 +27,7 @@ export async function verifyCatalogue(browser, url, engine) {
         assert.equal(await page.getByLabel("Category").inputValue(), "bags");
       }
       await page.getByRole("button", { name: "Apply filters" }).click();
+      await page.waitForURL((destination) => destination.searchParams.get("q") === "bag");
       await page.getByText("Canvas field bag", { exact: true }).waitFor();
       assert.deepEqual([...new URL(page.url()).searchParams], [
         ["q", "bag"], ["category", "bags"], ["collection", "workshop"], ["sort", "price"],
