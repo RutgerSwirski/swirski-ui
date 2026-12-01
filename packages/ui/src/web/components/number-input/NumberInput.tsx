@@ -110,7 +110,10 @@ export const NumberInput = /* @__PURE__ */ forwardRef<HTMLInputElement, NumberIn
           setNumber(parse(next));
         }}
         onFocus={onFocus}
-        onBlur={(event) => { if (value !== undefined && !invalidDraft) setDraft(null); onBlur?.(event); }}
+        onBlur={(event) => {
+          if (controlled && event.currentTarget.validity.valid) setDraft(null);
+          onBlur?.(event);
+        }}
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (!steppers || event.defaultPrevented || !editable || event.nativeEvent.isComposing) return;

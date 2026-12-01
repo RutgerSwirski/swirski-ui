@@ -136,6 +136,15 @@ it("reconciles controlled number drafts against the owner before reading form da
   expect(new FormData(form).has("weight")).toBe(false);
 });
 
+it("keeps a controlled draft that fails precision validation visible on blur", () => {
+  render(<NumberInput aria-label="Precise weight" value={1} precision={1} />);
+  const input = screen.getByRole<HTMLInputElement>("textbox");
+  fireEvent.change(input, { target: { value: "1.00" } });
+  fireEvent.blur(input);
+  expect(input).toHaveValue("1.00");
+  expect(input.validationMessage).toBe("Use at most 1 decimal places.");
+});
+
 it("shows the selected label when controlled search closes, including during option replacement", () => {
   const request = vi.fn();
   const fixture = (value: string, search: string, collection = options) => <Combobox
