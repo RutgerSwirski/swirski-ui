@@ -25,3 +25,13 @@ The catalogue form keeps the same native select before and after hydration. Prog
 | Editorial links, sections, product cards, and captions | Follow-up for TextLink, Section, editorial Card, and Figure |
 | Loading placeholders | Follow-up for Skeleton variants |
 | Measurements and checkout totals | Follow-up for dense KeyValueList presentation |
+
+## Package verification
+
+The packed Next.js catalogue controls render a real select, disclosure and links in the initial response. A dedicated route imports just the new primitives and adds zero client JavaScript above the Next.js control. The full example separately uses Next Link and existing client-boundary Button and Card components.
+
+The CI benchmark measured 3,001 additional gzip bytes for the Vite catalogue fixture. Complete-library incremental gzip increased from 53,471 to 54,400 bytes in Vite and from 53,744 to 55,016 bytes in Next.js. The complete-library limit is 55,500 bytes in both builds. Component CSS measured 12,042 gzip and 9,681 Brotli bytes within the existing limits. Focused imports exclude the catalogue implementation unless they use it.
+
+## Visual reference
+
+Studio's audit captures the pre-adoption catalogue at [390 pixels](https://github.com/RutgerSwirski/swirski-studio/blob/e983e0c/docs/commercial-review/ui-integration/after-catalogue-390.jpg) and [1440 pixels](https://github.com/RutgerSwirski/swirski-studio/blob/e983e0c/docs/commercial-review/ui-integration/after-catalogue-1440.jpg). The shared UI implementation is shown in the workshop fixture at [390 pixels](commerce-catalogue-screenshots/catalogue-390.jpg) and [1440 pixels](commerce-catalogue-screenshots/catalogue-1440.jpg). These captures use different catalogue data and page layouts.

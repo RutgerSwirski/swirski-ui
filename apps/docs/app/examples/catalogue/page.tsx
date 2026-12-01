@@ -57,7 +57,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: Pr
         <Button type="submit" className="mt-4">Apply filters</Button>
       </form>
       <Text>{matches.length} pieces</Text>
-      {matches.length ? <Grid columns={2} gap="md">
+      {matches.length ? <Grid className="grid-cols-1 sm:grid-cols-2" gap="md">
         {matches.slice((page - 1) * 2, page * 2).map((piece) => <Card key={piece.title}>
           <CardContent><CardTitle>{piece.title}</CardTitle><Text>€{piece.price}</Text></CardContent>
         </Card>)}
