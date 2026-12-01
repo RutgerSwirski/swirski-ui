@@ -4113,11 +4113,13 @@
     },
     "filter-bar": {
       "files": [
-        "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        "packages/ui/src/web/components/filter-bar/FilterBar.tsx",
+        "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx",
+        "packages/ui/src/web/components/filter-bar/filter-bar-presentation.ts"
       ],
       "props": [
         {
-          "name": "activeCount",
+          "name": "FilterBar.activeCount",
           "prop": "activeCount",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4128,7 +4130,7 @@
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
         },
         {
-          "name": "children",
+          "name": "FilterBar.children",
           "prop": "children",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4138,7 +4140,7 @@
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
         },
         {
-          "name": "defaultExpanded",
+          "name": "FilterBar.defaultExpanded",
           "prop": "defaultExpanded",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4149,7 +4151,7 @@
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
         },
         {
-          "name": "filtersLabel",
+          "name": "FilterBar.filtersLabel",
           "prop": "filtersLabel",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4160,7 +4162,7 @@
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
         },
         {
-          "name": "onReset",
+          "name": "FilterBar.onReset",
           "prop": "onReset",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4170,7 +4172,7 @@
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
         },
         {
-          "name": "resetLabel",
+          "name": "FilterBar.resetLabel",
           "prop": "resetLabel",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4181,7 +4183,7 @@
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
         },
         {
-          "name": "search",
+          "name": "FilterBar.search",
           "prop": "search",
           "component": "FilterBar",
           "sourceType": "FilterBarProps",
@@ -4189,6 +4191,91 @@
           "required": false,
           "description": "Generated from FilterBarProps.",
           "sourceFile": "packages/ui/src/web/components/filter-bar/FilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.activeCount",
+          "prop": "activeCount",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.clearHref",
+          "prop": "clearHref",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.defaultExpanded",
+          "prop": "defaultExpanded",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.disclosure",
+          "prop": "disclosure",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "'static' | 'native'",
+          "required": false,
+          "defaultValue": "\"native\"",
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.filtersLabel",
+          "prop": "filtersLabel",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Filters\"",
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.reset",
+          "prop": "reset",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.resetLabel",
+          "prop": "resetLabel",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Reset\"",
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
+        },
+        {
+          "name": "NativeFilterBar.search",
+          "prop": "search",
+          "component": "NativeFilterBar",
+          "sourceType": "NativeFilterBarProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from NativeFilterBarProps.",
+          "sourceFile": "packages/ui/src/web/components/filter-bar/NativeFilterBar.tsx"
         }
       ]
     },
@@ -5872,9 +5959,85 @@
     },
     "pagination": {
       "files": [
-        "packages/ui/src/web/components/pagination/Pagination.tsx"
+        "packages/ui/src/web/components/pagination/LinkPagination.tsx",
+        "packages/ui/src/web/components/pagination/Pagination.tsx",
+        "packages/ui/src/web/components/pagination/pagination-presentation.ts"
       ],
       "props": [
+        {
+          "name": "LinkPagination.ellipses",
+          "prop": "ellipses",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
+        {
+          "name": "LinkPagination.links",
+          "prop": "links",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "{ previous?: LinkItem; next?: LinkItem; pages: readonly (LinkItem & { page: number; })[]; }",
+          "required": true,
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
+        {
+          "name": "LinkPagination.page",
+          "prop": "page",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "number",
+          "required": true,
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
+        {
+          "name": "LinkPagination.renderLink",
+          "prop": "renderLink",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "((link: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; }) => ReactElement)",
+          "required": false,
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
+        {
+          "name": "LinkPagination.size",
+          "prop": "size",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
+        {
+          "name": "LinkPagination.tone",
+          "prop": "tone",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "'blue' | 'yellow' | 'black'",
+          "required": false,
+          "defaultValue": "\"blue\"",
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
+        {
+          "name": "LinkPagination.variant",
+          "prop": "variant",
+          "component": "LinkPagination",
+          "sourceType": "LinkPaginationProps",
+          "type": "'default' | 'compact'",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Generated from LinkPaginationProps.",
+          "sourceFile": "packages/ui/src/web/components/pagination/LinkPagination.tsx"
+        },
         {
           "name": "Pagination.onPageChange",
           "prop": "onPageChange",
@@ -5981,6 +6144,76 @@
           "defaultValue": "\"default\"",
           "description": "Generated from PaginationButtonProps.",
           "sourceFile": "packages/ui/src/web/components/pagination/Pagination.tsx"
+        }
+      ]
+    },
+    "navigation-group": {
+      "files": [
+        "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
+      ],
+      "props": [
+        {
+          "name": "NavigationGroup.orientation",
+          "prop": "orientation",
+          "component": "NavigationGroup",
+          "sourceType": "NavigationGroupProps",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "defaultValue": "\"horizontal\"",
+          "description": "Generated from NavigationGroupProps.",
+          "sourceFile": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
+        },
+        {
+          "name": "NavigationItem.active",
+          "prop": "active",
+          "component": "NavigationItem",
+          "sourceType": "NavigationItemProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from NavigationItemProps.",
+          "sourceFile": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
+        },
+        {
+          "name": "NavigationItem.href",
+          "prop": "href",
+          "component": "NavigationItem",
+          "sourceType": "NavigationItemProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from NavigationItemProps.",
+          "sourceFile": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
+        },
+        {
+          "name": "NavigationItem.renderLink",
+          "prop": "renderLink",
+          "component": "NavigationItem",
+          "sourceType": "NavigationItemProps",
+          "type": "((link: AnchorHTMLAttributes<HTMLAnchorElement> & RefAttributes<HTMLAnchorElement> & { href: string; }) => ReactElement)",
+          "required": false,
+          "description": "Generated from NavigationItemProps.",
+          "sourceFile": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
+        },
+        {
+          "name": "NavigationItem.size",
+          "prop": "size",
+          "component": "NavigationItem",
+          "sourceType": "NavigationItemProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from NavigationItemProps.",
+          "sourceFile": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
+        },
+        {
+          "name": "NavigationItem.tone",
+          "prop": "tone",
+          "component": "NavigationItem",
+          "sourceType": "NavigationItemProps",
+          "type": "'blue' | 'yellow' | 'black'",
+          "required": false,
+          "defaultValue": "\"yellow\"",
+          "description": "Generated from NavigationItemProps.",
+          "sourceFile": "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
         }
       ]
     },
@@ -6350,12 +6583,46 @@
     },
     "select": {
       "files": [
+        "packages/ui/src/web/components/select/NativeSelect.tsx",
         "packages/ui/src/web/components/select/Select.tsx",
         "packages/ui/src/web/components/select/SelectContent.tsx",
+        "packages/ui/src/web/components/select/select-presentation.ts",
         "packages/ui/src/web/components/select/select-types.ts",
         "packages/ui/src/web/components/select/select-utils.ts"
       ],
       "props": [
+        {
+          "name": "NativeSelect.controlSize",
+          "prop": "controlSize",
+          "component": "NativeSelect",
+          "sourceType": "NativeSelectProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from NativeSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/select/NativeSelect.tsx"
+        },
+        {
+          "name": "NativeSelect.invalid",
+          "prop": "invalid",
+          "component": "NativeSelect",
+          "sourceType": "NativeSelectProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from NativeSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/select/NativeSelect.tsx"
+        },
+        {
+          "name": "NativeSelect.variant",
+          "prop": "variant",
+          "component": "NativeSelect",
+          "sourceType": "NativeSelectProps",
+          "type": "'default' | 'filled'",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Generated from NativeSelectProps.",
+          "sourceFile": "packages/ui/src/web/components/select/NativeSelect.tsx"
+        },
         {
           "name": "Select.contentClassName",
           "prop": "contentClassName",

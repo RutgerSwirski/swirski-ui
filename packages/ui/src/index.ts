@@ -59,6 +59,7 @@ export * from "./web/components/media-upload-field/index";
 export * from "./web/components/navbar/index";
 
 export * from "./web/components/pagination/index";
+export * from "./web/components/navigation-group/index";
 
 export * from "./web/components/popover/index";
 

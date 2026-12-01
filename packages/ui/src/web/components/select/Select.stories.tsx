@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { NativeSelect } from "./NativeSelect";
 import { Select } from "./Select";
 
 const options = [
@@ -28,4 +29,19 @@ export const Placeholder: Story = {
     defaultValue: "",
     placeholder: "Pick a tone",
   },
+};
+
+export const Native: Story = {
+  render: () => (
+    <label className="grid max-w-xs gap-2 font-bold">
+      Category
+      <NativeSelect name="category" defaultValue="jackets">
+        <option value="">All categories</option>
+        <optgroup label="Clothing">
+          <option value="jackets">Jackets</option>
+          <option value="coats">Coats</option>
+        </optgroup>
+      </NativeSelect>
+    </label>
+  ),
 };

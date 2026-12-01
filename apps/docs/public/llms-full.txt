@@ -119,7 +119,7 @@ Core tokens:
 
 ### FilterBar
 
-Responsive search and filter layout with an active count and reset action; filtering and URL state remain app-owned.
+Responsive filter layout with interactive, static and native disclosure options. The application owns filtering and URL state.
 
 Category: Data Display
 Docs: https://ui.swirski.dev/components/filter-bar
@@ -135,6 +135,21 @@ import { FilterBar } from "@swirski/ui";
 Usage:
 ```tsx
 <FilterBar search={<SearchField />} activeCount={activeCount} onReset={reset}><StatusFilter /><SortControl /></FilterBar>
+```
+
+Composition:
+```txt
+<form action="/pieces" method="get">
+  <NativeFilterBar clearHref="/pieces" defaultExpanded>
+    <label>Category
+      <NativeSelect name="category" defaultValue="">
+        <option value="">All categories</option>
+        <option value="bags">Bags</option>
+      </NativeSelect>
+    </label>
+  </NativeFilterBar>
+  <button type="submit">Apply filters</button>
+</form>
 ```
 
 Props:
@@ -884,7 +899,7 @@ Props:
 
 ### Select
 
-A custom dropdown picker for option sets, playground controls and compact forms.
+A custom dropdown picker and a styled native control for forms that submit without JavaScript.
 
 Category: Forms & Controls
 Docs: https://ui.swirski.dev/components/select
@@ -912,13 +927,11 @@ Usage:
 
 Composition:
 ```txt
-Field
-|-- Label
-|-- Select
-|   `-- options[]
-|       |-- value
-|       `-- label
-`-- FieldHint | FieldError
+<label htmlFor="category">Category</label>
+<NativeSelect id="category" name="category" defaultValue="" variant="filled">
+  <option value="">All categories</option>
+  <option value="jackets">Jackets</option>
+</NativeSelect>
 ```
 
 Props:
@@ -1606,9 +1619,39 @@ Props:
 - `MobileMenuContent.side`: `"left" | "right"` default "right" - Side used for the menu panel.
 - `MobileMenuLink.closeOnSelect`: `boolean` default true - Closes the menu after a link is selected.
 
+### Navigation Group
+
+Semantic route links for catalogue views, settings destinations and documentation sections.
+
+Category: Navigation
+Docs: https://ui.swirski.dev/components/navigation-group
+Registry: https://ui.swirski.dev/r/navigation-group.json
+Source: `packages/ui/src/components/navigation-group`
+Copy dependencies: `pagination`
+
+Import:
+```tsx
+import { NavigationGroup, NavigationItem } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<NavigationGroup aria-label="Catalogue views">
+  <NavigationItem href="/pieces" active>All</NavigationItem>
+  <NavigationItem href="/pieces?status=available">Available</NavigationItem>
+</NavigationGroup>
+```
+
+Composition:
+```txt
+<NavigationItem href="/pieces" renderLink={(props) => <Link {...props} />}>
+  Browse pieces
+</NavigationItem>
+```
+
 ### Pagination
 
-Page controls for tables, lists and archives.
+Callback page controls for applications and server-rendered links for catalogues and archives.
 
 Category: Navigation
 Docs: https://ui.swirski.dev/components/pagination
@@ -1623,6 +1666,19 @@ import { Pagination } from "@swirski/ui";
 Usage:
 ```tsx
 <Pagination page={2} total={5} />
+```
+
+Composition:
+```txt
+<LinkPagination page={2} ellipses links={{
+  previous: { href: "/pieces" },
+  next: { href: "/pieces?page=3" },
+  pages: [
+    { page: 1, href: "/pieces" },
+    { page: 2, href: "/pieces?page=2" },
+    { page: 3, href: "/pieces?page=3" },
+  ],
+}} />
 ```
 
 Props:

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container, Grid, SwirskiProvider } from "@swirski/ui";
 
 import CommerceExample from "./_components/CommerceExample";
@@ -18,6 +19,7 @@ export default function ExamplesPage() {
 
       <SwirskiProvider colorScheme="light">
         <Grid as={Container} className="gap-20 py-16 md:gap-24 md:py-20">
+          <Link className="underline underline-offset-4" href="/examples/catalogue">Try the server-rendered workshop catalogue</Link>
           <SaasExample />
           <PortfolioExample />
           <CommerceExample />

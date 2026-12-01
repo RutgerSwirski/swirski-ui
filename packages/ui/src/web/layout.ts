@@ -1,4 +1,8 @@
 export { Stack } from "./components/stack";
+export { NativeSelect } from "./components/select/NativeSelect";
+export { NativeFilterBar } from "./components/filter-bar/NativeFilterBar";
+export { LinkPagination } from "./components/pagination/LinkPagination";
+export { NavigationGroup, NavigationItem } from "./components/navigation-group/NavigationGroup";
 export { Inline } from "./components/inline";
 export { Flex } from "./components/flex";
 export { Box } from "./components/box";

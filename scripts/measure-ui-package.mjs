@@ -78,8 +78,8 @@ const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--pa
 
 // Gzip bytes above each framework control. Keep enough headroom for bundler
 // variation while catching a whole component or dependency leaking into a leaf.
-const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, notifications: 9_000, complete: 54_000 };
-const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, notifications: 30_000, complete: 54_000 };
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, notifications: 9_000, catalogue: 4_000, complete: 55_500 };
+const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, notifications: 30_000, catalogue: 0, complete: 55_500 };
 const cssBudgets = {
   styles: { gzip: 12_100, brotli: 9_700 },
   reset: { gzip: 1_500, brotli: 1_250 },
@@ -223,6 +223,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         mediaUploadField: bundle.includes("Drag files here"),
         flex: bundle.includes("--sw-flex-direction-base"),
         notifications: bundle.includes("Dismiss notification"),
+        catalogue: bundle.includes("native-select"),
       },
     };
   }
@@ -259,6 +260,8 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         serverMarkup: html.includes("<main"),
         progressMarkup: html.includes('data-swirski-component="progress"'),
         layoutMarkup: html.includes('data-swirski-component="stack"') && html.includes('data-swirski-component="empty-state-title"'),
+        catalogueMarkup: html.includes('<select') && html.includes('data-swirski-component="native-select"') &&
+          html.includes('data-swirski-component="pagination-link"') && html.includes('<details'),
         themeMarkup: name === "themed" && html.includes("--sw-color-blue:#254d80"),
       };
     }
@@ -297,6 +300,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       assert.equal(scenario.markers.mediaUploadField, includesAll, `Vite ${name} MediaUploadField retention`);
       assert.equal(scenario.markers.flex, includesAll || name === "layout", `Vite ${name} Flex retention`);
       assert.equal(scenario.markers.notifications, includesAll || name === "notifications", `Vite ${name} notification retention`);
+      assert.equal(scenario.markers.catalogue, includesAll || name === "catalogue", `Vite ${name} catalogue retention`);
     }
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);
@@ -316,6 +320,8 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       const routes = result.next.routes;
       assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
       assert.ok(routes.layout.layoutMarkup, "Layout route is missing server-rendered Stack or EmptyState");
+      assert.ok(routes.catalogue.catalogueMarkup, "Catalogue route is missing native server markup");
+      assert.equal(routes.catalogue.javascript.raw, routes.react.javascript.raw, "Catalogue controls ship additional client JS");
       assert.equal(routes.layout.javascript.raw, routes.react.javascript.raw, "Layout route ships additional client JS");
       assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
       assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
