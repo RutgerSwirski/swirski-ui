@@ -1,7 +1,8 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Select } from "./Select";
+import { PortalRootContext } from "../../hooks/use-portal-root/usePortalRoot";
 
 const options = [
   { value: "yellow", label: "Yellow" },
@@ -10,6 +11,26 @@ const options = [
 ];
 
 describe("Select", () => {
+  it("scrolls an active option in its own shadow-root listbox", async () => {
+    const host = document.createElement("div");
+    const portal = document.createElement("div");
+    host.attachShadow({ mode: "open" }).append(portal);
+    document.body.append(host);
+    const { unmount } = render(<PortalRootContext.Provider value={portal}>
+      <Select aria-label="Shadow tone" options={options} open />
+    </PortalRootContext.Provider>);
+    try {
+      const option = await within(portal).findByRole("option", { name: "Blue" });
+      const scroll = vi.fn();
+      option.scrollIntoView = scroll;
+      expect(document.getElementById(option.id)).toBeNull();
+      fireEvent.keyDown(screen.getByRole("combobox", { name: "Shadow tone" }), { key: "ArrowDown" });
+      expect(scroll).toHaveBeenCalledWith({ block: "nearest" });
+    } finally {
+      unmount();
+      host.remove();
+    }
+  });
   it("associates a native label and field description with the combobox", async () => {
     const user = userEvent.setup();
     render(

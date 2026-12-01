@@ -219,9 +219,7 @@ export const Select = /* @__PURE__ */ namedComponent("Select", () => forwardRef<
       return;
     }
 
-    const option = document.getElementById(
-      `${listboxId}-option-${highlightedIndex}`,
-    );
+    const option = contentRef.current?.querySelectorAll<HTMLElement>('[role="option"]')[highlightedIndex];
 
     option?.scrollIntoView?.({ block: "nearest" });
   }, [highlightedIndex, isOpen, listboxId]);

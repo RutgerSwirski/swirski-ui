@@ -1,5 +1,21 @@
 # Package performance audit
 
+## Phase 3 advanced form measurements
+
+The packed advanced-form fixture added 16,489 gzip bytes in Vite and
+22,662 in Next.js. The fixture includes Combobox, MultiSelect, NumberInput
+and their shared Field, floating-positioning, portal and overlay code.
+The fixture limits are 17,000 and 23,200 bytes. Focused imports are checked
+for absence of the selection-popup and number-stepper implementations in
+both builds. Next.js measures advanced forms in a separate build so shared
+Turbopack chunks do not affect unrelated routes.
+
+The Phase 3 benchmark measured 57,690 complete-namespace incremental gzip
+bytes in Vite and 58,272 in Next.js. The complete-library limits are
+58,200 and 58,800 bytes, reflecting additive form functionality. Packed CSS
+measured 12,359 gzip and 9,933 Brotli bytes and stays within the existing
+12,550 and 10,150 limits. Existing focused and static limits stay in force.
+
 ## Phase 2 editorial measurements
 
 The packed editorial build measured 12,268 gzip bytes and 9,840 Brotli

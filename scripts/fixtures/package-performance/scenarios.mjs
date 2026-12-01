@@ -34,4 +34,8 @@ export const scenarios = {
     imports: 'import { Section, Figure, FigureCaption, TextLink } from "@swirski/ui";',
     content: '<main><Section aria-label="Workshop"><Figure><div>Media</div><FigureCaption>Material study</FigureCaption></Figure><TextLink href="/pieces">Browse pieces</TextLink></Section></main>',
   },
+  advancedForms: {
+    imports: 'import { Combobox, MultiSelect, NumberInput } from "@swirski/ui";',
+    content: '<main><form><Combobox aria-label="Material" name="material" options={[{ value: "linen", label: "Linen" }]} /><MultiSelect aria-label="Finishes" name="finish" options={[{ value: "wash", label: "Wash" }]} /><NumberInput aria-label="Weight" name="weight" step={0.1} steppers /></form></main>',
+  },
 };

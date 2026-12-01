@@ -78,8 +78,8 @@ const install = (cwd) => run("npm", ["install", "--no-audit", "--no-fund", "--pa
 
 // Gzip bytes above each framework control. Keep enough headroom for bundler
 // variation while catching a whole component or dependency leaking into a leaf.
-const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, notifications: 9_000, catalogue: 4_000, complete: 55_500 };
-const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, notifications: 30_000, catalogue: 0, editorial: 0, complete: 56_000 };
+const viteBudgets = { button: 3_750, basics: 5_000, interactions: 19_500, static: 1_500, themed: 5_750, layout: 1_600, notifications: 9_000, catalogue: 4_000, advancedForms: 17_000, complete: 58_200 };
+const nextBudgets = { button: 10_500, basics: 10_500, interactions: 49_500, static: 0, themed: 10_500, layout: 0, notifications: 30_000, catalogue: 0, editorial: 0, advancedForms: 23_200, complete: 58_800 };
 const cssBudgets = {
   styles: { gzip: 12_550, brotli: 10_150 },
   reset: { gzip: 1_500, brotli: 1_250 },
@@ -224,6 +224,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         flex: bundle.includes("--sw-flex-direction-base"),
         notifications: bundle.includes("Dismiss notification"),
         catalogue: bundle.includes("native-select"),
+        advancedForms: bundle.includes("selection-popup") || bundle.includes("Decrease value"),
       },
     };
   }
@@ -238,8 +239,9 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     mkdirSync(join(fixture, "app"));
     write("next.config.mjs", "export default { experimental: { cpus: 2 } };");
     write("app/layout.tsx", 'import type { ReactNode } from "react"; export default function Layout({children}: {children: ReactNode}) { return <html lang="en"><body>{children}</body></html>; }');
+    const isolated = new Set(["complete", "advancedForms"]);
     for (const [name, { imports, content }] of Object.entries(cases)) {
-      if (name === "complete") continue;
+      if (isolated.has(name)) continue;
       mkdirSync(join(fixture, "app", name));
       const cssImport = name === "react" ? "" : 'import "@swirski/ui/styles.css";';
       const routeImports = name === "themed" && process.argv.includes("--legacy-theme")
@@ -254,8 +256,10 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     function readNextRoute(name) {
       const html = readFileSync(join(fixture, ".next/server/app", `${name}.html`), "utf8");
       const chunks = [...new Set([...html.matchAll(/(?:src|href)="\/_next\/([^"]+\.(?:js|css))"/g)].map((match) => join(fixture, ".next", match[1])))];
+      const scripts = js(chunks);
       return {
-        javascript: sizes(js(chunks)),
+        javascript: sizes(scripts),
+        advancedFormsMarker: scripts.some((path) => /selection-popup|Decrease value/.test(readFileSync(path, "utf8"))),
         css: sizes(chunks.filter((path) => path.endsWith(".css"))),
         serverMarkup: html.includes("<main"),
         progressMarkup: html.includes('data-swirski-component="progress"'),
@@ -265,17 +269,22 @@ createRoot(document.querySelector("#root")!).render(${content});`);
         themeMarkup: name === "themed" && html.includes("--sw-color-blue:#254d80"),
       };
     }
-    // Keep the namespace import out of the focused build. Turbopack can share
-    // its broader client chunks with unrelated routes in the same project.
+    // Turbopack can share broader client chunks between routes in the same build.
     result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
-    for (const name of Object.keys(cases).filter((name) => name !== "complete")) {
+    for (const name of Object.keys(cases).filter((name) => !isolated.has(name))) {
       result.next.routes[name] = readNextRoute(name);
     }
     result.next.serverJavascript = sizes(js(files(join(fixture, ".next/server"))));
 
-    for (const name of Object.keys(cases).filter((name) => name !== "react" && name !== "complete")) {
+    for (const name of Object.keys(cases).filter((name) => name !== "react" && !isolated.has(name))) {
       rmSync(join(fixture, "app", name), { recursive: true });
     }
+    mkdirSync(join(fixture, "app", "advancedForms"));
+    write("app/advancedForms/page.tsx", `import "@swirski/ui/styles.css";\n${cases.advancedForms.imports}\nexport default function Page() { return ${cases.advancedForms.content}; }`);
+    result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
+    result.next.routes.advancedForms = readNextRoute("advancedForms");
+    result.next.advancedFormsControl = readNextRoute("react").javascript;
+    rmSync(join(fixture, "app", "advancedForms"), { recursive: true });
     mkdirSync(join(fixture, "app", "complete"));
     write("app/complete/page.tsx", 'import "@swirski/ui/styles.css";\nexport { default } from "./catalogue";');
     write("app/complete/catalogue.tsx", `"use client";\n${cases.complete.imports}\nexport default function Catalogue() { return ${cases.complete.content}; }`);
@@ -301,6 +310,7 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       assert.equal(scenario.markers.flex, includesAll || name === "layout", `Vite ${name} Flex retention`);
       assert.equal(scenario.markers.notifications, includesAll || name === "notifications", `Vite ${name} notification retention`);
       assert.equal(scenario.markers.catalogue, includesAll || name === "catalogue", `Vite ${name} catalogue retention`);
+      assert.equal(scenario.markers.advancedForms, includesAll || name === "advancedForms", `Vite ${name} advanced form retention`);
     }
     assert.ok(Object.values(result.vite).every(({ markers }) => !markers.native));
     assert.equal(result.nativeBundle.webMarkers, false);
@@ -326,8 +336,13 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       assert.equal(routes.layout.javascript.raw, routes.react.javascript.raw, "Layout route ships additional client JS");
       assert.equal(routes.static.javascript.raw, routes.react.javascript.raw, "Static route ships additional client JS");
       assert.ok(routes.themed.themeMarkup, "Themed route is missing the server-rendered primary colour");
-      const { complete: completeLimit, ...focusedBudgets } = nextBudgets;
+      const { complete: completeLimit, advancedForms: advancedFormsLimit, ...focusedBudgets } = nextBudgets;
       checkJavaScriptBudgets("Next.js", routes, focusedBudgets);
+      for (const name of ["react", ...Object.keys(focusedBudgets)]) {
+        assert.equal(routes[name].advancedFormsMarker, false, `Next.js ${name} advanced form retention`);
+      }
+      assert.equal(routes.advancedForms.advancedFormsMarker, true);
+      checkBudget("Next.js advanced forms incremental gzip", routes.advancedForms.javascript.gzip - result.next.advancedFormsControl.gzip, advancedFormsLimit);
       checkBudget("Next.js complete incremental gzip", routes.complete.javascript.gzip - result.next.completeControl.gzip, completeLimit);
       for (const name of Object.keys(nextBudgets)) {
         checkCssBudget(`Next.js ${name} CSS`, routes[name].css, cssBudgets.styles);

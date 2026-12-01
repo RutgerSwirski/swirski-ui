@@ -113,3 +113,6 @@ export * from "./web/components/icon-button";
 export * from "./web/components/text-link";
 export * from "./web/components/section";
 export * from "./web/components/figure";
+export * from "./web/components/combobox";
+export * from "./web/components/multi-select";
+export * from "./web/components/number-input";

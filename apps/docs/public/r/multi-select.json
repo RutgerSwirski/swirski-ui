@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select",
+  "type": "registry:ui",
+  "title": "Multi Select",
+  "description": "MultiSelect form control.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/combobox.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/multi-select/MultiSelect.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, useState } from \"react\";\nimport { useControllableState } from \"../../hooks/use-controllable-state\";\nimport { SelectionInput, type SelectionInputProps } from \"../combobox/SelectionInput\";\n\nconst empty: readonly string[] = [];\n\nexport type MultiSelectProps = SelectionInputProps & {\n  value?: readonly string[];\n  defaultValue?: readonly string[];\n  onValueChange?: (value: readonly string[]) => void;\n  selectionLimit?: number;\n};\n\nexport const MultiSelect = /* @__PURE__ */ forwardRef<HTMLInputElement, MultiSelectProps>(\n  function MultiSelect({ value, defaultValue = empty, onValueChange, selectionLimit, ...props }, ref) {\n    const [initial] = useState(() => [...defaultValue] as readonly string[]);\n    const [selected, setSelected] = useControllableState({ value, defaultValue: initial, onChange: onValueChange });\n    return <SelectionInput {...props} multiple inputRef={ref} selection={[...new Set(selected)]}\n      selectionLimit={selectionLimit} onSelection={setSelected}\n      onReset={() => { if (value === undefined) setSelected(initial); }} />;\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/multi-select/MultiSelect.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/multi-select/index.ts",
+      "content": "export { MultiSelect, type MultiSelectProps } from \"./MultiSelect\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/multi-select/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "forms"
+  ],
+  "meta": {
+    "swirskiCategory": "forms",
+    "swirskiSource": "packages/ui/src/components/multi-select"
+  }
+}
