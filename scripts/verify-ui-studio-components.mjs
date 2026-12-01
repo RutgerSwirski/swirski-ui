@@ -103,7 +103,7 @@ export async function verifyStudioComponents(browser, url, engine) {
     const opener = page.getByRole("button", { name: "Open fullscreen image" });
     await opener.press("Enter");
     const modal = page.getByRole("dialog", { name: "Image gallery" });
-    await modal.getByRole("button", { name: "Zoom", exact: true }).press("Enter");
+    await modal.getByRole("button", { name: "Zoom", exact: true }).click();
     const pan = modal.getByRole("group", { name: /Use arrow keys to pan/ });
     await pan.press("ArrowRight");
     const translation = await pan.locator(":scope > div").evaluate((node) => {

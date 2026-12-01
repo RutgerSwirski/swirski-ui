@@ -7,7 +7,12 @@ export type SectionProps = HTMLAttributes<HTMLElement> & {
   width?: "full" | "reading";
 };
 
-const padding = { none: "", sm: "py-4 sm:py-6", md: "py-6 sm:py-10", lg: "py-10 sm:py-16" };
+const padding = {
+  none: "",
+  sm: "py-[calc(4*var(--sw-spacing-unit,0.25rem))] sm:py-[calc(6*var(--sw-spacing-unit,0.25rem))]",
+  md: "py-[calc(6*var(--sw-spacing-unit,0.25rem))] sm:py-[calc(10*var(--sw-spacing-unit,0.25rem))]",
+  lg: "py-[calc(10*var(--sw-spacing-unit,0.25rem))] sm:py-[calc(16*var(--sw-spacing-unit,0.25rem))]",
+};
 
 export const Section = /* @__PURE__ */ forwardRef<HTMLElement, SectionProps>(
   function Section({ as: Element = "section", spacing = "md", width = "full", className, ...props }, ref) {

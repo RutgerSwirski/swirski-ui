@@ -10,6 +10,8 @@ Studio’s commercial audit identified reusable styles for framework links, prod
 </TextLink>
 ```
 
+Keep inline links visually distinguishable from surrounding prose. The default persistent underline works independently of colour and remains visible on touch devices.
+
 Compose a labelled Section with Container or Stack, and place a FigureCaption first or last inside a Figure. Use AspectRatio or ImageFrame around the media when the composition needs a crop. Supply image alt text that describes the image.
 
 Use Card with `variant="minimal"` for borderless presentation. Compose CardMedia with `variant="flush"` and a custom `aspect`, then use CardTitle, CardMeta and CardBadge for editorial or product metadata. A single destination can use `Card asChild` with an anchor. Keep other interactive controls outside that anchor.

@@ -1,7 +1,7 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactElement, type RefAttributes } from "react";
 import { cn, focusVisibleStyles, swirskiAttrs } from "../../system";
 
-type LinkAttributes = AnchorHTMLAttributes<HTMLAnchorElement>;
+type LinkAttributes = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 export type TextLinkProps = LinkAttributes & {
   tone?: "default" | "blue" | "red" | "yellow";
   underline?: "always" | "hover" | "none";

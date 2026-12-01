@@ -78,8 +78,8 @@ export const Card = /* @__PURE__ */ namedComponent("Card", () => forwardRef<HTML
       <Component
         ref={ref}
         className={cn(
-          base,
-          variant === "outline"
+          variant === "minimal" ? "group relative min-w-0" : base,
+          variant === "outline" || variant === "minimal"
             ? outlineToneStyles[tone] ?? "text-[color:var(--sw-color-ink)]"
             : toneStyles[tone],
           variantStyles[variant],

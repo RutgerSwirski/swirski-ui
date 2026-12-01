@@ -31,9 +31,9 @@ export const KeyValueItem = /* @__PURE__ */ forwardRef<HTMLDivElement, KeyValueI
   { className, label, value, emphasis, ...props }, ref,
 ) {
   return (
-    <div ref={ref} className={cn("grid gap-1 py-3 [dl[data-density=compact]>&]:py-1.5 [[data-swirski-variant=aligned]_&]:grid-cols-[minmax(min(7rem,40%),0.4fr)_minmax(0,1fr)] [[data-swirski-variant=aligned]_&]:items-baseline", className)} {...props}>
+    <div ref={ref} className={cn("grid gap-1 py-3 [dl[data-swirski-component=key-value-list][data-density=compact]>&]:py-1.5 [dl[data-swirski-component=key-value-list][data-swirski-variant=aligned]>&]:grid-cols-[minmax(min(7rem,40%),0.4fr)_minmax(0,1fr)] [dl[data-swirski-component=key-value-list][data-swirski-variant=aligned]>&]:items-baseline", className)} {...props}>
       <dt className={cn("min-w-0 break-words text-xs font-black uppercase tracking-wide", !emphasis && "text-[var(--sw-color-muted,var(--sw-color-ink))]")}>{label}</dt>
-      <dd className={cn("min-w-0 break-words font-bold [dl[data-value-align=end]>div>&]:text-end", emphasis && "font-black")}>{value}</dd>
+      <dd className={cn("m-0 min-w-0 break-words [dl[data-swirski-component=key-value-list][data-value-align=end]>div>&]:text-end", emphasis ? "font-black" : "font-bold")}>{value}</dd>
     </div>
   );
 });

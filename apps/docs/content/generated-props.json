@@ -6185,6 +6185,16 @@
       ],
       "props": [
         {
+          "name": "href",
+          "prop": "href",
+          "component": "TextLink",
+          "sourceType": "TextLinkProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from TextLinkProps.",
+          "sourceFile": "packages/ui/src/web/components/text-link/TextLink.tsx"
+        },
+        {
           "name": "renderLink",
           "prop": "renderLink",
           "component": "TextLink",
