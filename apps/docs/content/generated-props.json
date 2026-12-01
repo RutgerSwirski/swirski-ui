@@ -1908,7 +1908,7 @@
           "prop": "variant",
           "component": "Card",
           "sourceType": "CardProps",
-          "type": "'outline' | 'elevated' | 'flat'",
+          "type": "'outline' | 'elevated' | 'flat' | 'minimal'",
           "required": false,
           "defaultValue": "\"elevated\"",
           "description": "Generated from CardProps.",
@@ -4605,6 +4605,17 @@
       ],
       "props": [
         {
+          "name": "KeyValueList.density",
+          "prop": "density",
+          "component": "KeyValueList",
+          "sourceType": "KeyValueListProps",
+          "type": "'compact' | 'comfortable'",
+          "required": false,
+          "defaultValue": "\"comfortable\"",
+          "description": "Generated from KeyValueListProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
           "name": "KeyValueList.layout",
           "prop": "layout",
           "component": "KeyValueList",
@@ -4635,6 +4646,27 @@
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from KeyValueListProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
+          "name": "KeyValueList.valueAlign",
+          "prop": "valueAlign",
+          "component": "KeyValueList",
+          "sourceType": "KeyValueListProps",
+          "type": "'end' | 'start'",
+          "required": false,
+          "defaultValue": "\"start\"",
+          "description": "Generated from KeyValueListProps.",
+          "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
+        },
+        {
+          "name": "KeyValueItem.emphasis",
+          "prop": "emphasis",
+          "component": "KeyValueItem",
+          "sourceType": "KeyValueItemProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from KeyValueItemProps.",
           "sourceFile": "packages/ui/src/web/components/key-value-list/KeyValueList.tsx"
         },
         {
@@ -6147,6 +6179,112 @@
         }
       ]
     },
+    "text-link": {
+      "files": [
+        "packages/ui/src/web/components/text-link/TextLink.tsx"
+      ],
+      "props": [
+        {
+          "name": "href",
+          "prop": "href",
+          "component": "TextLink",
+          "sourceType": "TextLinkProps",
+          "type": "string",
+          "required": true,
+          "description": "Generated from TextLinkProps.",
+          "sourceFile": "packages/ui/src/web/components/text-link/TextLink.tsx"
+        },
+        {
+          "name": "renderLink",
+          "prop": "renderLink",
+          "component": "TextLink",
+          "sourceType": "TextLinkProps",
+          "type": "((props: LinkAttributes & RefAttributes<HTMLAnchorElement>) => ReactElement)",
+          "required": false,
+          "description": "Generated from TextLinkProps.",
+          "sourceFile": "packages/ui/src/web/components/text-link/TextLink.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "TextLink",
+          "sourceType": "TextLinkProps",
+          "type": "'blue' | 'yellow' | 'red' | 'default'",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Generated from TextLinkProps.",
+          "sourceFile": "packages/ui/src/web/components/text-link/TextLink.tsx"
+        },
+        {
+          "name": "underline",
+          "prop": "underline",
+          "component": "TextLink",
+          "sourceType": "TextLinkProps",
+          "type": "'none' | 'always' | 'hover'",
+          "required": false,
+          "defaultValue": "\"always\"",
+          "description": "Generated from TextLinkProps.",
+          "sourceFile": "packages/ui/src/web/components/text-link/TextLink.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "TextLink",
+          "sourceType": "TextLinkProps",
+          "type": "'inline' | 'standalone'",
+          "required": false,
+          "defaultValue": "\"inline\"",
+          "description": "Generated from TextLinkProps.",
+          "sourceFile": "packages/ui/src/web/components/text-link/TextLink.tsx"
+        }
+      ]
+    },
+    "section": {
+      "files": [
+        "packages/ui/src/web/components/section/Section.tsx"
+      ],
+      "props": [
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "Section",
+          "sourceType": "SectionProps",
+          "type": "'article' | 'aside' | 'div' | 'section'",
+          "required": false,
+          "defaultValue": "\"section\"",
+          "description": "Generated from SectionProps.",
+          "sourceFile": "packages/ui/src/web/components/section/Section.tsx"
+        },
+        {
+          "name": "spacing",
+          "prop": "spacing",
+          "component": "Section",
+          "sourceType": "SectionProps",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from SectionProps.",
+          "sourceFile": "packages/ui/src/web/components/section/Section.tsx"
+        },
+        {
+          "name": "width",
+          "prop": "width",
+          "component": "Section",
+          "sourceType": "SectionProps",
+          "type": "'full' | 'reading'",
+          "required": false,
+          "defaultValue": "\"full\"",
+          "description": "Generated from SectionProps.",
+          "sourceFile": "packages/ui/src/web/components/section/Section.tsx"
+        }
+      ]
+    },
+    "figure": {
+      "files": [
+        "packages/ui/src/web/components/figure/Figure.tsx"
+      ],
+      "props": []
+    },
     "navigation-group": {
       "files": [
         "packages/ui/src/web/components/navigation-group/NavigationGroup.tsx"
@@ -7155,7 +7293,7 @@
           "prop": "variant",
           "component": "Skeleton",
           "sourceType": "SkeletonProps",
-          "type": "'text' | 'default'",
+          "type": "'circle' | 'image' | 'text' | 'default' | 'rectangle'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from SkeletonProps.",

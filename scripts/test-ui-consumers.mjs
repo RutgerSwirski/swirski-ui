@@ -12,6 +12,7 @@ import { verifyForms } from "./verify-ui-forms.mjs";
 import { verifyInteractions } from "./verify-ui-interactions.mjs";
 import { verifyStudioComponents } from "./verify-ui-studio-components.mjs";
 import { verifyCatalogue } from "./verify-ui-catalogue.mjs";
+import { verifyEditorial } from "./verify-ui-editorial.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const ui = join(root, "packages/ui");
@@ -139,6 +140,7 @@ async function verifyBrowsers(names, catalogueUrl) {
         await verifyThemes(browser, url, name);
         await verifyStudioComponents(browser, url, name);
         await verifyCatalogue(browser, catalogueUrl, name);
+        await verifyEditorial(browser, new URL("/editorial", catalogueUrl).href);
         console.log(`${name}: interaction, axe, motion, and form checks passed.`);
       } catch (error) {
         throw new Error(`Packed stylesheet failed in ${name} ${browser.version()}`, { cause: error });
@@ -173,6 +175,8 @@ try {
   mkdirSync(join(fixture, "app"));
   mkdirSync(join(fixture, "app/catalogue"));
   copyFileSync(join(root, "apps/docs/app/examples/catalogue/page.tsx"), join(fixture, "app/catalogue/page.tsx"));
+  mkdirSync(join(fixture, "app/editorial"));
+  copyFileSync(join(root, "scripts/fixtures/ui-consumer/EditorialPage.tsx"), join(fixture, "app/editorial/page.tsx"));
   for (const name of ["ThemeProbe.tsx", "CoexistenceProbe.tsx", "coexistence.module.css", "InteractionProbe.tsx", "FormProbe.tsx", "SemanticThemeProbe.tsx", "StudioComponentsProbe.tsx"]) {
     copyFileSync(join(root, "scripts/fixtures/ui-consumer", name), join(fixture, name));
   }

@@ -91,6 +91,9 @@ export const componentDocs: ComponentDoc[] = [
   toastComponentDoc,
   progressComponentDoc,
   loaderComponentDoc,
+  textLinkComponentDoc,
+  sectionComponentDoc,
+  figureComponentDoc,
   skeletonComponentDoc,
   radioGroupComponentDoc,
   sliderComponentDoc,
@@ -112,3 +115,6 @@ export const componentDocs: ComponentDoc[] = [
   mediaUploadFieldComponentDoc,
   tagPickerComponentDoc,
 ];
+import { textLinkComponentDoc } from "./text-link/component";
+import { sectionComponentDoc } from "./section/component";
+import { figureComponentDoc } from "./figure/component";

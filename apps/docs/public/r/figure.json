@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "figure",
+  "type": "registry:ui",
+  "title": "Figure",
+  "description": "Figure editorial primitive.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/figure/Figure.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type FigureProps = HTMLAttributes<HTMLElement>;\nexport type FigureCaptionProps = HTMLAttributes<HTMLElement>;\n\nexport const Figure = /* @__PURE__ */ forwardRef<HTMLElement, FigureProps>(\n  function Figure({ className, ...props }, ref) {\n    return <figure {...props} ref={ref} className={cn(\"m-0 min-w-0\", className)} {...swirskiAttrs(\"figure\")} />;\n  },\n);\n\nexport const FigureCaption = /* @__PURE__ */ forwardRef<HTMLElement, FigureCaptionProps>(\n  function FigureCaption({ className, ...props }, ref) {\n    return <figcaption {...props} ref={ref} className={cn(\"mt-2 text-sm text-[color:var(--sw-color-muted)]\", className)} {...swirskiAttrs(\"figure-caption\")} />;\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/figure/Figure.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/figure/index.ts",
+      "content": "export * from \"./Figure\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/figure/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/figure"
+  }
+}

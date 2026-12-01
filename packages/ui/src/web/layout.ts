@@ -9,3 +9,6 @@ export { Box } from "./components/box";
 export { Spacer } from "./components/spacer";
 export { AspectRatio } from "./components/aspect-ratio";
 export { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from "./components/empty-state";
+export * from "./components/text-link";
+export * from "./components/section";
+export * from "./components/figure";

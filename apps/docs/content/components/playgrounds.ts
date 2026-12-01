@@ -103,6 +103,9 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   toast: toastPlayground,
   progress: progressPlayground,
   loader: loaderPlayground,
+  "text-link": textLinkPlayground,
+  "section": sectionPlayground,
+  "figure": figurePlayground,
   skeleton: skeletonPlayground,
   "radio-group": radioGroupPlayground,
   slider: sliderPlayground,
@@ -123,3 +126,6 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   "viewport-video": viewportVideoPlayground,
   "filter-bar": filterBarPlayground,
 };
+import { textLinkPlayground } from "./text-link/playground";
+import { sectionPlayground } from "./section/playground";
+import { figurePlayground } from "./figure/playground";

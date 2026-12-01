@@ -110,3 +110,6 @@ export * from "./web/components/spacer";
 export * from "./web/components/aspect-ratio";
 export * from "./web/components/empty-state";
 export * from "./web/components/icon-button";
+export * from "./web/components/text-link";
+export * from "./web/components/section";
+export * from "./web/components/figure";

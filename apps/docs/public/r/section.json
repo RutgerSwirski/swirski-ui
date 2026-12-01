@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section",
+  "type": "registry:ui",
+  "title": "Section",
+  "description": "Section editorial primitive.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/section/Section.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type Ref } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system/presentation\";\n\nexport type SectionProps = HTMLAttributes<HTMLElement> & {\n  as?: \"section\" | \"article\" | \"aside\" | \"div\";\n  spacing?: \"none\" | \"sm\" | \"md\" | \"lg\";\n  width?: \"full\" | \"reading\";\n};\n\nconst padding = {\n  none: \"\",\n  sm: \"py-[calc(4*var(--sw-spacing-unit,0.25rem))] sm:py-[calc(6*var(--sw-spacing-unit,0.25rem))]\",\n  md: \"py-[calc(6*var(--sw-spacing-unit,0.25rem))] sm:py-[calc(10*var(--sw-spacing-unit,0.25rem))]\",\n  lg: \"py-[calc(10*var(--sw-spacing-unit,0.25rem))] sm:py-[calc(16*var(--sw-spacing-unit,0.25rem))]\",\n};\n\nexport const Section = /* @__PURE__ */ forwardRef<HTMLElement, SectionProps>(\n  function Section({ as: Element = \"section\", spacing = \"md\", width = \"full\", className, ...props }, ref) {\n    return <Element {...props} ref={ref as Ref<HTMLDivElement>}\n      className={cn(\"min-w-0\", padding[spacing], width === \"reading\" && \"mx-auto w-full max-w-prose\", className)}\n      {...swirskiAttrs(\"section\", { variant: width })} />;\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/section/Section.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/section/index.ts",
+      "content": "export * from \"./Section\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/section/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/section"
+  }
+}

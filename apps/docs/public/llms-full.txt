@@ -1195,6 +1195,25 @@ Props:
 - `asChild`: `boolean` default false - Renders the child as the root element.
 - `...divProps`: `HTMLAttributes<HTMLDivElement>` - Forwarded to the rendered container.
 
+### Figure
+
+Put FigureCaption first or last. Compose AspectRatio or ImageFrame around photos or video and give meaningful images alt text.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/figure
+Registry: https://ui.swirski.dev/r/figure.json
+Source: `packages/ui/src/components/figure`
+
+Import:
+```tsx
+import { Figure, FigureCaption } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Figure><div className="aspect-video bg-[var(--sw-color-paper)]" /><FigureCaption>Workshop material study</FigureCaption></Figure>
+```
+
 ### Flex
 
 Responsive flex direction, alignment, wrapping and spacing.
@@ -1279,6 +1298,25 @@ Composition:
 <Inline as="nav" gap={{ base: "xs", sm: "md" }} reverse><span>Draft</span><span>Preview</span></Inline>
 
 // Responsive values inherit from base, then sm (640px), then lg (1024px).
+```
+
+### Section
+
+Name significant sections with aria-labelledby. Compose Container or Stack for gutters and spacing between children.
+
+Category: Layout
+Docs: https://ui.swirski.dev/components/section
+Registry: https://ui.swirski.dev/r/section.json
+Source: `packages/ui/src/components/section`
+
+Import:
+```tsx
+import { Section } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Section aria-labelledby="sample-heading" width="reading"><h2 id="sample-heading">Workshop notes</h2><p>Made in small batches.</p></Section>
 ```
 
 ### Separator
@@ -1726,6 +1764,25 @@ Props:
 - `value`: `string` - Controlled active tab value.
 - `onValueChange`: `(value: string) => void` - Called when a tab is selected.
 - `TabsTrigger.value`: `string` required - Value this trigger activates.
+
+### Text Link
+
+Use descriptive text. For framework routing, pass renderLink in the same server module and forward its anchor props.
+
+Category: Navigation
+Docs: https://ui.swirski.dev/components/text-link
+Registry: https://ui.swirski.dev/r/text-link.json
+Source: `packages/ui/src/components/text-link`
+
+Import:
+```tsx
+import { TextLink } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<TextLink href="#details" underline="always">Read the details</TextLink>
+```
 
 ## Theming
 

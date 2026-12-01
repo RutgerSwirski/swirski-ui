@@ -1,5 +1,22 @@
 # Package performance audit
 
+## Phase 2 editorial measurements
+
+The packed editorial build measured 12,268 gzip bytes and 9,840 Brotli
+bytes for component CSS. The added rules cover Section’s responsive theme
+spacing, Skeleton shapes, scoped KeyValueList styling and link treatments.
+Card and Skeleton now select mutually exclusive background and radius
+styles. The component CSS ceilings are 12,550 gzip and 10,150 Brotli bytes,
+leaving 282 and 310 bytes of headroom respectively.
+
+The complete namespace added 54,983 gzip bytes in Vite and 55,563 in
+Next.js. The Vite ceiling remains 55,500 bytes. The Next.js ceiling is
+56,000 bytes, leaving 437 bytes of headroom. The isolated editorial
+fixture added 1,497 gzip bytes in Vite and zero client JavaScript in
+Next.js. Existing focused limits and static checks still apply.
+
+The measurements below are historical.
+
 The baseline is `f2acecc`, the merge of PR #63. The fixtures use an npm tarball
 installed in temporary applications outside the workspace. They build against
 Node 22.23.1, React and React DOM 19.3.1, Vite 8.4.0, and Next.js 16.4.6. The React
