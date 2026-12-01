@@ -13,7 +13,8 @@ export async function verifyEditorial(browser, url) {
       const [border, fill, shadow] = await style(`article[data-card="${variant}"]`, "borderTopWidth", "backgroundColor", "boxShadow");
       assert.equal(border === "0px", variant === "minimal");
       assert.equal(fill === "rgba(0, 0, 0, 0)", ["outline", "minimal"].includes(variant));
-      assert.equal(shadow === "none", variant !== "elevated");
+      const visibleShadow = shadow !== "none" && shadow.replace(/rgba\(0, 0, 0, 0\)(?: 0px){3,4}|[,\s]/g, "") !== "";
+      assert.equal(visibleShadow, variant === "elevated", `${variant} shadow: ${shadow}`);
     }
 
     const [width, height, radius, animation] = await style('[data-skeleton="circle"]', "width", "height", "borderTopLeftRadius", "animationName");
@@ -22,7 +23,7 @@ export async function verifyEditorial(browser, url) {
     assert.equal(animation, "none");
     assert.deepEqual(await style('[data-skeleton="image"]', "width", "height"), ["120px", "90px"]);
     assert.deepEqual(await style('[data-skeleton="text"]', "width", "height"), ["90px", "16px"]);
-    await page.locator("figure > figcaption").getByText("Material study").waitFor();
+    assert.equal(await page.locator("figure > figcaption").textContent(), "Material study");
 
     assert.deepEqual(await style('[data-summary="compact"] > div', "paddingTop"), ["6px"]);
     assert.ok(["end", "right"].includes((await style('[data-summary="compact"] dd', "textAlign"))[0]));
