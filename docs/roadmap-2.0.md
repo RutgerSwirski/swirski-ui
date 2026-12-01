@@ -14,11 +14,11 @@ Completed in [PR #71](https://github.com/RutgerSwirski/swirski-ui/pull/71), merg
 
 ## Phase 3: essential advanced forms
 
-On `feat/advanced-form-components`, implement only Combobox, MultiSelect and NumberInput. Reuse Field, controlled-state, form-validation, floating, portal and overlay infrastructure. Cover native submission and reset, external form ownership, required and disabled behavior, editable-combobox accessibility, IME input, dynamic options, repeated multi-select values and intermediate numeric editing states. Networking and form-library integrations remain application-owned and optional.
+Completed in [PR #73](https://github.com/RutgerSwirski/swirski-ui/pull/73), merged on December 1, 2026 at `55de77d`. Phase 3 added Combobox, MultiSelect and NumberInput with native form ownership, controlled values and reset support. See the [integration guide](advanced-forms.md) and [final measurements](package-performance.md#phase-3-advanced-form-measurements).
 
 ## Phase 4: essential interactions
 
-On `feat/essential-interaction-primitives`, implement AlertDialog on the existing Dialog and overlay architecture with safe focus, dismissal and asynchronous-confirmation behavior. Add Collapsible only if it provides meaningful value beyond Accordion or native `details`/`summary`. Command, ToggleGroup, ContextMenu, DataTable, Calendar and DatePicker are excluded from 2.0.
+On `feat/essential-interaction-primitives`, implement AlertDialog on the existing Dialog and overlay architecture with safe focus, dismissal and asynchronous confirmation. Native `details` and `summary` cover simple disclosures, and Accordion covers coordinated controlled disclosures. Standalone Collapsible is deferred until a consumer needs it. Command, ToggleGroup, ContextMenu, DataTable, Calendar and DatePicker are excluded from 2.0.
 
 ## Phase 5: adoption and release readiness
 
