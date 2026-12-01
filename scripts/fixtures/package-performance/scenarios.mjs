@@ -38,4 +38,8 @@ export const scenarios = {
     imports: 'import { Combobox, MultiSelect, NumberInput } from "@swirski/ui";',
     content: '<main><form><Combobox aria-label="Material" name="material" options={[{ value: "linen", label: "Linen" }]} /><MultiSelect aria-label="Finishes" name="finish" options={[{ value: "wash", label: "Wash" }]} /><NumberInput aria-label="Weight" name="weight" step={0.1} steppers /></form></main>',
   },
+  alertDialog: {
+    imports: 'import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from "@swirski/ui";',
+    content: '<main><AlertDialog><AlertDialogTrigger>Delete sample</AlertDialogTrigger><AlertDialogContent><AlertDialogTitle>Delete the sample?</AlertDialogTitle><AlertDialogDescription>This action cannot be undone.</AlertDialogDescription><AlertDialogCancel /><AlertDialogAction>Delete</AlertDialogAction></AlertDialogContent></AlertDialog></main>',
+  },
 };

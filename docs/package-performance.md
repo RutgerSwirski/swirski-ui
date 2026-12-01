@@ -1,5 +1,18 @@
 # Package performance audit
 
+## Phase 4 AlertDialog measurements
+
+The packed AlertDialog fixture added 8,974 gzip bytes in Vite and 20,395
+in Next.js, including Dialog, Button and their overlay dependencies. The
+fixture limits are 9,400 and 21,000 bytes. Both bundlers verify AlertDialog
+is absent from unrelated focused routes, including the existing Dialog fixture.
+
+The complete namespace added 58,776 gzip bytes in Vite and 59,289 in
+Next.js. The corresponding ceilings are 59,250 and 59,800 to cover the
+new confirmation components and shared focus behavior. Packed CSS is
+12,359 gzip and 9,933 Brotli bytes. Existing focused, CSS and zero-client
+JavaScript limits continue to apply.
+
 ## Phase 3 advanced form measurements
 
 The final packed advanced-form fixture added 16,556 gzip bytes in Vite and

@@ -1,4 +1,5 @@
 import type { ComponentDoc } from "../types";
+import { alertDialogComponentDoc } from "./alert-dialog/component";
 import { stackComponentDoc } from "./stack/component";
 import { inlineComponentDoc } from "./inline/component";
 import { flexComponentDoc } from "./flex/component";
@@ -98,6 +99,7 @@ export const componentDocs: ComponentDoc[] = [
   multiSelectComponentDoc,
   numberInputComponentDoc,
   skeletonComponentDoc,
+  alertDialogComponentDoc,
   radioGroupComponentDoc,
   sliderComponentDoc,
   imageFrameComponentDoc,

@@ -274,6 +274,34 @@ Props:
 - `AccordionContent.className`: `string` - Adds classes to the content panel.
 - `...detailsProps`: `DetailsHTMLAttributes<HTMLDetailsElement>` - Forwarded to each accordion item.
 
+### Alert Dialog
+
+Confirm an important action with an accessible title, description and initial focus on Cancel. Tab moves between controls, Escape requests dismissal and focus returns to the trigger.
+
+Category: Disclosure & Overlays
+Docs: https://ui.swirski.dev/components/alert-dialog
+Registry: https://ui.swirski.dev/r/alert-dialog.json
+Source: `packages/ui/src/components/alert-dialog`
+Copy dependencies: `dialog`, `button`
+
+Import:
+```tsx
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger>Delete piece</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete this piece?</AlertDialogTitle>
+    <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+    <AlertDialogCancel />
+    <AlertDialogAction onClick={deletePiece}>Delete piece</AlertDialogAction>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
 ### Dialog
 
 A modal overlay for confirmations, details and focused forms.

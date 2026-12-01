@@ -164,6 +164,8 @@ export type UseModalOverlayOptions = {
   lockScroll?: boolean;
   onEscape: () => void;
   open: boolean;
+  dismissOnBackdrop?: boolean;
+  initialFocusSelector?: string;
   restoreFocus?: boolean;
   trapFocus?: boolean;
 };
@@ -171,6 +173,8 @@ export type UseModalOverlayOptions = {
 export function useModalOverlay({
   autoFocus = true,
   contentRef,
+  dismissOnBackdrop = true,
+  initialFocusSelector,
   lockScroll = true,
   onEscape,
   open,
@@ -187,7 +191,7 @@ export function useModalOverlay({
     open, contentRef, onEscape, modal: true,
     onOutside: (event) => {
       const target = event.composedPath()[0] as Element | undefined;
-      if (event.button === 0 && target?.parentNode === contentRef.current?.parentNode &&
+      if (dismissOnBackdrop && event.button === 0 && target?.parentNode === contentRef.current?.parentNode &&
           target?.hasAttribute?.("data-swirski-backdrop")) onEscape();
     },
   });
@@ -206,7 +210,7 @@ export function useModalOverlay({
           if (contentRef.current &&
               isActiveModal() &&
               !inPortalledLayer(activeElement(owner))) {
-            focusInitialElement(contentRef.current);
+            focusInitialElement(contentRef.current, initialFocusSelector);
           }
         })
       : undefined;
@@ -231,7 +235,7 @@ export function useModalOverlay({
       const path = event.composedPath();
       if (trapFocus && isActiveModal() && contentRef.current &&
           !path.includes(contentRef.current) && !portalledContent().some((content) => path.includes(content))) {
-        focusInitialElement(contentRef.current);
+        focusInitialElement(contentRef.current, initialFocusSelector);
       }
     };
 
@@ -269,5 +273,5 @@ export function useModalOverlay({
         focusInitialElement(activeModal);
       }
     };
-  }, [autoFocus, contentRef, lockScroll, open, restoreFocus, trapFocus]);
+  }, [autoFocus, contentRef, initialFocusSelector, lockScroll, open, restoreFocus, trapFocus]);
 }

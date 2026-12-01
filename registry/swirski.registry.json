@@ -24,6 +24,7 @@
     { "name": "cursor", "category": "interaction", "description": "Custom cursor provider and picker.", "source": "packages/ui/src/components/cursor", "dependencies": ["use-reduced-motion"] },
     { "name": "diagonal-lines", "category": "backgrounds", "description": "Diagonal stripe background primitive.", "source": "packages/ui/src/components/diagonal-lines" },
     { "name": "dialog", "category": "interaction", "description": "Modal overlay primitive.", "source": "packages/ui/src/components/dialog", "dependencies": ["use-portal-root", "use-controllable-state"] },
+    { "name": "alert-dialog", "category": "interaction", "description": "Safe confirmation for important actions.", "source": "packages/ui/src/components/alert-dialog", "dependencies": ["dialog", "button"] },
     { "name": "dot-grid", "category": "backgrounds", "description": "Dot grid background primitive.", "source": "packages/ui/src/components/dot-grid" },
     { "name": "drawer", "category": "interaction", "description": "Side sheet primitive.", "source": "packages/ui/src/components/drawer", "dependencies": ["use-portal-root", "use-controllable-state"] },
     { "name": "dropdown-menu", "category": "interaction", "description": "Compact action menu.", "source": "packages/ui/src/components/dropdown-menu", "dependencies": ["use-portal-root", "use-controllable-state"] },

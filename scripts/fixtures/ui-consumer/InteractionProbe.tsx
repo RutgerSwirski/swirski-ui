@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Accordion, AccordionItem, AccordionTrigger, AccordionContent, Button, Card,
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
   Checkbox, CursorPicker, CursorProvider, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
   Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger,
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
@@ -14,6 +15,40 @@ import {
 } from "@swirski/ui";
 
 const options = [{ value: "blue", label: "Blue" }, { value: "red", label: "Red" }];
+
+function ConfirmationProbe() {
+  const [open, setOpen] = useState(false);
+  const [attempts, setAttempts] = useState(0);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
+  const [submissions, setSubmissions] = useState(0);
+  return <SwirskiProvider theme={{ colorSurface: "#fdf1df" }}>
+    <form id="alert-probe-form" onSubmit={(event) => {
+      event.preventDefault();
+      setSubmissions((count) => count + 1);
+    }}>
+      <AlertDialog open={open} onOpenChange={(next) => { if (!pending) setOpen(next); }}>
+        <AlertDialogTrigger asChild><Button>Delete archived piece</Button></AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>Delete the archived piece?</AlertDialogTitle>
+          <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+          <AlertDialogAction form="alert-probe-form" loading={pending} closeOnAction={false} onClick={async () => {
+            setPending(true);
+            await new Promise((resolve) => setTimeout(resolve, 350));
+            setPending(false);
+            setAttempts(attempts + 1);
+            if (attempts === 0) setError(true);
+            else setOpen(false);
+          }}>Confirm deletion</AlertDialogAction>
+          <AlertDialogCancel form="alert-probe-form" disabled={pending} />
+          {error && <p role="status">Deletion failed</p>}
+        </AlertDialogContent>
+      </AlertDialog>
+      <output data-alert-attempts>{attempts}</output>
+      <output data-alert-submissions>{submissions}</output>
+    </form>
+  </SwirskiProvider>;
+}
 
 function Menu() {
   return (
@@ -152,6 +187,7 @@ export function InteractionProbe({ initiallyOpen = false, siblings = false }) {
           <CursorPicker />
           <Button data-motion-demo>Motion demo</Button>
         </CursorProvider>
+        <ConfirmationProbe />
         <div data-motion-fixture>
           <Card>
             <span data-consumer-motion style={{ transition: "opacity 1s" }}>Consumer content</span>

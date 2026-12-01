@@ -3087,6 +3087,447 @@
         }
       ]
     },
+    "alert-dialog": {
+      "files": [
+        "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+      ],
+      "props": [
+        {
+          "name": "AlertDialog.children",
+          "prop": "children",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Generated from AlertDialogProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialog.defaultOpen",
+          "prop": "defaultOpen",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial uncontrolled open state. Defaults to false.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialog.onOpenChange",
+          "prop": "onOpenChange",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "Generated from AlertDialogProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialog.open",
+          "prop": "open",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state. Pair with onOpenChange.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialog.size",
+          "prop": "size",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Generated from AlertDialogProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialog.tone",
+          "prop": "tone",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "'default'",
+          "required": false,
+          "description": "Deprecated. Omit this prop. The component uses the only supported value by default.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialog.variant",
+          "prop": "variant",
+          "component": "AlertDialog",
+          "sourceType": "AlertDialogProps",
+          "type": "'default' | 'compact'",
+          "required": false,
+          "description": "Generated from AlertDialogProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTrigger.asChild",
+          "prop": "asChild",
+          "component": "AlertDialogTrigger",
+          "sourceType": "AlertDialogTriggerProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogTriggerProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTrigger.size",
+          "prop": "size",
+          "component": "AlertDialogTrigger",
+          "sourceType": "AlertDialogTriggerProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Generated from AlertDialogTriggerProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTrigger.tone",
+          "prop": "tone",
+          "component": "AlertDialogTrigger",
+          "sourceType": "AlertDialogTriggerProps",
+          "type": "'default'",
+          "required": false,
+          "description": "Deprecated. Omit this prop. The component uses the only supported value by default.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTrigger.variant",
+          "prop": "variant",
+          "component": "AlertDialogTrigger",
+          "sourceType": "AlertDialogTriggerProps",
+          "type": "'default' | 'compact'",
+          "required": false,
+          "description": "Generated from AlertDialogTriggerProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTitle.asChild",
+          "prop": "asChild",
+          "component": "AlertDialogTitle",
+          "sourceType": "AlertDialogTitleProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTitle.size",
+          "prop": "size",
+          "component": "AlertDialogTitle",
+          "sourceType": "AlertDialogTitleProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Generated from AlertDialogTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTitle.tone",
+          "prop": "tone",
+          "component": "AlertDialogTitle",
+          "sourceType": "AlertDialogTitleProps",
+          "type": "'default'",
+          "required": false,
+          "description": "Deprecated. Omit this prop. The component uses the only supported value by default.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogTitle.variant",
+          "prop": "variant",
+          "component": "AlertDialogTitle",
+          "sourceType": "AlertDialogTitleProps",
+          "type": "'default' | 'compact'",
+          "required": false,
+          "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogDescription.asChild",
+          "prop": "asChild",
+          "component": "AlertDialogDescription",
+          "sourceType": "AlertDialogDescriptionProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogDescriptionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogDescription.size",
+          "prop": "size",
+          "component": "AlertDialogDescription",
+          "sourceType": "AlertDialogDescriptionProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogDescription.tone",
+          "prop": "tone",
+          "component": "AlertDialogDescription",
+          "sourceType": "AlertDialogDescriptionProps",
+          "type": "'default'",
+          "required": false,
+          "description": "Deprecated. Omit this prop. The component uses the only supported value by default.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogDescription.variant",
+          "prop": "variant",
+          "component": "AlertDialogDescription",
+          "sourceType": "AlertDialogDescriptionProps",
+          "type": "'default' | 'compact'",
+          "required": false,
+          "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogContent.size",
+          "prop": "size",
+          "component": "AlertDialogContent",
+          "sourceType": "AlertDialogContentProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Generated from AlertDialogContentProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogContent.tone",
+          "prop": "tone",
+          "component": "AlertDialogContent",
+          "sourceType": "AlertDialogContentProps",
+          "type": "'default'",
+          "required": false,
+          "description": "Deprecated. Omit this prop. The component uses the only supported value by default.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogContent.variant",
+          "prop": "variant",
+          "component": "AlertDialogContent",
+          "sourceType": "AlertDialogContentProps",
+          "type": "'default' | 'compact'",
+          "required": false,
+          "description": "Generated from AlertDialogContentProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.children",
+          "prop": "children",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "ReactNode",
+          "required": false,
+          "defaultValue": "\"Cancel\"",
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.className",
+          "prop": "className",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.disabled",
+          "prop": "disabled",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.icon",
+          "prop": "icon",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "'arrow-up-right' | 'github'",
+          "required": false,
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.iconSide",
+          "prop": "iconSide",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "'left' | 'right'",
+          "required": false,
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.loading",
+          "prop": "loading",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevent activation and expose a busy state while an action is pending.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.size",
+          "prop": "size",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.tone",
+          "prop": "tone",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "description": "Button color. Defaults to blue unless a legacy color variant is supplied.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.variant",
+          "prop": "variant",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "'solid' | 'outline' | 'ghost' | 'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "defaultValue": "\"outline\"",
+          "description": "Visual treatment. Defaults to solid. Color values here are legacy aliases.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogCancel.withShadow",
+          "prop": "withShadow",
+          "component": "AlertDialogCancel",
+          "sourceType": "AlertDialogCancelProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogCancelProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.children",
+          "prop": "children",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.className",
+          "prop": "className",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.closeOnAction",
+          "prop": "closeOnAction",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Set false when dismissal depends on the outcome of an operation.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.disabled",
+          "prop": "disabled",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.icon",
+          "prop": "icon",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "'arrow-up-right' | 'github'",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.iconSide",
+          "prop": "iconSide",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "'left' | 'right'",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.loading",
+          "prop": "loading",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevent activation and expose a busy state while an action is pending.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.size",
+          "prop": "size",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.tone",
+          "prop": "tone",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "defaultValue": "\"red\"",
+          "description": "Button color. Defaults to blue unless a legacy color variant is supplied.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.variant",
+          "prop": "variant",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "'solid' | 'outline' | 'ghost' | 'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "description": "Visual treatment. Defaults to solid. Color values here are legacy aliases.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "name": "AlertDialogAction.withShadow",
+          "prop": "withShadow",
+          "component": "AlertDialogAction",
+          "sourceType": "AlertDialogActionProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from AlertDialogActionProps.",
+          "sourceFile": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx"
+        }
+      ]
+    },
     "dot-grid": {
       "files": [
         "packages/ui/src/web/components/dot-grid/DotGrid.tsx"

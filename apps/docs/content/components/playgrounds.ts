@@ -11,6 +11,7 @@ import { iconButtonPlayground } from "./icon-button/playground";
 import { emptyStatePlayground } from "./empty-state/playground";
 import { badgePlayground } from "./badge/playground";
 import { alertPlayground } from "./alert/playground";
+import { alertDialogPlayground } from "./alert-dialog/playground";
 import { buttonPlayground } from "./button/playground";
 import { cardPlayground } from "./card/playground";
 import { fieldPlayground } from "./field/playground";
@@ -110,6 +111,7 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   "multi-select": multiSelectPlayground,
   "number-input": numberInputPlayground,
   skeleton: skeletonPlayground,
+  "alert-dialog": alertDialogPlayground,
   "radio-group": radioGroupPlayground,
   slider: sliderPlayground,
   avatar: avatarPlayground,
