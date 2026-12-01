@@ -30,4 +30,8 @@ export const scenarios = {
     imports: 'import * as ui from "@swirski/ui";',
     content: '<main><ui.SwirskiProvider><ui.Button>Save</ui.Button><output>{Object.keys(ui).sort().join(", ")}</output></ui.SwirskiProvider></main>',
   },
+  editorial: {
+    imports: 'import { Section, Figure, FigureCaption, TextLink } from "@swirski/ui";',
+    content: '<main><Section aria-label="Workshop"><Figure><div>Media</div><FigureCaption>Material study</FigureCaption></Figure><TextLink href="/pieces">Browse pieces</TextLink></Section></main>',
+  },
 };

@@ -16,6 +16,7 @@ import {
 
 export const cardPlayground: PlaygroundDefinition = {
   controls: [
+    { name: "minimal", label: "Borderless", type: "boolean", defaultValue: false },
     {
       name: "title",
       label: "title",
@@ -45,6 +46,7 @@ export const cardPlayground: PlaygroundDefinition = {
     return (
       <Card
         className="max-w-sm"
+        variant={values.minimal ? "minimal" : "elevated"}
         tone={cardSurfaceTones[surface]}
         interactive={booleanValue(values, "interactive")}
       >
@@ -64,6 +66,7 @@ export const cardPlayground: PlaygroundDefinition = {
 
     return `<Card
   className="max-w-sm"
+  variant="${values.minimal ? "minimal" : "elevated"}"
   tone=${jsxString(tone)}
   interactive={${interactive}}
 >

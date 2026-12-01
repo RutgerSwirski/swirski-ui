@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-link",
+  "type": "registry:ui",
+  "title": "Text Link",
+  "description": "TextLink editorial primitive.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/text-link/TextLink.tsx",
+      "content": "import { forwardRef, type AnchorHTMLAttributes, type ReactElement, type RefAttributes } from \"react\";\nimport { cn, focusVisibleStyles, swirskiAttrs } from \"../../system\";\n\ntype LinkAttributes = AnchorHTMLAttributes<HTMLAnchorElement>;\nexport type TextLinkProps = LinkAttributes & {\n  tone?: \"default\" | \"blue\" | \"red\" | \"yellow\";\n  underline?: \"always\" | \"hover\" | \"none\";\n  variant?: \"inline\" | \"standalone\";\n  renderLink?: (props: LinkAttributes & RefAttributes<HTMLAnchorElement>) => ReactElement;\n};\n\nconst tones = {\n  default: \"text-[color:var(--sw-color-ink)]\",\n  blue: \"text-[color:var(--sw-color-blue-text)]\",\n  red: \"text-[color:var(--sw-color-red-text)]\",\n  yellow: \"text-[color:var(--sw-color-yellow-text)]\",\n};\n\nexport const TextLink = /* @__PURE__ */ forwardRef<HTMLAnchorElement, TextLinkProps>(\n  function TextLink({ tone = \"default\", underline = \"always\", variant = \"inline\", className, renderLink, ...props }, ref) {\n    const link = {\n      ...props, ref,\n      className: cn(tones[tone], \"underline-offset-4\", focusVisibleStyles,\n        underline === \"always\" && \"underline\",\n        underline === \"hover\" && \"hover:underline focus-visible:underline\",\n        underline === \"none\" && \"no-underline\",\n        variant === \"standalone\" && \"inline-block font-bold\", className),\n      ...swirskiAttrs(\"text-link\", { tone, variant }),\n    };\n    return renderLink ? renderLink(link) : <a {...link} />;\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/text-link/TextLink.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/text-link/index.ts",
+      "content": "export * from \"./TextLink\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/text-link/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "layout"
+  ],
+  "meta": {
+    "swirskiCategory": "layout",
+    "swirskiSource": "packages/ui/src/components/text-link"
+  }
+}

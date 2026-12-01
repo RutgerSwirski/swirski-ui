@@ -4,9 +4,9 @@ import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, ReactNode, forwardRef } from "react";
 import { CardSizeContext } from "./CardSizeContext";
 import type { PolymorphicComponent } from "../../system";
-import { Slot, cn, swirskiAttrs } from "../../system";
+import { Slot, cn, focusVisibleStyles, swirskiAttrs } from "../../system";
 
-export type CardVariant = "elevated" | "flat" | "outline";
+export type CardVariant = "elevated" | "flat" | "outline" | "minimal";
 export type CardSize = "sm" | "md" | "lg";
 export type CardTone = "default" | "white" | "yellow" | "blue" | "black";
 
@@ -41,6 +41,7 @@ const variantStyles: Record<CardVariant, string> = {
   elevated: "",
   flat: "shadow-none",
   outline: "bg-transparent shadow-none",
+  minimal: "border-0 bg-transparent shadow-none",
 };
 
 const outlineToneStyles: Partial<Record<CardTone, string>> = {
@@ -82,6 +83,7 @@ export const Card = /* @__PURE__ */ namedComponent("Card", () => forwardRef<HTML
             ? outlineToneStyles[tone] ?? "text-[color:var(--sw-color-ink)]"
             : toneStyles[tone],
           variantStyles[variant],
+          asChild && focusVisibleStyles,
           resolvedWithShadow && shadowStyles[size],
           interactive && interactiveStyles,
           interactive && resolvedWithShadow && interactiveShadowStyles,
