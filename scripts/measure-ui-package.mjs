@@ -8,6 +8,7 @@ import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import { scenarios } from "./fixtures/package-performance/scenarios.mjs";
+import { consumerRoutes } from "./fixtures/package-performance/consumer-routes.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const ui = join(root, "packages/ui");
@@ -253,12 +254,23 @@ createRoot(document.querySelector("#root")!).render(${content});`);
       write(`app/${name}/page.tsx`, `${cssImport}\n${routeImports}\nexport default function Page() { return ${routeContent}; }`);
     }
     result.next = { ms: 0, routes: {} };
+    for (const [name, { client, mixed, imports, content }] of Object.entries(consumerRoutes)) {
+      mkdirSync(join(fixture, "app", name));
+      if (mixed) {
+        write(`app/${name}/counter.tsx`, '"use client";\nimport { useState } from "react";\nimport { Button } from "@swirski/ui";\nexport default function Counter() { const [count, setCount] = useState(0); return <Button onClick={() => setCount(count + 1)}>{count}</Button>; }');
+      }
+      write(`app/${name}/page.tsx`, `${client ? '"use client";\n' : ""}import "@swirski/ui/styles.css";\n${mixed ? 'import Counter from "./counter";\n' : ""}${imports}\nexport default function Page() { return ${content}; }`);
+    }
     function readNextRoute(name) {
       const html = readFileSync(join(fixture, ".next/server/app", `${name}.html`), "utf8");
       const chunks = [...new Set([...html.matchAll(/(?:src|href)="\/_next\/([^"]+\.(?:js|css))"/g)].map((match) => join(fixture, ".next", match[1])))];
       const scripts = js(chunks);
+      const source = scripts.map((path) => readFileSync(path, "utf8")).join("\n");
       return {
         javascript: sizes(scripts),
+        ...(consumerRoutes[name] && {
+          unrelatedComponents: consumerRoutes[name].excludes.filter((component) => source.includes(component)),
+        }),
         advancedFormsMarker: scripts.some((path) => /selection-popup|Decrease value/.test(readFileSync(path, "utf8"))),
         css: sizes(chunks.filter((path) => path.endsWith(".css"))),
         serverMarkup: html.includes("<main"),
@@ -273,6 +285,10 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     result.next.ms += timed(() => run("npm", ["exec", "--", "next", "build"])).ms;
     for (const name of Object.keys(cases).filter((name) => !isolated.has(name))) {
       result.next.routes[name] = readNextRoute(name);
+    }
+    for (const name of Object.keys(consumerRoutes)) {
+      result.next.routes[name] = readNextRoute(name);
+      rmSync(join(fixture, "app", name), { recursive: true });
     }
     result.next.serverJavascript = sizes(js(files(join(fixture, ".next/server"))));
 
@@ -328,6 +344,10 @@ createRoot(document.querySelector("#root")!).render(${content});`);
     }
     if (result.next) {
       const routes = result.next.routes;
+      for (const [name, { budget }] of Object.entries(consumerRoutes)) {
+        assert.deepEqual(routes[name].unrelatedComponents, [], `Next.js ${name} retained unrelated components`);
+        checkBudget(`Next.js ${name} incremental gzip`, routes[name].javascript.gzip - routes.react.javascript.gzip, budget);
+      }
       assert.ok(routes.static.progressMarkup, "Static route is missing Progress server markup");
       assert.ok(routes.layout.layoutMarkup, "Layout route is missing server-rendered Stack or EmptyState");
       assert.ok(routes.catalogue.catalogueMarkup, "Catalogue route is missing native server markup");
