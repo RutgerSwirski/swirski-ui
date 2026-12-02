@@ -1,13 +1,12 @@
 import { defineConfig } from "tsup";
+import { webEntries } from "./scripts/web-entries.mjs";
 
 export default defineConfig([
   {
     entry: {
-      "web-client": "src/index.ts",
-      "web-primitives": "src/web/primitives.ts",
-      "web-static": "src/web/static.ts",
+      ...Object.fromEntries(webEntries.map(({ name, source }) => [name, source])),
       "web-layout": "src/web/layout.ts",
-      "web-theme": "src/web/theme/theme-tokens.ts",
+      "web-theme-tokens": "src/web/theme/theme-tokens.ts",
       "native/index": "src/native/index.ts",
     },
     format: ["esm"],

@@ -327,3 +327,20 @@ the measured browser bundles.
 The Metro fixture verifies iOS production JavaScript output and package-export
 resolution with Metro 0.81.5 and React Native 0.76.9. It does not measure Hermes
 bytecode, iOS or Android application binaries, or on-device runtime performance.
+## Client boundaries in the packed web entry
+
+The root export remains `@swirski/ui`. The build derives internal component-family entry points from the source barrel, preserves its declaration entry, and emits explicit named re-exports from the generated JS facade. React client directives sit on the relevant family entries. The existing static layout, native form and pure theme exports remain available from the server. Internal chunks are implementation details and are outside the public export map.
+
+A single client namespace caused real Dev routes to retain unused gallery, advanced form and notification code. Generating smaller entries while keeping wildcard re-exports still leaked those implementations. Explicit names let Turbopack resolve the actual client boundaries. Dev retained its theme provider, cursor, dock, navigation and mobile menu throughout the comparison.
+
+| Dev route | Original gzip | Migration gzip | Candidate gzip | Original / migration / candidate UI source bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Homepage | 242,229 | 258,676 | 225,949 | 102,400 / 215,038 / 70,530 |
+| Contact | 224,397 | 253,740 | 222,020 | 102,400 / 215,038 / 77,423 |
+| Brainial | 232,707 | 257,637 | 224,232 | 102,400 / 215,038 / 67,667 |
+
+The isolated Dev candidate uses Next.js 16.2.4 and React 19.2.4. Gzip totals sum distinct initial script references compressed individually with Node's default gzip. Attribution sums Swirski UI browser JavaScript source parts from `next experimental-analyze --output`, before compression. Cursor and navigation remain shared at approximately 13.9 KB and 10.7 KB respectively. The sampled initial scripts contain no ImageGallery, MultiSelect, NumberInput or ToastViewport markers. ViewportVideo appears on the homepage and NativeSelect on contact.
+
+Reproduce the packed fixtures with `pnpm install --frozen-lockfile`, `pnpm build:ui` and `pnpm measure:ui --skip-build --next --check`. The existing CI job runs this command. The new routes cover static rendering, a portfolio shell, contact, video and gallery separately, providers, and a mixed server/client page. They report raw, gzip and Brotli sizes, with budgets above the framework control and checks for unrelated implementation markers independent of chunk filenames.
+
+To reproduce the Dev comparison, pack the built package with `npm pack --ignore-scripts` from `packages/ui`. In an isolated Dev worktree at the migration revision, install the archive and run `pnpm build` then `pnpm start` with dummy email configuration and mocked transport. Sum gzip for each distinct script referenced by the initial HTML. Keep the candidate out of the Dev migration lockfile until the upstream change is merged.

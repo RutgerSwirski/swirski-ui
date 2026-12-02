@@ -82,7 +82,7 @@ try {
       visit(declarations[key]);
     }
   }
-  for (const entry of ["web-client", "web-primitives", "web-static", "web-theme", "web-layout"]) {
+  for (const entry of ["web-button", "web-navbar", "web-separator", "web-theme-tokens", "web-layout"]) {
     assert.ok(reachable.has(`dist/${entry}.js`), `Internal entry is not reachable: ${entry}`);
   }
 

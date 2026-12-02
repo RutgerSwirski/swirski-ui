@@ -12,7 +12,9 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import ts from "typescript";
 import { scopeComponentStyles } from "./scope-component-styles.mjs";
+import { webEntries } from "./web-entries.mjs";
 
 const require = createRequire(import.meta.url);
 const packageDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -25,16 +27,28 @@ const nativeLicensesDir = join(distDir, "native", "licenses");
 copyFileSync(join(packageDir, "../../LICENSE"), join(distDir, "LICENSE"));
 
 // Keep client-only exports behind their own boundary. The facade itself can run on the server.
-for (const entry of ["web-client", "web-primitives"]) {
-  const path = join(distDir, `${entry}.js`);
+for (const { name, client } of webEntries) {
+  if (!client) continue;
+  const path = join(distDir, `${name}.js`);
   writeFileSync(path, '"use client";\n' + readFileSync(path, "utf8"));
 }
+const serverOverrides = {
+  "web-layout": ["LinkPagination", "NativeFilterBar", "NativeSelect"],
+  "web-theme-tokens": ["createSwirskiTheme", "resolveSwirskiTheme", "swirskiDefaultTheme", "swirskiDarkTheme", "swirskiThemePresets"],
+};
+const serverNames = new Set(Object.values(serverOverrides).flat());
+const exportNames = (names, entry) => `export { ${names.join(", ")} } from "./${entry}.js";`;
 const webFacade = [
-  'export * from "./web-client.js";',
-  'export { Button, Card, CardBadge, CardContent, CardMedia, CardMeta, CardTitle, Field, FieldDescription, FieldError, FieldHint, FieldLabel, Input, InputField, Label, Textarea, SwirskiProvider, useSwirskiTheme } from "./web-primitives.js";',
-  'export { Separator, Skeleton, Progress, Loader } from "./web-static.js";',
-  'export { AspectRatio, Box, EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle, Figure, FigureCaption, Flex, Inline, LinkPagination, NativeFilterBar, NativeSelect, NavigationGroup, NavigationItem, Section, Spacer, Stack, TextLink } from "./web-layout.js";',
-  'export { createSwirskiTheme, resolveSwirskiTheme, swirskiDefaultTheme, swirskiDarkTheme, swirskiThemePresets } from "./web-theme.js";',
+  ...webEntries.map(({ name, reexport }) => {
+    if (!reexport.startsWith("export *")) return reexport;
+    const source = ts.createSourceFile(name + ".js", readFileSync(join(distDir, name + ".js"), "utf8"), ts.ScriptTarget.Latest);
+    const names = source.statements.flatMap((statement) =>
+      ts.isExportDeclaration(statement) && statement.exportClause && ts.isNamedExports(statement.exportClause)
+        ? statement.exportClause.elements.map(({ name }) => name.text).filter((name) => !serverNames.has(name))
+        : []);
+    return names.length ? exportNames(names, name) : "";
+  }),
+  ...Object.entries(serverOverrides).map(([entry, names]) => exportNames(names, entry)),
 ].join("\n") + "\n";
 writeFileSync(join(distDir, "index.js"), webFacade);
 
