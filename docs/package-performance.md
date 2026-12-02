@@ -343,4 +343,16 @@ The isolated Dev candidate uses Next.js 16.2.4 and React 19.2.4. Gzip totals sum
 
 Reproduce the packed fixtures with `pnpm install --frozen-lockfile`, `pnpm build:ui` and `pnpm measure:ui --skip-build --next --check`. The existing CI job runs this command. The new routes cover static rendering, a portfolio shell, contact, video and gallery separately, providers, and a mixed server/client page. They report raw, gzip and Brotli sizes, with budgets above the framework control and checks for unrelated implementation markers independent of chunk filenames.
 
+| Packed Next.js route | Additional raw B | Additional gzip B | Gzip budget B |
+| --- | ---: | ---: | ---: |
+| Static | 0 | 0 | 0 |
+| Portfolio | 85,856 | 26,889 | 31,000 |
+| Contact | 18,352 | 5,274 | 7,000 |
+| Video | 4,832 | 2,231 | 3,200 |
+| Gallery | 26,010 | 8,499 | 10,500 |
+| Providers | 42,469 | 12,055 | 15,000 |
+| Mixed | 8,606 | 3,284 | 4,500 |
+
+All seven emitted route samples were clear of their excluded implementation markers.
+
 To reproduce the Dev comparison, pack the built package with `npm pack --ignore-scripts` from `packages/ui`. In an isolated Dev worktree at the migration revision, install the archive and run `pnpm build` then `pnpm start` with dummy email configuration and mocked transport. Sum gzip for each distinct script referenced by the initial HTML. Keep the candidate out of the Dev migration lockfile until the upstream change is merged.
