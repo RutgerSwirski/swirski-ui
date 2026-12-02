@@ -1,6 +1,7 @@
 export * from "./web/components/accordion/index";
 
 export * from "./web/components/alert/index";
+export * from "./web/components/alert-dialog";
 
 export * from "./web/components/app-shell/index";
 

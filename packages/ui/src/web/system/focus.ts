@@ -25,8 +25,11 @@ function hasDisplayNoneAncestor(element: HTMLElement) {
   return false;
 }
 
-export function focusInitialElement(container: HTMLElement) {
-  const firstFocusable = getFocusableElements(container)[0] ?? container;
+export function focusInitialElement(container: HTMLElement, preferredSelector?: string) {
+  const focusable = getFocusableElements(container);
+  const firstFocusable = (preferredSelector
+    ? focusable.find((element) => element.matches(preferredSelector))
+    : focusable[0]) ?? container;
   firstFocusable.focus();
 }
 

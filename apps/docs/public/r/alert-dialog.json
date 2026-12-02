@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "Alert Dialog",
+  "description": "Safe confirmation for important actions.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/dialog.json",
+    "https://ui.swirski.dev/r/button.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/alert-dialog/AlertDialog.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from \"react\";\nimport { namedComponent } from \"../../shared/contracts\";\nimport { Button, type ButtonProps } from \"../button\";\nimport { createDialogContent, type DialogContentProps } from \"../dialog/DialogContent\";\nimport { useDialog, type DialogProps } from \"../dialog/DialogContext\";\nimport type { DialogDescriptionProps, DialogTitleProps } from \"../dialog/DialogSections\";\nimport type { DialogTriggerProps } from \"../dialog/DialogTrigger\";\n\nexport type AlertDialogProps = DialogProps;\nexport type AlertDialogTriggerProps = DialogTriggerProps;\nexport type AlertDialogTitleProps = DialogTitleProps;\nexport type AlertDialogDescriptionProps = DialogDescriptionProps;\nexport type AlertDialogContentProps = Omit<DialogContentProps, \"role\" | \"aria-modal\" | \"tabIndex\">;\nexport const AlertDialogContent: ForwardRefExoticComponent<AlertDialogContentProps & RefAttributes<HTMLDivElement>> =\n  /* @__PURE__ */ namedComponent(\"AlertDialogContent\", () => createDialogContent(\"[data-alert-dialog-cancel]\"));\n\nexport type AlertDialogCancelProps = Omit<Extract<ButtonProps, { href?: undefined }>, \"as\" | \"asChild\" | \"href\" | \"type\">;\nexport type AlertDialogActionProps = AlertDialogCancelProps & {\n  /** Set false when dismissal depends on the outcome of an operation. */\n  closeOnAction?: boolean;\n};\n\nfunction isAriaDisabled(value: ButtonProps[\"aria-disabled\"]) {\n  return value === true || value === \"true\";\n}\n\nexport const AlertDialogCancel = /* @__PURE__ */ forwardRef<HTMLButtonElement, AlertDialogCancelProps>(\n  function AlertDialogCancel({ children = \"Cancel\", disabled, onClick, variant = \"outline\", ...props }, ref) {\n    const { setOpen } = useDialog();\n    return <Button {...props} ref={ref} as=\"button\" asChild={false} href={undefined} type=\"button\" variant={variant}\n      disabled={disabled || isAriaDisabled(props[\"aria-disabled\"])}\n      data-alert-dialog-cancel=\"\" onClick={(event) => {\n        onClick?.(event);\n        if (!event.defaultPrevented) setOpen(false);\n      }}>{children}</Button>;\n  },\n);\n\nexport const AlertDialogAction = /* @__PURE__ */ forwardRef<HTMLButtonElement, AlertDialogActionProps>(\n  function AlertDialogAction({ closeOnAction = true, disabled, onClick, tone = \"red\", ...props }, ref) {\n    const { setOpen } = useDialog();\n    return <Button {...props} ref={ref} as=\"button\" asChild={false} href={undefined} type=\"button\" tone={tone}\n      disabled={disabled || isAriaDisabled(props[\"aria-disabled\"])}\n      onClick={(event) => {\n        onClick?.(event);\n        if (closeOnAction && !event.defaultPrevented) setOpen(false);\n      }} />;\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/alert-dialog/AlertDialog.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/alert-dialog/index.ts",
+      "content": "export { Dialog as AlertDialog } from \"../dialog/DialogContext\";\nexport { DialogTrigger as AlertDialogTrigger } from \"../dialog/DialogTrigger\";\nexport {\n  DialogTitle as AlertDialogTitle,\n  DialogDescription as AlertDialogDescription,\n} from \"../dialog/DialogSections\";\nexport {\n  AlertDialogAction, AlertDialogCancel, AlertDialogContent,\n  type AlertDialogActionProps, type AlertDialogCancelProps, type AlertDialogContentProps,\n  type AlertDialogProps, type AlertDialogTriggerProps, type AlertDialogTitleProps, type AlertDialogDescriptionProps,\n} from \"./AlertDialog\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/alert-dialog/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "interaction"
+  ],
+  "meta": {
+    "swirskiCategory": "interaction",
+    "swirskiSource": "packages/ui/src/components/alert-dialog"
+  }
+}

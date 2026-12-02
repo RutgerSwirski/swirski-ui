@@ -18,7 +18,9 @@ export type DialogContentProps = {
   tone?: DialogTone;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const DialogContent = /* @__PURE__ */ namedComponent("DialogContent", () => forwardRef<HTMLDivElement, DialogContentProps>(
+export function createDialogContent(initialFocusSelector?: string) {
+  const alert = initialFocusSelector !== undefined;
+  return forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent(
     {
       className,
@@ -40,6 +42,8 @@ export const DialogContent = /* @__PURE__ */ namedComponent("DialogContent", () 
 
     useModalOverlay({
       contentRef,
+      dismissOnBackdrop: !alert,
+      initialFocusSelector,
       onEscape: () => setOpen(false),
       open: open && Boolean(portalRoot),
     });
@@ -71,6 +75,7 @@ export const DialogContent = /* @__PURE__ */ namedComponent("DialogContent", () 
           data-state="open"
           {...swirskiAttrs("dialog-content", { size, tone, variant })}
           {...props}
+          {...(alert ? { role: "alertdialog", "aria-modal": true, tabIndex: -1 } : undefined)}
         >
           <OverlayParentContext.Provider value={contentRef}>
             {children}
@@ -80,4 +85,7 @@ export const DialogContent = /* @__PURE__ */ namedComponent("DialogContent", () 
       portalRoot,
     );
   },
-));
+  );
+}
+
+export const DialogContent = /* @__PURE__ */ namedComponent("DialogContent", () => createDialogContent());
