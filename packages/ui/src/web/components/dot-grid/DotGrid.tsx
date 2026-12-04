@@ -77,7 +77,7 @@ export const DotGrid = /* @__PURE__ */ namedComponent("DotGrid", () => forwardRe
         ref={ref}
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute text-[#0B0B0C] opacity-20",
+          "pointer-events-none absolute opacity-20",
           className,
         )}
         style={dotGridStyle}

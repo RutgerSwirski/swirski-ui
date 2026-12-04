@@ -7,8 +7,8 @@ export const marqueeComponentDoc: ComponentDoc = {
     "A lightweight announcement strip with CSS movement, a keyboard-operable pause control and a readable reduced-motion fallback.",
   category: "Visual Effects",
   importCode: `import { Marquee } from "@swirski/ui";`,
-  usageCode: `<Marquee tone="yellow" speed={40}>MADE BY HAND ✳ ONE OF ONE ✳</Marquee>`,
-  preview: <Marquee>Made by hand ✳ One of one ✳</Marquee>,
+  usageCode: `<Marquee tone="yellow" speed={40}>REACT ✳ TYPESCRIPT ✳ OPEN SOURCE ✳</Marquee>`,
+  preview: <Marquee>React ✳ TypeScript ✳ Open source ✳</Marquee>,
   props: [
     {
       name: "animated",

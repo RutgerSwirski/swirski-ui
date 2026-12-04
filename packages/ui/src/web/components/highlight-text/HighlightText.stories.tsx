@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HighlightText } from "./HighlightText";
 const meta = {
-  title: "Graphics/HighlightText",
+  title: "Components/HighlightText",
   component: HighlightText,
   args: { children: "creative people" },
 } satisfies Meta<typeof HighlightText>;

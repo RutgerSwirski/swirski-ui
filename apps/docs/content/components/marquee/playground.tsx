@@ -14,7 +14,7 @@ export const marqueePlayground: PlaygroundDefinition = {
       name: "children",
       label: "children",
       type: "text",
-      defaultValue: "RECLAIMED MATERIALS ✳ MADE BY HAND ✳ ONE OF ONE ✳",
+      defaultValue: "REACT ✳ TYPESCRIPT ✳ OPEN SOURCE ✳ SERVER RENDERED ✳",
     },
     {
       name: "tone",

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Sticker } from "./Sticker";
 
 const meta = {
-  title: "Graphics/Sticker",
+  title: "Components/Sticker",
   component: Sticker,
   args: { children: "One of one" },
 } satisfies Meta<typeof Sticker>;

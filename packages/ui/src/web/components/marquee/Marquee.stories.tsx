@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Marquee } from "./Marquee";
 
 const meta = {
-  title: "Graphics/Marquee",
+  title: "Components/Marquee",
   component: Marquee,
   args: { children: "Reclaimed materials ✳ Made by hand ✳ One of one ✳" },
 } satisfies Meta<typeof Marquee>;

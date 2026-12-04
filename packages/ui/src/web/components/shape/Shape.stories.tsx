@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Shape } from "./Shape";
 const meta = {
-  title: "Graphics/Shape",
+  title: "Components/Shape",
   component: Shape,
   args: { type: "star", tone: "yellow" },
 } satisfies Meta<typeof Shape>;

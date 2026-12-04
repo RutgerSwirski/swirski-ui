@@ -79,7 +79,7 @@ export const LineGrid = /* @__PURE__ */ namedComponent("LineGrid", () => forward
   function LineGrid(
     {
       className,
-      color = "#0B0B0C",
+      color = "currentColor",
       opacity = 0.2,
       spacing = 18,
       thickness = 1,

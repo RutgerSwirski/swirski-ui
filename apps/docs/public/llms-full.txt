@@ -2029,7 +2029,7 @@ Usage:
 
 Props:
 - `size`: `number | string` default 24 - Tile size.
-- `color`: `string` default "currentColor" - Checker colour.
+- `color`: `string` default "currentColor" - Checker colour. Inherits the surrounding text colour by default.
 - `opacity`: `CSSProperties['opacity']` default 0.1 - Layer opacity.
 
 ### Cursor
@@ -2172,6 +2172,9 @@ Props:
 - `spacing`: `number | string` default 12 - Pattern spacing.
 - `dotSize`: `number | string` default 4 - Primary dot radius.
 - `density`: `"uniform" | "fade"` default "fade" - Uniform or directional printed density.
+- `angle`: `number` default 20 - Fade angle in degrees when density is set to fade.
+- `color`: `string` default "currentColor" - Dot colour. Inherits the surrounding text colour by default.
+- `opacity`: `CSSProperties['opacity']` default 0.15 - Layer opacity.
 
 ### LineGrid
 
@@ -2235,7 +2238,7 @@ import { Marquee } from "@swirski/ui";
 
 Usage:
 ```tsx
-<Marquee tone="yellow" speed={40}>MADE BY HAND ✳ ONE OF ONE ✳</Marquee>
+<Marquee tone="yellow" speed={40}>REACT ✳ TYPESCRIPT ✳ OPEN SOURCE ✳</Marquee>
 ```
 
 Props:

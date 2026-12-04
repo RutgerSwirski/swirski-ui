@@ -2651,7 +2651,7 @@
           "sourceType": "DiagonalLinesProps",
           "type": "string",
           "required": false,
-          "defaultValue": "\"#0B0B0C\"",
+          "defaultValue": "\"currentColor\"",
           "description": "Generated from DiagonalLinesProps.",
           "sourceFile": "packages/ui/src/web/components/diagonal-lines/DiagonalLines.tsx"
         },
@@ -5237,7 +5237,7 @@
           "sourceType": "LineGridProps",
           "type": "string",
           "required": false,
-          "defaultValue": "\"#0B0B0C\"",
+          "defaultValue": "\"currentColor\"",
           "description": "Generated from LineGridProps.",
           "sourceFile": "packages/ui/src/web/components/line-grid/LineGrid.tsx"
         },

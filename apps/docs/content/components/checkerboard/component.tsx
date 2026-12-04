@@ -9,8 +9,8 @@ export const checkerboardComponentDoc: ComponentDoc = {
   importCode: `import { Checkerboard } from "@swirski/ui";`,
   usageCode: `<Checkerboard className="inset-0" size={24} opacity={0.1} />`,
   preview: (
-    <div className="relative h-52 overflow-hidden">
-      <Checkerboard className="inset-0" opacity={0.22} />
+    <div className="relative h-52 overflow-hidden bg-[var(--sw-color-surface)] text-[var(--sw-color-ink)]">
+      <Checkerboard className="inset-0" opacity={0.18} />
     </div>
   ),
   props: [
@@ -24,7 +24,7 @@ export const checkerboardComponentDoc: ComponentDoc = {
       name: "color",
       type: "string",
       defaultValue: '"currentColor"',
-      description: "Checker colour.",
+      description: "Checker colour. Inherits the surrounding text colour by default.",
     },
     {
       name: "opacity",

@@ -39,7 +39,7 @@ export const DiagonalLines = /* @__PURE__ */ namedComponent("DiagonalLines", () 
     {
       angle = -45,
       className,
-      color = "#0B0B0C",
+      color = "currentColor",
       opacity = 0.2,
       spacing = 18,
       thickness = 2,

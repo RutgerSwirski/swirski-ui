@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Separator } from "./Separator";
 
 const meta = {
-  title: "Graphics/Separator",
+  title: "Components/Separator",
   component: Separator,
 } satisfies Meta<typeof Separator>;
 export default meta;
