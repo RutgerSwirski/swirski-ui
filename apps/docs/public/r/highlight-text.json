@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight-text",
+  "type": "registry:ui",
+  "title": "Highlight Text",
+  "description": "Inline graphic text treatment.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/highlight-text/HighlightText.tsx",
+      "content": "import { namedComponent } from \"../../shared/contracts\";\nimport { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system\";\n\nexport type HighlightTextTone = \"blue\" | \"yellow\" | \"red\" | \"ink\";\nexport type HighlightTextVariant = \"marker\" | \"block\" | \"underline\";\n\nexport type HighlightTextProps = HTMLAttributes<HTMLSpanElement> & {\n  tone?: HighlightTextTone;\n  variant?: HighlightTextVariant;\n};\n\nconst tones: Record<HighlightTextTone, string> = {\n  blue: \"sw-highlight-blue\",\n  yellow: \"sw-highlight-yellow\",\n  red: \"sw-highlight-red\",\n  ink: \"sw-highlight-ink\",\n};\n\nexport const HighlightText = /* @__PURE__ */ namedComponent(\"HighlightText\", () => forwardRef<HTMLSpanElement, HighlightTextProps>(\n  function HighlightText({ className, tone = \"yellow\", variant = \"marker\", ...props }, ref) {\n    return (\n      <span\n        ref={ref}\n        className={cn(\"sw-highlight-text\", tones[tone], `sw-highlight-${variant}`, className)}\n        {...swirskiAttrs(\"highlight-text\", { tone, variant })}\n        {...props}\n      />\n    );\n  },\n));\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/highlight-text/HighlightText.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/highlight-text/index.ts",
+      "content": "export { HighlightText } from \"./HighlightText\";\nexport type { HighlightTextProps, HighlightTextTone, HighlightTextVariant } from \"./HighlightText\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/highlight-text/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "typography"
+  ],
+  "meta": {
+    "swirskiCategory": "typography",
+    "swirskiSource": "packages/ui/src/components/highlight-text"
+  }
+}

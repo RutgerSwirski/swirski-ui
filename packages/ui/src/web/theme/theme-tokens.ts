@@ -265,4 +265,78 @@ export const swirskiThemePresets = {
       secondary: "#dfbd68", secondaryText: "#dfbd68", onSecondary: "#2b200a", focus: "#dfbd68",
     } },
   }),
+  pop: createSwirskiTheme({
+    primitive: {
+      spacingUnit: "0.25rem", borderWidth: "4px",
+      radius: { sm: "0px", md: "2px", lg: "4px" },
+      shadow: {
+        sm: "3px 3px 0 var(--sw-color-shadow)",
+        md: "7px 7px 0 var(--sw-color-shadow)",
+        lg: "12px 12px 0 var(--sw-color-shadow)",
+      },
+    },
+    light: {
+      primitive: { palette: { blue: "#6E35F2", yellow: "#B8F238", red: "#F2387C", black: "#171019", white: "#FFFDF6" } },
+      semantic: {
+        background: "#FFF3D6", surface: "#FFFDF6", foreground: "#171019", border: "#171019", muted: "#5C465B",
+        primary: "#6E35F2", primaryText: "#5424C4", onPrimary: "#FFFFFF",
+        secondary: "#B8F238", secondaryText: "#3B5700", onSecondary: "#171019",
+        danger: "#F2387C", dangerText: "#B30C51", onDanger: "#171019", focus: "#5424C4",
+        accent: "#FF4FB3", onAccent: "#171019", success: "#37B56A", onSuccess: "#071B0E",
+        warning: "#FFD43B", onWarning: "#171019", information: "#50C8FF", onInformation: "#10202A",
+        disabled: "#D9CFBE", onDisabled: "#51483E", overlay: "rgba(23,16,25,.72)",
+      },
+      colorShadow: "#171019",
+    },
+    dark: {
+      primitive: { palette: { blue: "#986BFF", yellow: "#C9FF52", red: "#FF5B9B", black: "#FFF5D9", white: "#2A1930" } },
+      semantic: {
+        background: "#171019", surface: "#2A1930", foreground: "#FFF5D9", border: "#FFF5D9", muted: "#D7BCD3",
+        primary: "#986BFF", primaryText: "#C2A9FF", onPrimary: "#171019",
+        secondary: "#C9FF52", secondaryText: "#C9FF52", onSecondary: "#171019",
+        danger: "#FF5B9B", dangerText: "#FF98C0", onDanger: "#171019", focus: "#C9FF52",
+        accent: "#FF5FB8", onAccent: "#171019", success: "#5BDD88", onSuccess: "#102417",
+        warning: "#FFE26A", onWarning: "#171019", information: "#74D6FF", onInformation: "#11232B",
+        disabled: "#4B3B50", onDisabled: "#C8B8C6", overlay: "rgba(0,0,0,.76)",
+      },
+      colorShadow: "#C9FF52",
+    },
+  }),
+  print: createSwirskiTheme({
+    primitive: {
+      spacingUnit: "0.25rem", borderWidth: "3px",
+      radius: { sm: "0px", md: "0px", lg: "1px" },
+      shadow: {
+        sm: "2px 2px 0 var(--sw-color-shadow)",
+        md: "5px 5px 0 var(--sw-color-shadow)",
+        lg: "8px 8px 0 var(--sw-color-shadow)",
+      },
+    },
+    light: {
+      primitive: { palette: { blue: "#315C68", yellow: "#D4A72C", red: "#C83B2D", black: "#171713", white: "#F8F0DE" } },
+      semantic: {
+        background: "#EFE3C8", surface: "#F8F0DE", foreground: "#171713", border: "#171713", muted: "#5D594E",
+        primary: "#315C68", primaryText: "#294F59", onPrimary: "#FFFFFF",
+        secondary: "#D4A72C", secondaryText: "#684D00", onSecondary: "#171713",
+        danger: "#C83B2D", dangerText: "#9E2B21", onDanger: "#FFFFFF", focus: "#315C68",
+        accent: "#C83B2D", onAccent: "#FFFFFF", success: "#517348", onSuccess: "#FFFFFF",
+        warning: "#D4A72C", onWarning: "#171713", information: "#51717A", onInformation: "#FFFFFF",
+        disabled: "#D1C6AF", onDisabled: "#4F493F", overlay: "rgba(23,23,19,.72)",
+      },
+      colorShadow: "#171713",
+    },
+    dark: {
+      primitive: { palette: { blue: "#8DB1BA", yellow: "#E6BD55", red: "#ED6B59", black: "#F2E6CF", white: "#26241E" } },
+      semantic: {
+        background: "#171713", surface: "#26241E", foreground: "#F2E6CF", border: "#F2E6CF", muted: "#CFC3AD",
+        primary: "#8DB1BA", primaryText: "#A9CDD6", onPrimary: "#171713",
+        secondary: "#E6BD55", secondaryText: "#E6BD55", onSecondary: "#171713",
+        danger: "#ED6B59", dangerText: "#F28D7F", onDanger: "#171713", focus: "#E6BD55",
+        accent: "#ED6B59", onAccent: "#171713", success: "#91B587", onSuccess: "#171713",
+        warning: "#E6BD55", onWarning: "#171713", information: "#8DB1BA", onInformation: "#171713",
+        disabled: "#49453B", onDisabled: "#C9BFAC", overlay: "rgba(0,0,0,.78)",
+      },
+      colorShadow: "#C83B2D",
+    },
+  }),
 };

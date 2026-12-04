@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "halftone",
+  "type": "registry:ui",
+  "title": "Halftone",
+  "description": "Staggered screen-print dots.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/halftone/Halftone.tsx",
+      "content": "import { namedComponent } from \"../../shared/contracts\";\nimport { forwardRef, type CSSProperties, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system\";\n\nexport type HalftoneProps = Omit<HTMLAttributes<HTMLDivElement>, \"color\"> & {\n  angle?: number;\n  color?: string;\n  dotSize?: number | string;\n  opacity?: CSSProperties[\"opacity\"];\n  spacing?: number | string;\n  density?: \"uniform\" | \"fade\";\n};\n\nconst length = (value: number | string) => typeof value === \"number\" ? `${value}px` : value;\n\nexport const Halftone = /* @__PURE__ */ namedComponent(\"Halftone\", () => forwardRef<HTMLDivElement, HalftoneProps>(\n  function Halftone({ angle = 20, className, color = \"currentColor\", density = \"fade\", dotSize = 4, opacity = 0.15, spacing = 12, style, ...props }, ref) {\n    const gap = length(spacing);\n    const dot = length(dotSize);\n    const halfGap = typeof spacing === \"number\" ? `${spacing / 2}px` : `calc(${spacing} / 2)`;\n    return (\n      <div\n        ref={ref}\n        aria-hidden=\"true\"\n        className={cn(\"pointer-events-none absolute sw-halftone\", className)}\n        style={{\n          backgroundImage: `radial-gradient(circle, ${color} 0 ${dot}, transparent calc(${dot} + .5px)), radial-gradient(circle, ${color} 0 calc(${dot} * .58), transparent calc(${dot} * .58 + .5px))`,\n          backgroundPosition: `0 0, ${halfGap} ${halfGap}`,\n          backgroundSize: `${gap} ${gap}`,\n          maskImage: density === \"fade\" ? `linear-gradient(${angle}deg, #000 12%, transparent 92%)` : undefined,\n          opacity,\n          ...style,\n        }}\n        {...swirskiAttrs(\"halftone\", { variant: density })}\n        {...props}\n      />\n    );\n  },\n));\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/halftone/Halftone.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/halftone/index.ts",
+      "content": "export { Halftone } from \"./Halftone\";\nexport type { HalftoneProps } from \"./Halftone\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/halftone/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "backgrounds"
+  ],
+  "meta": {
+    "swirskiCategory": "backgrounds",
+    "swirskiSource": "packages/ui/src/components/halftone"
+  }
+}

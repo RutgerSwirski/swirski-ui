@@ -36,10 +36,14 @@ try {
   run("add", "stack");
   run("add", "inline", "box", "spacer", "aspect-ratio", "icon-button", "empty-state");
   run("add", "multi-select", "number-input");
+  run("add", "sticker", "marquee", "halftone", "checkerboard", "shape", "highlight-text", "hero-title");
   assert.match(run("add", "button", "tabs", "dialog", "theme-toggle", "field", "checkbox", "radio-group", "select", "slider"), /Consumer dependencies: npm install/);
 
   for (const file of [
     "components/button/Button.tsx",
+    "components/sticker/Sticker.tsx",
+    "components/marquee/Marquee.tsx",
+    "components/typography/Title.tsx",
     "components/combobox/SelectionInput.tsx",
     "components/multi-select/MultiSelect.tsx",
     "components/number-input/NumberInput.tsx",

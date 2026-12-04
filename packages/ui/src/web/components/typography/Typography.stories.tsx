@@ -10,6 +10,16 @@ export default meta;
 
 type Story = StoryObj;
 
+export const GraphicTreatments: Story = {
+  render: () => (
+    <div className="grid gap-8">
+      {(["outline", "offset", "highlight", "inverse", "underline"] as const).map((variant) => (
+        <div key={variant}><Title order={2} variant={variant}>{variant}</Title></div>
+      ))}
+    </div>
+  ),
+};
+
 export const Titles: Story = {
   render: () => (
     <div className="grid gap-4">

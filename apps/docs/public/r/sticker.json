@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticker",
+  "type": "registry:ui",
+  "title": "Sticker",
+  "description": "Shape-aware graphic label.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/sticker/Sticker.tsx",
+      "content": "import { namedComponent } from \"../../shared/contracts\";\nimport { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system\";\n\nexport type StickerShape = \"rectangle\" | \"circle\" | \"starburst\" | \"scalloped\" | \"polygon\";\nexport type StickerTone = \"blue\" | \"yellow\" | \"red\" | \"white\" | \"black\";\nexport type StickerSize = \"sm\" | \"md\" | \"lg\";\nexport type StickerVariant = \"solid\" | \"outline\" | \"stamp\";\n\nexport type StickerProps = Omit<HTMLAttributes<HTMLSpanElement>, \"color\"> & {\n  children?: ReactNode;\n  shape?: StickerShape;\n  tone?: StickerTone;\n  size?: StickerSize;\n  variant?: StickerVariant;\n  rotation?: number;\n  withShadow?: boolean;\n};\n\nconst toneClasses: Record<StickerTone, string> = {\n  blue: \"sw-sticker-blue\",\n  yellow: \"sw-sticker-yellow\",\n  red: \"sw-sticker-red\",\n  white: \"sw-sticker-white\",\n  black: \"sw-sticker-black\",\n};\n\nexport const Sticker = /* @__PURE__ */ namedComponent(\"Sticker\", () => forwardRef<HTMLSpanElement, StickerProps>(\n  function Sticker(\n    {\n      children,\n      className,\n      shape = \"rectangle\",\n      size = \"md\",\n      style,\n      tone = \"yellow\",\n      rotation = 0,\n      variant = \"solid\",\n      withShadow = true,\n      ...props\n    },\n    ref,\n  ) {\n    return (\n      <span\n        ref={ref}\n        className={cn(\n          \"sw-sticker\",\n          `sw-sticker-${shape}`,\n          `sw-sticker-${size}`,\n          `sw-sticker-${variant}`,\n          toneClasses[tone],\n          withShadow && \"sw-sticker-shadow\",\n          className,\n        )}\n        style={{ \"--sw-sticker-rotation\": `${rotation}deg`, ...style } as CSSProperties}\n        {...swirskiAttrs(\"sticker\", { size, tone, variant })}\n        data-swirski-shape={shape}\n        {...props}\n      >\n        <span className=\"sw-sticker-face\">{children}</span>\n      </span>\n    );\n  },\n));\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/sticker/Sticker.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/sticker/index.ts",
+      "content": "export { Sticker } from \"./Sticker\";\nexport type { StickerProps, StickerShape, StickerSize, StickerTone, StickerVariant } from \"./Sticker\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/sticker/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "typography"
+  ],
+  "meta": {
+    "swirskiCategory": "typography",
+    "swirskiSource": "packages/ui/src/components/sticker"
+  }
+}

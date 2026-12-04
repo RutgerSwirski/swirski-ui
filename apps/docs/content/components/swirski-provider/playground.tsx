@@ -6,6 +6,7 @@ import {
   SwirskiProvider,
   Text,
   Title,
+  swirskiThemePresets,
 } from "@swirski/ui";
 import type { PlaygroundDefinition } from "../../types";
 import {
@@ -16,6 +17,8 @@ import {
 
 export const swirskiProviderPlayground: PlaygroundDefinition = {
   controls: [
+    { name: "preset", label: "Preset", type: "select", defaultValue: "classic", options: ["classic", "minimal", "industrial", "pop", "print", "custom"] },
+    { name: "scheme", label: "Colour scheme", type: "select", defaultValue: "light", options: ["light", "dark"] },
     {
       name: "colorBlue",
       label: "colorBlue",
@@ -43,11 +46,12 @@ export const swirskiProviderPlayground: PlaygroundDefinition = {
   ],
   render: (values) => (
     <SwirskiProvider
-      theme={{
+      colorScheme={textValue(values, "scheme") as "light" | "dark"}
+      theme={values.preset === "custom" ? {
         colorBlue: textValue(values, "colorBlue"),
         colorYellow: textValue(values, "colorYellow"),
         colorShadow: textValue(values, "colorShadow"),
-      }}
+      } : swirskiThemePresets[values.preset as keyof typeof swirskiThemePresets]}
     >
       <Grid className="max-w-md gap-4 border-4 border-[color:var(--sw-color-ink)] bg-[var(--sw-color-paper)] p-5 shadow-[var(--sw-shadow-md)]">
         <Title order={3} size="h4">
@@ -60,13 +64,15 @@ export const swirskiProviderPlayground: PlaygroundDefinition = {
       </Grid>
     </SwirskiProvider>
   ),
-  getCode: (values) => `const theme = createSwirskiTheme({
+  getCode: (values) => values.preset !== "custom"
+    ? `<SwirskiProvider theme={swirskiThemePresets.${textValue(values, "preset")}} colorScheme=${jsxString(textValue(values, "scheme"))}>\n  <Button>${jsxText(textValue(values, "buttonLabel"))}</Button>\n</SwirskiProvider>`
+    : `const theme = createSwirskiTheme({
   colorBlue: ${jsxString(textValue(values, "colorBlue"))},
   colorYellow: ${jsxString(textValue(values, "colorYellow"))},
   colorShadow: ${jsxString(textValue(values, "colorShadow"))},
 });
 
-<SwirskiProvider theme={theme}>
+<SwirskiProvider theme={theme} colorScheme=${jsxString(textValue(values, "scheme"))}>
   <Button>${jsxText(textValue(values, "buttonLabel"))}</Button>
 </SwirskiProvider>`,
 };

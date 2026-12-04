@@ -10,6 +10,13 @@ import {
 export const separatorPlayground: PlaygroundDefinition = {
   controls: [
     {
+      name: "variant",
+      label: "variant",
+      type: "select",
+      defaultValue: "solid",
+      options: ["solid", "dashed", "double", "zigzag", "hazard", "stitch"],
+    },
+    {
       name: "orientation",
       label: "orientation",
       type: "select",
@@ -21,17 +28,10 @@ export const separatorPlayground: PlaygroundDefinition = {
       label: "tone",
       type: "select",
       defaultValue: "black",
-      options: ["black", "blue", "red"],
+      options: ["black", "muted", "white", "blue", "yellow", "red"],
     },
   ],
   render: (values) => {
-    const toneClass =
-      textValue(values, "tone") === "blue"
-        ? "bg-[#0057FF]"
-        : textValue(values, "tone") === "red"
-          ? "bg-[#FF3131]"
-          : "bg-black";
-
     return (
       <div
         className={
@@ -42,19 +42,15 @@ export const separatorPlayground: PlaygroundDefinition = {
           orientation={
             textValue(values, "orientation") as "horizontal" | "vertical"
           }
-          className={toneClass}
+          tone={textValue(values, "tone") as never}
+          variant={textValue(values, "variant") as never}
         />
       </div>
     );
   },
   getCode: (values) => `<Separator
   orientation=${jsxString(textValue(values, "orientation"))}
-  className=${jsxString(
-    textValue(values, "tone") === "blue"
-      ? "bg-[#0057FF]"
-      : textValue(values, "tone") === "red"
-        ? "bg-[#FF3131]"
-        : "bg-black",
-  )}
+  tone=${jsxString(textValue(values, "tone"))}
+  variant=${jsxString(textValue(values, "variant"))}
 />`,
 };

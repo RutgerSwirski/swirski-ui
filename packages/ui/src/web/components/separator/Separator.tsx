@@ -2,15 +2,16 @@ import { namedComponent } from "../../../shared/contracts";
 import { HTMLAttributes, forwardRef } from "react";
 import { cn, swirskiAttrs } from "../../system/presentation";
 
-export type SeparatorVariant = "solid" | "dashed";
+export type SeparatorVariant = "solid" | "dashed" | "double" | "zigzag" | "hazard" | "stitch";
 export type SeparatorSize = "sm" | "md" | "lg";
-export type SeparatorTone = "black" | "muted" | "white";
+export type SeparatorTone = "black" | "muted" | "white" | "blue" | "yellow" | "red";
 
 export type SeparatorProps = {
   orientation?: "horizontal" | "vertical";
   variant?: SeparatorVariant;
   size?: SeparatorSize;
   tone?: SeparatorTone;
+  decorative?: boolean;
 } & HTMLAttributes<HTMLDivElement>;
 
 const horizontalSizeStyles: Record<SeparatorSize, string> = {
@@ -29,6 +30,9 @@ const toneStyles: Record<SeparatorTone, string> = {
   black: "bg-black",
   muted: "bg-black/25",
   white: "bg-[var(--sw-color-surface)]",
+  blue: "bg-[var(--sw-color-blue)]",
+  yellow: "bg-[var(--sw-color-yellow)]",
+  red: "bg-[var(--sw-color-red)]",
 };
 
 export const Separator = /* @__PURE__ */ namedComponent("Separator", () => forwardRef<HTMLDivElement, SeparatorProps>(
@@ -38,6 +42,7 @@ export const Separator = /* @__PURE__ */ namedComponent("Separator", () => forwa
       variant = "solid",
       size = "md",
       tone = "black",
+      decorative = false,
       className,
       ...props
     },
@@ -47,7 +52,10 @@ export const Separator = /* @__PURE__ */ namedComponent("Separator", () => forwa
       <div
         ref={ref}
         className={cn(
-          toneStyles[tone],
+          (variant === "solid" || variant === "dashed") && toneStyles[tone],
+          "sw-separator",
+          `sw-separator-${variant}`,
+          `sw-separator-${orientation}`,
           variant === "dashed" && "bg-none border-[color:var(--sw-color-border,#000)]",
           orientation === "horizontal"
             ? cn(
@@ -62,8 +70,9 @@ export const Separator = /* @__PURE__ */ namedComponent("Separator", () => forwa
               ),
           className,
         )}
-        role="separator"
-        aria-orientation={orientation}
+        role={decorative ? undefined : "separator"}
+        aria-hidden={decorative || undefined}
+        aria-orientation={decorative ? undefined : orientation}
         {...swirskiAttrs("separator", { size, tone, variant })}
         {...props}
       />

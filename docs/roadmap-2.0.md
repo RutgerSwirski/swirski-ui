@@ -22,6 +22,8 @@ On `feat/essential-interaction-primitives`, implement AlertDialog on the existin
 
 ## Phase 5: adoption and release readiness
 
+The graphics PR is the final visual-identity expansion. It adds print-inspired graphic primitives, two web theme presets, and a single showcase. After manual review, continue with adoption and release readiness. See [Swirski Graphics](graphics.md).
+
 After the implementation PRs merge, use `release/swirski-ui-2.0-readiness` for verification, documentation, consumer adoption and release preparation rather than feature development. Validate an immutable package artifact or published prerelease in Swirski Studio and swirski.dev through separate consumer PRs. Audit accessibility, public exports, dependency and bundle measurements, CSS and tarball sizes, Server Component and browser support, React 18/19 compatibility, test coverage and known limitations.
 
 Check the real npm and trusted-publishing state before choosing the next beta version. Never overwrite a published version, reuse an artifact for different source, publish without explicit maintainer approval, or automatically promote a prerelease to `latest`. Prepare stable 2.0.0 only after sufficient independent and real-world prerelease verification.

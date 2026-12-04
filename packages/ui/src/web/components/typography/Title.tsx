@@ -6,7 +6,14 @@ import { Slot, cn, swirskiAttrs } from "../../system";
 export type TitleOrder = 1 | 2 | 3 | 4 | 5 | 6;
 export type TitleSize = "display" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 export type TitleTone = "default" | "muted" | "inverted";
-export type TitleVariant = "default" | "plain";
+export type TitleVariant =
+  | "default"
+  | "plain"
+  | "outline"
+  | "offset"
+  | "highlight"
+  | "inverse"
+  | "underline";
 
 export type TitleProps = {
   as?: ElementType;
@@ -36,6 +43,14 @@ const toneStyles: Record<TitleTone, string> = {
   inverted: "text-[color:var(--sw-color-white)]",
 };
 
+const graphicVariantStyles: Partial<Record<TitleVariant, string>> = {
+  outline: "sw-title-outline",
+  offset: "sw-title-offset",
+  highlight: "sw-title-highlight",
+  inverse: "sw-title-inverse",
+  underline: "sw-title-underline",
+};
+
 function sizeForOrder(order: TitleOrder): TitleSize {
   return `h${order}` as TitleSize;
 }
@@ -61,9 +76,10 @@ export const Title = /* @__PURE__ */ namedComponent("Title", () => forwardRef<HT
     <Component
       ref={ref}
       className={cn(
-        variant === "default" && "font-[family-name:var(--sw-font-heading)] uppercase tracking-normal",
+        variant !== "plain" && "font-[family-name:var(--sw-font-heading)] uppercase tracking-normal",
         sizeStyles[size ?? sizeForOrder(order)],
-        toneStyles[tone],
+        variant !== "outline" && variant !== "highlight" && variant !== "inverse" && toneStyles[tone],
+        graphicVariantStyles[variant],
         className,
       )}
       {...swirskiAttrs("title", { size: resolvedSize, tone, variant })}

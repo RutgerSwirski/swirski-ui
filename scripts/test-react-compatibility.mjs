@@ -236,7 +236,7 @@ import type {ReactNode} from "react";
 export default function Layout({children}: {children: ReactNode}) {
   return <html lang="en"><body>{children}</body></html>;
 }`);
-    write("app/page.tsx", `import { createSwirskiTheme, EmptyState, EmptyStateTitle, Progress, Stack, SwirskiProvider } from "@swirski/ui";
+    write("app/page.tsx", `import { createSwirskiTheme, EmptyState, EmptyStateTitle, HeroTitle, Marquee, Progress, Stack, Sticker, SwirskiProvider } from "@swirski/ui";
 import { CompatibilityProbe } from "../CompatibilityProbe";
 
 export default function Page() {
@@ -244,6 +244,9 @@ export default function Page() {
   return <SwirskiProvider theme={theme}>
     <Progress aria-label="Server progress" value={50} />
     <Stack data-server-layout=""><EmptyState><EmptyStateTitle>No server projects</EmptyStateTitle></EmptyState></Stack>
+    <HeroTitle asChild variant="outline"><h2>Server graphics</h2></HeroTitle>
+    <Sticker shape="circle">Edition</Sticker>
+    <Marquee>Reclaimed fabrics</Marquee>
     <CompatibilityProbe />
   </SwirskiProvider>;
 }`);
@@ -253,6 +256,9 @@ export default function Page() {
       const html = await (await fetch(next.url)).text();
       assert.match(html, /aria-label="Server progress"/);
       assert.match(html, /data-server-layout=""/);
+      assert.match(html, /data-swirski-shape="circle"/);
+      assert.match(html, /<h2[^>]*>Server graphics<\/h2>/);
+      assert.match(html, /aria-label="Pause moving text"/);
       assert.match(html, /#254d80/);
       await verify(browser, next.url, { major, hydrated: true, strictReplay: false });
     } finally {

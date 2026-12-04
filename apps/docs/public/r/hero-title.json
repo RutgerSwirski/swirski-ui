@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-title",
+  "type": "registry:ui",
+  "title": "Hero Title",
+  "description": "Display heading with graphic variants.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json",
+    "https://ui.swirski.dev/r/typography.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/hero-title/HeroTitle.tsx",
+      "content": "import { namedComponent } from \"../../shared/contracts\";\nimport { forwardRef, type ReactNode } from \"react\";\nimport type { PolymorphicComponent } from \"../../system\";\nimport { swirskiAttrs } from \"../../system\";\nimport { Title } from \"../typography\";\nimport type { TitleOrder, TitleProps, TitleSize } from \"../typography\";\n\nexport type HeroTitleProps = {\n  children?: ReactNode;\n  /** Semantic heading level. Defaults to 1. */\n  order?: TitleOrder;\n  /** Visual heading size. Defaults to display. */\n  size?: TitleSize;\n} & TitleProps;\n\nexport const HeroTitle = /* @__PURE__ */ namedComponent(\"HeroTitle\", () => forwardRef<HTMLHeadingElement, HeroTitleProps>(\n  function HeroTitle(\n    {\n      children,\n      className,\n      order = 1,\n      size = \"display\",\n      variant = \"default\",\n      tone = \"default\",\n      ...props\n    },\n    ref,\n  ) {\n    return (\n      <Title\n        ref={ref}\n        order={order}\n        size={size}\n        variant={variant}\n        tone={tone}\n        className={className}\n        {...swirskiAttrs(\"hero-title\", { size, tone, variant })}\n        {...props}\n      >\n        {children}\n      </Title>\n    );\n  },\n) as unknown as PolymorphicComponent<HeroTitleProps, HTMLHeadingElement>);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/hero-title/HeroTitle.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/hero-title/index.ts",
+      "content": "export { HeroTitle } from \"./HeroTitle\";\nexport type { HeroTitleProps } from \"./HeroTitle\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/hero-title/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "typography"
+  ],
+  "meta": {
+    "swirskiCategory": "typography",
+    "swirskiSource": "packages/ui/src/components/hero-title"
+  }
+}
