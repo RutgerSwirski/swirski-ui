@@ -85,9 +85,6 @@ export const Shape = /* @__PURE__ */ namedComponent("Shape", () =>
         style={
           {
             transform: `rotate(${rotation}deg)`,
-            filter: withShadow
-              ? "drop-shadow(6px 6px 0 var(--sw-color-shadow))"
-              : undefined,
             ...style,
           } as CSSProperties
         }
@@ -98,6 +95,11 @@ export const Shape = /* @__PURE__ */ namedComponent("Shape", () =>
         {...swirskiAttrs("shape", { tone, variant: type })}
         {...props}
       >
+        {withShadow && (
+          <g aria-hidden="true" transform="translate(6 6)" fill="var(--sw-color-shadow)" stroke="var(--sw-color-shadow)">
+            {geometry}
+          </g>
+        )}
         {geometry}
       </svg>
     );

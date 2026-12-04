@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 export async function verifyGraphics(browser, url) {
   for (const javaScriptEnabled of [false, true]) {
     const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 800 } });
+    page.setDefaultTimeout(10_000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => {
@@ -15,7 +16,15 @@ export async function verifyGraphics(browser, url) {
       assert.equal((await read("#nested-graphics", "--sw-color-yellow")).trim().toLowerCase(), "#c9ff52");
       assert.equal(await read('[data-swirski-component="checkerboard"]', "pointer-events"), "none");
       assert.match(await read('[data-swirski-component="halftone"]', "background-image"), /radial-gradient/);
-      assert.match(await read('[data-swirski-shape="starburst"]', "filter"), /drop-shadow/);
+      const sticker = page.locator('[data-swirski-shape="starburst"]');
+      const [outline, shadow, offset] = await sticker.evaluate((element) => {
+        const face = getComputedStyle(element, "::before");
+        const shadow = getComputedStyle(element, "::after");
+        return [face.clipPath, shadow.clipPath, shadow.transform];
+      });
+      assert.match(outline, /^polygon\(/);
+      assert.equal(outline, shadow);
+      assert.notEqual(offset, "none");
       assert.equal(await page.locator('[data-swirski-shape]').count(), 6);
       await page.getByRole("button", { name: "Under pattern" }).click({ trial: true });
       assert.equal(await page.locator('[data-swirski-component="shape"] [id]').count(), 0);

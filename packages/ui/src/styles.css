@@ -66,16 +66,23 @@
     transform: rotate(var(--sw-sticker-rotation, 0deg));
     vertical-align: middle;
   }
-  .sw-sticker::before {
+  .sw-sticker::before,
+  .sw-sticker-shadow::after {
     position: absolute;
-    z-index: -1;
     inset: 0;
-    background: var(--sw-sticker-border);
     clip-path: var(--sw-sticker-clip);
     content: "";
   }
+  .sw-sticker::before { z-index: -1; background: var(--sw-sticker-border); }
+  .sw-sticker-shadow::after {
+    z-index: -2;
+    background: var(--sw-color-shadow);
+    transform: translate(
+      calc(5px * var(--sw-shadow-scale, 1)),
+      calc(5px * var(--sw-shadow-scale, 1))
+    );
+  }
   .sw-sticker-face { display: grid; width: 100%; height: 100%; place-items: center; padding: .7em 1em; background: var(--sw-sticker-fill); clip-path: var(--sw-sticker-clip); font-family: var(--sw-font-heading); font-weight: 900; line-height: .95; text-align: center; text-transform: uppercase; text-wrap: balance; }
-  .sw-sticker-shadow { filter: drop-shadow(5px 5px 0 var(--sw-color-shadow)); }
   .sw-sticker-blue { --sw-sticker-fill: var(--sw-color-blue); --sw-sticker-on: var(--sw-color-on-blue); --sw-sticker-print: var(--sw-color-blue-text); }
   .sw-sticker-yellow { --sw-sticker-fill: var(--sw-color-yellow); --sw-sticker-on: var(--sw-color-on-yellow); }
   .sw-sticker-red { --sw-sticker-fill: var(--sw-color-red); --sw-sticker-on: var(--sw-color-on-red); --sw-sticker-print: var(--sw-color-red-text); }
@@ -134,7 +141,8 @@
   .sw-title-outline { color: Canvas; -webkit-text-stroke-color: CanvasText; }
   .sw-title-offset { text-shadow: none; text-decoration: underline; }
   .sw-title-highlight, .sw-title-inverse, .sw-highlight-text { color: CanvasText; background: Canvas; outline: 2px solid CanvasText; }
-  .sw-sticker { forced-color-adjust: none; --sw-sticker-border: CanvasText; filter: none; }
+  .sw-sticker { forced-color-adjust: none; --sw-sticker-border: CanvasText; }
+  .sw-sticker-shadow::after { display: none; }
   .sw-sticker .sw-sticker-face { color: CanvasText; background: Canvas; }
 }
 

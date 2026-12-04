@@ -1,9 +1,10 @@
 "use client";
-import { Marquee } from "@swirski/ui";
+import { Marquee, type MarqueeDirection, type MarqueeTone } from "@swirski/ui";
 import type { PlaygroundDefinition } from "../../types";
 import {
   booleanValue,
   jsxString,
+  jsxText,
   numberValue,
   textValue,
 } from "../playground-utils";
@@ -47,8 +48,8 @@ export const marqueePlayground: PlaygroundDefinition = {
   ],
   render: (v) => (
     <Marquee
-      tone={textValue(v, "tone") as never}
-      direction={textValue(v, "direction") as never}
+      tone={textValue(v, "tone") as MarqueeTone}
+      direction={textValue(v, "direction") as MarqueeDirection}
       speed={numberValue(v, "speed")}
       animated={booleanValue(v, "animated")}
     >
@@ -56,5 +57,5 @@ export const marqueePlayground: PlaygroundDefinition = {
     </Marquee>
   ),
   getCode: (v) =>
-    `<Marquee tone=${jsxString(textValue(v, "tone"))} speed={${numberValue(v, "speed")}}>${textValue(v, "children")}</Marquee>`,
+    `<Marquee tone=${jsxString(textValue(v, "tone"))} direction=${jsxString(textValue(v, "direction"))} speed={${numberValue(v, "speed")}} animated={${booleanValue(v, "animated")}}>${jsxText(textValue(v, "children"))}</Marquee>`,
 };

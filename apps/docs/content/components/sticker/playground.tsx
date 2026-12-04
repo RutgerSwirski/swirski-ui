@@ -1,9 +1,10 @@
 "use client";
-import { Sticker } from "@swirski/ui";
+import { Sticker, type StickerShape, type StickerTone, type StickerVariant } from "@swirski/ui";
 import type { PlaygroundDefinition } from "../../types";
 import {
   booleanValue,
   jsxString,
+  jsxText,
   numberValue,
   textValue,
 } from "../playground-utils";
@@ -49,9 +50,9 @@ export const stickerPlayground: PlaygroundDefinition = {
   ],
   render: (v) => (
     <Sticker
-      shape={textValue(v, "shape") as never}
-      tone={textValue(v, "tone") as never}
-      variant={textValue(v, "variant") as never}
+      shape={textValue(v, "shape") as StickerShape}
+      tone={textValue(v, "tone") as StickerTone}
+      variant={textValue(v, "variant") as StickerVariant}
       rotation={numberValue(v, "rotation")}
       withShadow={booleanValue(v, "withShadow")}
     >
@@ -59,5 +60,5 @@ export const stickerPlayground: PlaygroundDefinition = {
     </Sticker>
   ),
   getCode: (v) =>
-    `<Sticker shape=${jsxString(textValue(v, "shape"))} tone=${jsxString(textValue(v, "tone"))} rotation={${numberValue(v, "rotation")}}>${textValue(v, "children")}</Sticker>`,
+    `<Sticker shape=${jsxString(textValue(v, "shape"))} tone=${jsxString(textValue(v, "tone"))} variant=${jsxString(textValue(v, "variant"))} rotation={${numberValue(v, "rotation")}} withShadow={${booleanValue(v, "withShadow")}}>${jsxText(textValue(v, "children"))}</Sticker>`,
 };

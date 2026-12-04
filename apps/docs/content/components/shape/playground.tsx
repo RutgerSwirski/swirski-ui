@@ -1,5 +1,5 @@
 "use client";
-import { Shape } from "@swirski/ui";
+import { Shape, type ShapeTone, type ShapeType } from "@swirski/ui";
 import type { PlaygroundDefinition } from "../../types";
 import { booleanValue, numberValue, textValue } from "../playground-utils";
 export const shapePlayground: PlaygroundDefinition = {
@@ -54,13 +54,13 @@ export const shapePlayground: PlaygroundDefinition = {
   ],
   render: (v) => (
     <Shape
-      type={textValue(v, "type") as never}
-      tone={textValue(v, "tone") as never}
+      type={textValue(v, "type") as ShapeType}
+      tone={textValue(v, "tone") as ShapeTone}
       size={numberValue(v, "size")}
       rotation={numberValue(v, "rotation")}
       withShadow={booleanValue(v, "withShadow")}
     />
   ),
   getCode: (v) =>
-    `<Shape type="${textValue(v, "type")}" size={${numberValue(v, "size")}} tone="${textValue(v, "tone")}" />`,
+    `<Shape type="${textValue(v, "type")}" size={${numberValue(v, "size")}} tone="${textValue(v, "tone")}" rotation={${numberValue(v, "rotation")}} withShadow={${booleanValue(v, "withShadow")}} />`,
 };

@@ -13,7 +13,7 @@ export default function GraphicsPage() {
                 <Sticker key={shape} shape={shape} size="sm">New</Sticker>
               ))}
             </div>
-            <Shape type="sparkle" size={60} />
+            <Shape type="sparkle" size={60} withShadow />
             <Shape type="sparkle" size={60} label="Edition mark" />
             <div style={{ position: "relative", height: 50 }}>
               <button type="button">Under pattern</button>
