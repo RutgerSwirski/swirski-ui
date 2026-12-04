@@ -53,6 +53,12 @@ import { imageGalleryComponentDoc } from "./image-gallery/component";
 import { keyValueListComponentDoc } from "./key-value-list/component";
 import { mediaUploadFieldComponentDoc } from "./media-upload-field/component";
 import { tagPickerComponentDoc } from "./tag-picker/component";
+import { stickerComponentDoc } from "./sticker/component";
+import { marqueeComponentDoc } from "./marquee/component";
+import { halftoneComponentDoc } from "./halftone/component";
+import { checkerboardComponentDoc } from "./checkerboard/component";
+import { shapeComponentDoc } from "./shape/component";
+import { highlightTextComponentDoc } from "./highlight-text/component";
 
 export type { ComponentDoc, PropDoc } from "../types";
 
@@ -117,6 +123,12 @@ export const componentDocs: ComponentDoc[] = [
   keyValueListComponentDoc,
   mediaUploadFieldComponentDoc,
   tagPickerComponentDoc,
+  stickerComponentDoc,
+  marqueeComponentDoc,
+  halftoneComponentDoc,
+  checkerboardComponentDoc,
+  shapeComponentDoc,
+  highlightTextComponentDoc,
 ];
 import { textLinkComponentDoc } from "./text-link/component";
 import { sectionComponentDoc } from "./section/component";

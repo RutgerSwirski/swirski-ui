@@ -12,6 +12,13 @@ import {
 export const titlePlayground: PlaygroundDefinition = {
   controls: [
     {
+      name: "variant",
+      label: "variant",
+      type: "select",
+      defaultValue: "default",
+      options: ["default", "plain", "outline", "offset", "highlight", "inverse", "underline"],
+    },
+    {
       name: "children",
       label: "children",
       type: "text",
@@ -53,6 +60,7 @@ export const titlePlayground: PlaygroundDefinition = {
           | "h6"
       }
       tone={textValue(values, "tone") as "default" | "muted" | "inverted"}
+      variant={textValue(values, "variant") as never}
       className="max-w-2xl"
     >
       {textValue(values, "children")}
@@ -62,6 +70,7 @@ export const titlePlayground: PlaygroundDefinition = {
   order={${numberValue(values, "order")}}
   size=${jsxString(textValue(values, "size"))}
   tone=${jsxString(textValue(values, "tone"))}
+  variant=${jsxString(textValue(values, "variant"))}
 >
   ${jsxText(textValue(values, "children"))}
 </Title>`,

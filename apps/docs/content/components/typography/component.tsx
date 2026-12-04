@@ -9,9 +9,9 @@ export const typographyComponentDoc: ComponentDoc = {
   slug: "typography",
   title: "Typography",
   description:
-    "Heading and body text primitives with semantic controls, reusable scales and Swirski tone presets.",
+    "Title, HeroTitle and Text preserve heading semantics and responsive scales, with optional graphic headline treatments.",
   category: "Typography",
-  importCode: `import { Text, Title } from "@swirski/ui";`,
+  importCode: `import { HeroTitle, Text, Title } from "@swirski/ui";`,
   usageCode: `<Title order={1} size="display">Build expressive interfaces.</Title>
 <Text size="xl" tone="muted" weight="bold">
   A small UI library for expressive, editorial web interfaces.

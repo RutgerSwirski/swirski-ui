@@ -1399,6 +1399,7 @@ Usage:
 ```
 
 Props:
+- `variant`: `"solid" | "dashed" | "double" | "zigzag" | "hazard" | "stitch"` default "solid" - Structural or expressive graphic treatment.
 - `orientation`: `"horizontal" | "vertical"` default "horizontal" - Divider direction.
 - `className`: `string` - Adds classes to the divider.
 
@@ -1917,6 +1918,29 @@ Props:
 
 ## Typography
 
+### HighlightText
+
+An inline marker, colour block or thick underline that composes with Text and headings.
+
+Category: Typography
+Docs: https://ui.swirski.dev/components/highlight-text
+Registry: https://ui.swirski.dev/r/highlight-text.json
+Source: `packages/ui/src/components/highlight-text`
+
+Import:
+```tsx
+import { HighlightText } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Text>Designed for <HighlightText tone="yellow">creative people.</HighlightText></Text>
+```
+
+Props:
+- `tone`: `"blue" | "yellow" | "red" | "ink"` default "yellow" - Semantic Swirski colour.
+- `variant`: `"marker" | "block" | "underline"` default "marker" - Inline graphic treatment.
+
 ### SectionLabel
 
 A chunky rotated heading label for editorial section markers, callouts and page breaks.
@@ -1946,7 +1970,7 @@ Props:
 
 ### Typography
 
-Heading and body text primitives with semantic controls, reusable scales and Swirski tone presets.
+Title, HeroTitle and Text preserve heading semantics and responsive scales, with optional graphic headline treatments.
 
 Category: Typography
 Docs: https://ui.swirski.dev/components/typography
@@ -1955,7 +1979,7 @@ Source: `packages/ui/src/components/typography`
 
 Import:
 ```tsx
-import { Text, Title } from "@swirski/ui";
+import { HeroTitle, Text, Title } from "@swirski/ui";
 ```
 
 Usage:
@@ -1983,6 +2007,30 @@ Props:
 - `Text.asChild`: `boolean` default false - Renders the child as the root element.
 
 ## Visual Effects
+
+### Checkerboard
+
+A theme-aware repeating checkerboard layer for graphic surfaces.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/checkerboard
+Registry: https://ui.swirski.dev/r/checkerboard.json
+Source: `packages/ui/src/components/checkerboard`
+
+Import:
+```tsx
+import { Checkerboard } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Checkerboard className="inset-0" size={24} opacity={0.1} />
+```
+
+Props:
+- `size`: `number | string` default 24 - Tile size.
+- `color`: `string` default "currentColor" - Checker colour. Inherits the surrounding text colour by default.
+- `opacity`: `CSSProperties['opacity']` default 0.1 - Layer opacity.
 
 ### Cursor
 
@@ -2101,6 +2149,33 @@ Props:
 - `accentDotSize`: `number | string` default 3 - Accent dot radius.
 - `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
 
+### Halftone
+
+A staggered screen-print dot field with an optional density fade.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/halftone
+Registry: https://ui.swirski.dev/r/halftone.json
+Source: `packages/ui/src/components/halftone`
+
+Import:
+```tsx
+import { Halftone } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Halftone className="inset-0" spacing={12} dotSize={4} opacity={0.2} />
+```
+
+Props:
+- `spacing`: `number | string` default 12 - Pattern spacing.
+- `dotSize`: `number | string` default 4 - Primary dot radius.
+- `density`: `"uniform" | "fade"` default "fade" - Uniform or directional printed density.
+- `angle`: `number` default 20 - Fade angle in degrees when density is set to fade.
+- `color`: `string` default "currentColor" - Dot colour. Inherits the surrounding text colour by default.
+- `opacity`: `CSSProperties['opacity']` default 0.15 - Layer opacity.
+
 ### LineGrid
 
 A configurable line grid background with optional heavier accent lines for pop-art surfaces.
@@ -2146,6 +2221,79 @@ Props:
 - `accentEvery`: `number` - Adds accent lines every N cells when greater than 1.
 - `accentThickness`: `number | string` default 3 - Thickness for accent lines.
 - `...divProps`: `Omit<HTMLAttributes<HTMLDivElement>, "color">` - Forwarded to the root div.
+
+### Marquee
+
+A lightweight announcement strip with CSS movement, a keyboard-operable pause control and a readable reduced-motion fallback.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/marquee
+Registry: https://ui.swirski.dev/r/marquee.json
+Source: `packages/ui/src/components/marquee`
+
+Import:
+```tsx
+import { Marquee } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Marquee tone="yellow" speed={40}>REACT ✳ TYPESCRIPT ✳ OPEN SOURCE ✳</Marquee>
+```
+
+Props:
+- `animated`: `boolean` default true - Disables movement for a static server-rendered strip.
+- `direction`: `"left" | "right"` default "left" - Movement direction.
+- `speed`: `number` default 40 - Relative animation speed. Zero renders a static strip.
+
+### Shape
+
+A compact set of deliberately graphic SVG decorations rather than interface icons.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/shape
+Registry: https://ui.swirski.dev/r/shape.json
+Source: `packages/ui/src/components/shape`
+
+Import:
+```tsx
+import { Shape } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Shape type="lightning" size={80} tone="red" />
+```
+
+Props:
+- `type`: `"star" | "asterisk" | "circle" | "diamond" | "cross" | "arrow" | "lightning" | "sparkle"` required - Graphic geometry.
+- `label`: `string` - Makes a meaningful shape an accessible image; otherwise it is decorative.
+- `withShadow`: `boolean` default false - Adds a hard offset drop shadow.
+
+### Sticker
+
+A server-rendered graphic label with shape-aware outlines, stamp treatments and hard shadows.
+
+Category: Visual Effects
+Docs: https://ui.swirski.dev/components/sticker
+Registry: https://ui.swirski.dev/r/sticker.json
+Source: `packages/ui/src/components/sticker`
+
+Import:
+```tsx
+import { Sticker } from "@swirski/ui";
+```
+
+Usage:
+```tsx
+<Sticker shape="starburst" tone="yellow" rotation={-12}>NEW!</Sticker>
+```
+
+Props:
+- `shape`: `"rectangle" | "circle" | "starburst" | "scalloped" | "polygon"` default "rectangle" - Printed-label geometry.
+- `variant`: `"solid" | "outline" | "stamp"` default "solid" - Fill and border treatment.
+- `rotation`: `number` default 0 - Rotation in degrees.
+- `withShadow`: `boolean` default true - Adds a shape-following hard shadow.
 
 ## Hooks
 
@@ -2446,6 +2594,10 @@ Props:
 
 Returns:
 - `reducedMotion`: `boolean` - True when prefers-reduced-motion is reduce.
+
+## Registry Items Without Docs Metadata
+
+- `hero-title`: Display heading with graphic variants. Source: `packages/ui/src/components/hero-title`
 
 ## Workspace Development
 

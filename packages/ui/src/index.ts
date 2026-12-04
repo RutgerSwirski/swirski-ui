@@ -43,6 +43,12 @@ export * from "./web/components/hero-kicker/index";
 export * from "./web/components/hero-lead/index";
 
 export * from "./web/components/hero-title/index";
+export * from "./web/components/highlight-text/index";
+export * from "./web/components/sticker/index";
+export * from "./web/components/marquee/index";
+export * from "./web/components/halftone/index";
+export * from "./web/components/checkerboard/index";
+export * from "./web/components/shape/index";
 
 export * from "./web/components/line-grid/index";
 

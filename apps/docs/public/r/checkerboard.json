@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkerboard",
+  "type": "registry:ui",
+  "title": "Checkerboard",
+  "description": "Repeating checkerboard pattern.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/checkerboard/Checkerboard.tsx",
+      "content": "import { namedComponent } from \"../../shared/contracts\";\nimport { forwardRef, type CSSProperties, type HTMLAttributes } from \"react\";\nimport { cn, swirskiAttrs } from \"../../system\";\n\nexport type CheckerboardProps = Omit<\n  HTMLAttributes<HTMLDivElement>,\n  \"color\"\n> & {\n  color?: string;\n  opacity?: CSSProperties[\"opacity\"];\n  size?: number | string;\n};\n\nexport const Checkerboard = /* @__PURE__ */ namedComponent(\"Checkerboard\", () =>\n  forwardRef<HTMLDivElement, CheckerboardProps>(function Checkerboard(\n    {\n      className,\n      color = \"currentColor\",\n      opacity = 0.1,\n      size = 24,\n      style,\n      ...props\n    },\n    ref,\n  ) {\n    const tile = typeof size === \"number\" ? `${size}px` : size;\n    return (\n      <div\n        ref={ref}\n        aria-hidden=\"true\"\n        className={cn(\"pointer-events-none absolute\", className)}\n        style={{\n          backgroundImage: `conic-gradient(${color} 25%, transparent 0 50%, ${color} 0 75%, transparent 0)`,\n          backgroundSize: `${tile} ${tile}`,\n          opacity,\n          ...style,\n        }}\n        {...swirskiAttrs(\"checkerboard\")}\n        {...props}\n      />\n    );\n  }),\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/checkerboard/Checkerboard.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/checkerboard/index.ts",
+      "content": "export { Checkerboard } from \"./Checkerboard\";\nexport type { CheckerboardProps } from \"./Checkerboard\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/checkerboard/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "backgrounds"
+  ],
+  "meta": {
+    "swirskiCategory": "backgrounds",
+    "swirskiSource": "packages/ui/src/components/checkerboard"
+  }
+}

@@ -12,6 +12,12 @@ export const separatorComponentDoc: ComponentDoc = {
   preview: <Separator />,
   props: [
     {
+      name: "variant",
+      type: '"solid" | "dashed" | "double" | "zigzag" | "hazard" | "stitch"',
+      defaultValue: '"solid"',
+      description: "Structural or expressive graphic treatment.",
+    },
+    {
       name: "orientation",
       type: '"horizontal" | "vertical"',
       defaultValue: '"horizontal"',

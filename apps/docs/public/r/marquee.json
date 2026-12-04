@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:ui",
+  "title": "Marquee",
+  "description": "Announcement strip with a native pause control.",
+  "registryDependencies": [
+    "https://ui.swirski.dev/r/swirski-base.json"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/web/components/marquee/Marquee.tsx",
+      "content": "import { namedComponent } from \"../../shared/contracts\";\nimport {\n  forwardRef,\n  type CSSProperties,\n  type HTMLAttributes,\n  type ReactNode,\n} from \"react\";\nimport { cn, swirskiAttrs } from \"../../system\";\n\nexport type MarqueeTone = \"blue\" | \"yellow\" | \"red\" | \"paper\" | \"ink\";\nexport type MarqueeDirection = \"left\" | \"right\";\n\nexport type MarqueeProps = Omit<HTMLAttributes<HTMLDivElement>, \"children\"> & {\n  children: ReactNode;\n  direction?: MarqueeDirection;\n  speed?: number;\n  gap?: number | string;\n  tone?: MarqueeTone;\n  withBorder?: boolean;\n  animated?: boolean;\n  pauseLabel?: string;\n  resumeLabel?: string;\n};\n\nconst tones: Record<MarqueeTone, string> = {\n  blue: \"bg-[var(--sw-color-blue)] text-[color:var(--sw-color-on-blue)]\",\n  yellow: \"bg-[var(--sw-color-yellow)] text-[color:var(--sw-color-on-yellow)]\",\n  red: \"bg-[var(--sw-color-red)] text-[color:var(--sw-color-on-red)]\",\n  paper: \"bg-[var(--sw-color-paper)] text-[var(--sw-color-ink)]\",\n  ink: \"bg-[var(--sw-color-ink)] text-[var(--sw-color-paper)]\",\n};\n\nexport const Marquee = /* @__PURE__ */ namedComponent(\"Marquee\", () =>\n  forwardRef<HTMLDivElement, MarqueeProps>(function Marquee(\n    {\n      animated = true,\n      children,\n      className,\n      direction = \"left\",\n      gap = \"2rem\",\n      pauseLabel = \"Pause moving text\",\n      resumeLabel = \"Resume moving text\",\n      speed = 40,\n      style,\n      tone = \"yellow\",\n      withBorder = true,\n      ...props\n    },\n    ref,\n  ) {\n    const resolvedGap = typeof gap === \"number\" ? `${gap}px` : gap;\n    const moving =\n      animated &&\n      Number.isFinite(speed) &&\n      speed > 0 &&\n      (typeof children === \"string\" || typeof children === \"number\");\n    const duration = `${moving ? 800 / speed : 20}s`;\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"sw-marquee\",\n          tones[tone],\n          withBorder && \"sw-marquee-bordered\",\n          !moving && \"sw-marquee-static\",\n          className,\n        )}\n        style={\n          {\n            \"--sw-marquee-gap\": resolvedGap,\n            \"--sw-marquee-duration\": duration,\n            ...style,\n          } as CSSProperties\n        }\n        {...swirskiAttrs(\"marquee\", {\n          tone,\n          variant: moving ? direction : \"static\",\n        })}\n        {...props}\n      >\n        {moving && (\n          <label className=\"sw-marquee-control\">\n            <input\n              aria-label={pauseLabel}\n              className=\"sw-marquee-toggle\"\n              type=\"checkbox\"\n            />\n            <span className=\"sw-marquee-pause\">{pauseLabel}</span>\n            <span className=\"sw-marquee-resume\">{resumeLabel}</span>\n          </label>\n        )}\n        <div className=\"sw-marquee-viewport\">\n          <div\n            className={cn(\n              \"sw-marquee-track sw-motion-loop\",\n              direction === \"right\" && \"sw-marquee-right\",\n            )}\n          >\n            <div className=\"sw-marquee-group\">{children}</div>\n            {moving && (\n              <div className=\"sw-marquee-group\" aria-hidden=\"true\">\n                {children}\n              </div>\n            )}\n          </div>\n        </div>\n      </div>\n    );\n  }),\n);\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/marquee/Marquee.tsx"
+    },
+    {
+      "path": "packages/ui/src/web/components/marquee/index.ts",
+      "content": "export { Marquee } from \"./Marquee\";\nexport type { MarqueeDirection, MarqueeProps, MarqueeTone } from \"./Marquee\";\n",
+      "type": "registry:ui",
+      "target": "@ui/swirski/components/marquee/index.ts"
+    }
+  ],
+  "categories": [
+    "swirski",
+    "typography"
+  ],
+  "meta": {
+    "swirskiCategory": "typography",
+    "swirskiSource": "packages/ui/src/components/marquee"
+  }
+}

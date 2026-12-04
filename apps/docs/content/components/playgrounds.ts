@@ -57,6 +57,12 @@ import { mediaUploadFieldPlayground } from "./media-upload-field/playground";
 import { imageGalleryPlayground } from "./image-gallery/playground";
 import { viewportVideoPlayground } from "./viewport-video/playground";
 import { filterBarPlayground } from "./filter-bar/playground";
+import { stickerPlayground } from "./sticker/playground";
+import { marqueePlayground } from "./marquee/playground";
+import { halftonePlayground } from "./halftone/playground";
+import { checkerboardPlayground } from "./checkerboard/playground";
+import { shapePlayground } from "./shape/playground";
+import { highlightTextPlayground } from "./highlight-text/playground";
 
 export type {
   PlaygroundControl,
@@ -128,6 +134,12 @@ export const playgroundDefinitions: Record<string, PlaygroundDefinition> = {
   "image-gallery": imageGalleryPlayground,
   "viewport-video": viewportVideoPlayground,
   "filter-bar": filterBarPlayground,
+  sticker: stickerPlayground,
+  marquee: marqueePlayground,
+  halftone: halftonePlayground,
+  checkerboard: checkerboardPlayground,
+  shape: shapePlayground,
+  "highlight-text": highlightTextPlayground,
 };
 import { textLinkPlayground } from "./text-link/playground";
 import { sectionPlayground } from "./section/playground";

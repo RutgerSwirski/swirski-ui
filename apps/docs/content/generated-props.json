@@ -2651,7 +2651,7 @@
           "sourceType": "DiagonalLinesProps",
           "type": "string",
           "required": false,
-          "defaultValue": "\"#0B0B0C\"",
+          "defaultValue": "\"currentColor\"",
           "description": "Generated from DiagonalLinesProps.",
           "sourceFile": "packages/ui/src/web/components/diagonal-lines/DiagonalLines.tsx"
         },
@@ -3198,6 +3198,509 @@
           "defaultValue": "\"default\"",
           "description": "Deprecated. This only sets a data attribute. Omit it for built-in styling, or use className or style to customize.",
           "sourceFile": "packages/ui/src/web/components/dot-grid/DotGrid.tsx"
+        }
+      ]
+    },
+    "halftone": {
+      "files": [
+        "packages/ui/src/web/components/halftone/Halftone.tsx"
+      ],
+      "props": [
+        {
+          "name": "angle",
+          "prop": "angle",
+          "component": "Halftone",
+          "sourceType": "HalftoneProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "20",
+          "description": "Generated from HalftoneProps.",
+          "sourceFile": "packages/ui/src/web/components/halftone/Halftone.tsx"
+        },
+        {
+          "name": "color",
+          "prop": "color",
+          "component": "Halftone",
+          "sourceType": "HalftoneProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"currentColor\"",
+          "description": "Generated from HalftoneProps.",
+          "sourceFile": "packages/ui/src/web/components/halftone/Halftone.tsx"
+        },
+        {
+          "name": "density",
+          "prop": "density",
+          "component": "Halftone",
+          "sourceType": "HalftoneProps",
+          "type": "'uniform' | 'fade'",
+          "required": false,
+          "defaultValue": "\"fade\"",
+          "description": "Generated from HalftoneProps.",
+          "sourceFile": "packages/ui/src/web/components/halftone/Halftone.tsx"
+        },
+        {
+          "name": "dotSize",
+          "prop": "dotSize",
+          "component": "Halftone",
+          "sourceType": "HalftoneProps",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "4",
+          "description": "Generated from HalftoneProps.",
+          "sourceFile": "packages/ui/src/web/components/halftone/Halftone.tsx"
+        },
+        {
+          "name": "opacity",
+          "prop": "opacity",
+          "component": "Halftone",
+          "sourceType": "HalftoneProps",
+          "type": "CSSProperties['Opacity']",
+          "required": false,
+          "defaultValue": "0.15",
+          "description": "Generated from HalftoneProps.",
+          "sourceFile": "packages/ui/src/web/components/halftone/Halftone.tsx"
+        },
+        {
+          "name": "spacing",
+          "prop": "spacing",
+          "component": "Halftone",
+          "sourceType": "HalftoneProps",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "12",
+          "description": "Generated from HalftoneProps.",
+          "sourceFile": "packages/ui/src/web/components/halftone/Halftone.tsx"
+        }
+      ]
+    },
+    "checkerboard": {
+      "files": [
+        "packages/ui/src/web/components/checkerboard/Checkerboard.tsx"
+      ],
+      "props": [
+        {
+          "name": "color",
+          "prop": "color",
+          "component": "Checkerboard",
+          "sourceType": "CheckerboardProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"currentColor\"",
+          "description": "Generated from CheckerboardProps.",
+          "sourceFile": "packages/ui/src/web/components/checkerboard/Checkerboard.tsx"
+        },
+        {
+          "name": "opacity",
+          "prop": "opacity",
+          "component": "Checkerboard",
+          "sourceType": "CheckerboardProps",
+          "type": "CSSProperties['Opacity']",
+          "required": false,
+          "defaultValue": "0.1",
+          "description": "Generated from CheckerboardProps.",
+          "sourceFile": "packages/ui/src/web/components/checkerboard/Checkerboard.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "Checkerboard",
+          "sourceType": "CheckerboardProps",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "24",
+          "description": "Generated from CheckerboardProps.",
+          "sourceFile": "packages/ui/src/web/components/checkerboard/Checkerboard.tsx"
+        }
+      ]
+    },
+    "shape": {
+      "files": [
+        "packages/ui/src/web/components/shape/Shape.tsx"
+      ],
+      "props": [
+        {
+          "name": "fill",
+          "prop": "fill",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "label",
+          "prop": "label",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "string",
+          "required": false,
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "rotation",
+          "prop": "rotation",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "80",
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "stroke",
+          "prop": "stroke",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"var(--sw-color-border, var(--sw-color-ink))\"",
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "'blue' | 'yellow' | 'red' | 'ink' | 'paper'",
+          "required": false,
+          "defaultValue": "\"yellow\"",
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "type",
+          "prop": "type",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "'circle' | 'star' | 'asterisk' | 'diamond' | 'cross' | 'arrow' | 'lightning' | 'sparkle'",
+          "required": true,
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        },
+        {
+          "name": "withShadow",
+          "prop": "withShadow",
+          "component": "Shape",
+          "sourceType": "ShapeProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from ShapeProps.",
+          "sourceFile": "packages/ui/src/web/components/shape/Shape.tsx"
+        }
+      ]
+    },
+    "sticker": {
+      "files": [
+        "packages/ui/src/web/components/sticker/Sticker.tsx"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "prop": "children",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        },
+        {
+          "name": "rotation",
+          "prop": "rotation",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        },
+        {
+          "name": "shape",
+          "prop": "shape",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "'circle' | 'polygon' | 'rectangle' | 'starburst' | 'scalloped'",
+          "required": false,
+          "defaultValue": "\"rectangle\"",
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "'blue' | 'yellow' | 'red' | 'white' | 'black'",
+          "required": false,
+          "defaultValue": "\"yellow\"",
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "'solid' | 'outline' | 'stamp'",
+          "required": false,
+          "defaultValue": "\"solid\"",
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        },
+        {
+          "name": "withShadow",
+          "prop": "withShadow",
+          "component": "Sticker",
+          "sourceType": "StickerProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from StickerProps.",
+          "sourceFile": "packages/ui/src/web/components/sticker/Sticker.tsx"
+        }
+      ]
+    },
+    "marquee": {
+      "files": [
+        "packages/ui/src/web/components/marquee/Marquee.tsx"
+      ],
+      "props": [
+        {
+          "name": "animated",
+          "prop": "animated",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "children",
+          "prop": "children",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "direction",
+          "prop": "direction",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "'left' | 'right'",
+          "required": false,
+          "defaultValue": "\"left\"",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "gap",
+          "prop": "gap",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "\"2rem\"",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "pauseLabel",
+          "prop": "pauseLabel",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Pause moving text\"",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "resumeLabel",
+          "prop": "resumeLabel",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Resume moving text\"",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "speed",
+          "prop": "speed",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "number",
+          "required": false,
+          "defaultValue": "40",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "'blue' | 'yellow' | 'red' | 'ink' | 'paper'",
+          "required": false,
+          "defaultValue": "\"yellow\"",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        },
+        {
+          "name": "withBorder",
+          "prop": "withBorder",
+          "component": "Marquee",
+          "sourceType": "MarqueeProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Generated from MarqueeProps.",
+          "sourceFile": "packages/ui/src/web/components/marquee/Marquee.tsx"
+        }
+      ]
+    },
+    "highlight-text": {
+      "files": [
+        "packages/ui/src/web/components/highlight-text/HighlightText.tsx"
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "HighlightText",
+          "sourceType": "HighlightTextProps",
+          "type": "'blue' | 'yellow' | 'red' | 'ink'",
+          "required": false,
+          "defaultValue": "\"yellow\"",
+          "description": "Generated from HighlightTextProps.",
+          "sourceFile": "packages/ui/src/web/components/highlight-text/HighlightText.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "HighlightText",
+          "sourceType": "HighlightTextProps",
+          "type": "'marker' | 'block' | 'underline'",
+          "required": false,
+          "defaultValue": "\"marker\"",
+          "description": "Generated from HighlightTextProps.",
+          "sourceFile": "packages/ui/src/web/components/highlight-text/HighlightText.tsx"
+        }
+      ]
+    },
+    "hero-title": {
+      "files": [
+        "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+      ],
+      "props": [
+        {
+          "name": "as",
+          "prop": "as",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "ElementType",
+          "required": false,
+          "description": "Generated from HeroTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+        },
+        {
+          "name": "asChild",
+          "prop": "asChild",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "boolean",
+          "required": false,
+          "description": "Generated from HeroTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+        },
+        {
+          "name": "children",
+          "prop": "children",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Generated from HeroTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+        },
+        {
+          "name": "order",
+          "prop": "order",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "2 | 3 | 4 | 5 | 1 | 6",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Semantic heading level. Defaults to 1.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+        },
+        {
+          "name": "size",
+          "prop": "size",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'display'",
+          "required": false,
+          "defaultValue": "\"display\"",
+          "description": "Visual heading size. Defaults to display.\nVisual size. Defaults to the size matching order, such as h2 for order={2}.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+        },
+        {
+          "name": "tone",
+          "prop": "tone",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "'default' | 'muted' | 'inverted'",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Generated from HeroTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
+        },
+        {
+          "name": "variant",
+          "prop": "variant",
+          "component": "HeroTitle",
+          "sourceType": "HeroTitleProps",
+          "type": "'outline' | 'default' | 'plain' | 'offset' | 'underline' | 'highlight' | 'inverse'",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Generated from HeroTitleProps.",
+          "sourceFile": "packages/ui/src/web/components/hero-title/HeroTitle.tsx"
         }
       ]
     },
@@ -4734,7 +5237,7 @@
           "sourceType": "LineGridProps",
           "type": "string",
           "required": false,
-          "defaultValue": "\"#0B0B0C\"",
+          "defaultValue": "\"currentColor\"",
           "description": "Generated from LineGridProps.",
           "sourceFile": "packages/ui/src/web/components/line-grid/LineGrid.tsx"
         },
@@ -7216,6 +7719,17 @@
       ],
       "props": [
         {
+          "name": "decorative",
+          "prop": "decorative",
+          "component": "Separator",
+          "sourceType": "SeparatorProps",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Generated from SeparatorProps.",
+          "sourceFile": "packages/ui/src/web/components/separator/Separator.tsx"
+        },
+        {
           "name": "orientation",
           "prop": "orientation",
           "component": "Separator",
@@ -7242,7 +7756,7 @@
           "prop": "tone",
           "component": "Separator",
           "sourceType": "SeparatorProps",
-          "type": "'white' | 'black' | 'muted'",
+          "type": "'blue' | 'yellow' | 'red' | 'white' | 'black' | 'muted'",
           "required": false,
           "defaultValue": "\"black\"",
           "description": "Generated from SeparatorProps.",
@@ -7253,7 +7767,7 @@
           "prop": "variant",
           "component": "Separator",
           "sourceType": "SeparatorProps",
-          "type": "'solid' | 'dashed'",
+          "type": "'solid' | 'dashed' | 'double' | 'zigzag' | 'hazard' | 'stitch'",
           "required": false,
           "defaultValue": "\"solid\"",
           "description": "Generated from SeparatorProps.",
@@ -9039,7 +9553,7 @@
           "prop": "variant",
           "component": "Title",
           "sourceType": "TitleProps",
-          "type": "'default' | 'plain'",
+          "type": "'outline' | 'default' | 'plain' | 'offset' | 'underline' | 'highlight' | 'inverse'",
           "required": false,
           "defaultValue": "\"default\"",
           "description": "Generated from TitleProps.",

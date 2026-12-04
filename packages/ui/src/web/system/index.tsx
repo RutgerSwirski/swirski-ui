@@ -199,7 +199,7 @@ export const Slot = /* @__PURE__ */ forwardRef<HTMLElement, SlotProps>(
 
     return cloneElement(childElement, {
       ...mergeSlotProps(props, childElement.props),
-      ref,
+      ...(forwardedRef || childRef ? { ref } : {}),
     } as HTMLAttributes<HTMLElement> & { ref: Ref<HTMLElement> });
   },
 );

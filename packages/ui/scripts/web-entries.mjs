@@ -4,9 +4,10 @@ import ts from "typescript";
 
 const source = ts.createSourceFile("index.ts", readFileSync(new URL("../src/index.ts", import.meta.url), "utf8"), ts.ScriptTarget.Latest);
 const staticFamilies = new Set([
-  "aspect-ratio", "box", "empty-state", "figure", "flex", "inline", "loader",
-  "navigation-group", "progress", "section", "separator", "skeleton", "spacer",
-  "stack", "text-link",
+  "aspect-ratio", "box", "checkerboard", "empty-state", "figure", "flex", "halftone",
+  "hero-title", "highlight-text", "inline", "loader", "marquee", "navigation-group",
+  "progress", "section", "separator", "shape", "skeleton", "spacer", "stack",
+  "sticker", "text-link", "typography",
 ]);
 
 // Keep the declaration barrel as the public API source. Each runtime re-export

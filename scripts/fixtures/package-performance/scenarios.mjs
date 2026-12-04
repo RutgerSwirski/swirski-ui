@@ -1,4 +1,12 @@
 export const scenarios = {
+  graphics: {
+    imports: 'import { Checkerboard, Halftone, HeroTitle, HighlightText, Marquee, Separator, Shape, Sticker } from "@swirski/ui";',
+    content: '<main><HeroTitle variant="outline">Print</HeroTitle><HighlightText>Edition 04</HighlightText><Sticker shape="starburst">New</Sticker><Halftone/><Checkerboard/><Shape type="sparkle"/><Separator variant="stitch"/><Marquee animated={false}>Static strip</Marquee></main>',
+  },
+  movingGraphics: {
+    imports: 'import { Marquee } from "@swirski/ui";',
+    content: '<main><Marquee>Made by hand</Marquee></main>',
+  },
   react: { imports: "", content: '<main><h1>Package performance</h1><button>Save</button></main>' },
   button: { imports: 'import { Button } from "@swirski/ui";', content: '<main><h1>Package performance</h1><Button>Save</Button></main>' },
   basics: { imports: 'import { Button, Card, Input } from "@swirski/ui";', content: '<main><h1>Package performance</h1><Card><Input aria-label="Name" /><Button>Save</Button></Card></main>' },

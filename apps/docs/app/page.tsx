@@ -11,6 +11,7 @@ import {
   Container,
   DotGrid,
   Grid,
+  Marquee,
   SectionLabel,
   Text,
   Title,
@@ -178,6 +179,10 @@ export default function HomePage() {
           </Grid>
         </Container>
       </div>
+
+      <Marquee tone="ink" speed={40}>
+        REACT ✳ TYPESCRIPT ✳ OPEN SOURCE ✳ THEMEABLE ✳ SERVER RENDERED ✳
+      </Marquee>
 
       <Container className="py-16 md:py-20">
         <section id="system">

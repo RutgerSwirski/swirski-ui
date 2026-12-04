@@ -8,7 +8,7 @@ import {
 } from "@swirski/ui";
 
 const repository = "https://github.com/RutgerSwirski/swirski-ui";
-const presetNames = ["classic", "minimal", "industrial"] as const;
+const presetNames = ["classic", "minimal", "industrial", "pop", "print"] as const;
 
 export const metadata: Metadata = {
   title: "Swirski UI 2.0 Beta 1",
